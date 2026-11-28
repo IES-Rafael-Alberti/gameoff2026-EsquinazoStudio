@@ -3,6 +3,10 @@ extends Area2D
 
 const TAM_CELDA := 64.0
 
+## Sonido al recogerla: un AudioStreamPlayer2D hijo de la llave (bus SFX). La llave se oculta y
+## se borra cuando termina de sonar. Opcional: sin él, desaparece al instante.
+@onready var sonido: AudioStreamPlayer2D = $Sonido
+
 var _recogida := false
 var _habitacion: Habitacion
 
@@ -31,8 +35,19 @@ func _physics_process(_delta: float) -> void:
 			_recogida = true
 			if _habitacion != null:
 				_habitacion.registrar_llave_recogida(_clave())
-			queue_free()
+			_desaparecer()
 			return
+
+
+## Oculta la llave y la borra al acabar el sonido (si no, el sonido se cortaría con ella).
+func _desaparecer() -> void:
+	if sonido == null or sonido.stream == null:
+		queue_free()
+		return
+	_sprite.visible = false
+	set_deferred("monitoring", false)
+	sonido.finished.connect(queue_free)
+	sonido.play()
 
 
 func _clave() -> Vector2i:

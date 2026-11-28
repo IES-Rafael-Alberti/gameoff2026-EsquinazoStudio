@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bcq13nerooo86" path="res://scripts/puzles/llave.gd" id="1_bi4a1"]
 [ext_resource type="Texture2D" uid="uid://c2236sptj5ycq" path="res://assets/sprites/tiles/medieval.png" id="1_pupgm"]
+[ext_resource type="AudioStream" uid="uid://dg5a4r6n0mhdb" path="res://assets/sounds/sfx/Sonido llaves.wav" id="3_n0gx5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mjkrw"]
 atlas = ExtResource("1_pupgm")
@@ -24,3 +25,7 @@ texture = SubResource("AtlasTexture_mjkrw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1192475387]
 shape = SubResource("CircleShape2D_mjkrw")
+
+[node name="Sonido" type="AudioStreamPlayer2D" parent="." unique_id=762870688]
+stream = ExtResource("3_n0gx5")
+bus = &"SFX"

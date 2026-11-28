@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://4n0k7vou4ijn"
+path="res://.godot/imported/pieza colocada.wav-1a320bdefb2d72c6e10db7ff8f26460e.sample"
+
+[deps]
+
+source_file="res://assets/sounds/sfx/pieza colocada.wav"
+dest_files=["res://.godot/imported/pieza colocada.wav-1a320bdefb2d72c6e10db7ff8f26460e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
