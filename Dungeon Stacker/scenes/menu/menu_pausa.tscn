@@ -71,25 +71,32 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1mqv3")
-panel_principal = NodePath(".")
+panel_principal = NodePath("PanelPrincipal")
 opciones = NodePath("Opciones")
 metadata/_edit_horizontal_guides_ = [1080.0]
 metadata/_edit_vertical_guides_ = [1921.0, 960.0]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=572782468]
 layout_mode = 0
-offset_left = -32.0
-offset_top = -32.0
-offset_right = 1952.0
-offset_bottom = 1120.0
+offset_left = 491.63
+offset_top = 157.255
+offset_right = 2475.63
+offset_bottom = 1309.255
 color = Color(0, 0, 0, 0.19607843)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=724562718]
-position = Vector2(960, 543.99994)
-scale = Vector2(0.20636839, 0.20068416)
+[node name="PanelPrincipal" type="Control" parent="." unique_id=1724485117]
+anchors_preset = 0
+offset_left = 523.63
+offset_top = 189.255
+offset_right = 563.62964
+offset_bottom = 229.25502
+
+[node name="Sprite2D" type="Sprite2D" parent="PanelPrincipal" unique_id=724562718]
+position = Vector2(947.87006, 525.745)
+scale = Vector2(0.19387338, 0.18871152)
 texture = ExtResource("2_bdoxg")
 
-[node name="Reanudar" type="Button" parent="." unique_id=1425424495]
+[node name="Reanudar" type="Button" parent="PanelPrincipal" unique_id=1425424495]
 layout_mode = 0
 offset_left = 832.0
 offset_top = 352.0
@@ -101,7 +108,7 @@ theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_at66q")
 text = "CONTINUE"
 
-[node name="Reiniciar" type="Button" parent="." unique_id=977525131]
+[node name="Reiniciar" type="Button" parent="PanelPrincipal" unique_id=977525131]
 layout_mode = 0
 offset_left = 800.0
 offset_top = 448.0
@@ -113,7 +120,7 @@ theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_8iiog")
 text = "RESTART"
 
-[node name="Opciones2" type="Button" parent="." unique_id=1356230576]
+[node name="Opciones2" type="Button" parent="PanelPrincipal" unique_id=1356230576]
 layout_mode = 0
 offset_left = 768.0
 offset_top = 544.0
@@ -125,7 +132,7 @@ theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_6pcg3")
 text = "OPTIONS"
 
-[node name="Menu" type="Button" parent="." unique_id=858273588]
+[node name="Menu" type="Button" parent="PanelPrincipal" unique_id=858273588]
 layout_mode = 0
 offset_left = 768.0
 offset_top = 640.0
@@ -142,8 +149,8 @@ text = "MENU
 visible = false
 layout_mode = 1
 
-[connection signal="pressed" from="Reanudar" to="." method="_on_reanudar_pressed"]
-[connection signal="pressed" from="Reiniciar" to="." method="_on_reiniciar_pressed"]
-[connection signal="pressed" from="Opciones2" to="." method="_on_opciones_pressed"]
-[connection signal="pressed" from="Menu" to="." method="_on_menu_principal_pressed"]
+[connection signal="pressed" from="PanelPrincipal/Reanudar" to="." method="_on_reanudar_pressed"]
+[connection signal="pressed" from="PanelPrincipal/Reiniciar" to="." method="_on_reiniciar_pressed"]
+[connection signal="pressed" from="PanelPrincipal/Opciones2" to="." method="_on_opciones_pressed"]
+[connection signal="pressed" from="PanelPrincipal/Menu" to="." method="_on_menu_principal_pressed"]
 [connection signal="cerrado" from="Opciones" to="." method="_on_opciones_cerrado"]
