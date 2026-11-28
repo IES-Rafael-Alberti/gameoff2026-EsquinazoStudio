@@ -12,6 +12,12 @@ static func de(nodo: Node) -> Tetris:
 @export var Configuracion: Configuracion_Tablero
 @export var MAX_PREVIEWS := 5
 
+@export_group("Sonidos")
+## Suena al fijar una pieza que no completa ninguna línea (con línea quedará libre para el sonido
+## de línea) y que sí cabe en el tablero. Un AudioStreamPlayer con el bus SFX. Opcional.
+@export var sonido_pieza_colocada: AudioStreamPlayer
+@export_group("")
+
 @export_group("Aviso de salida")
 ## Aviso que se muestra cuando dejan de salir piezas por tener una puerta arriba (por ejemplo, un
 ## Label en el panel lateral: "SHIFT: mazmorra / ESPACIO: seguir"). Opcional.
@@ -258,6 +264,8 @@ func fijar_pieza() -> void:
 		fixed_blocks.animar_lineas(antes, tablero)
 	else:
 		fixed_blocks.actualizar_tablero(tablero)
+		if colocadas > 0 and sonido_pieza_colocada != null:
+			sonido_pieza_colocada.play()
 
 	if colocadas == 0:
 		bloqueado = true

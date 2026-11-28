@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c2236sptj5ycq" path="res://assets/sprites/tiles/medieval.png" id="1_c2wvs"]
 [ext_resource type="Script" uid="uid://2ttfr78cvkr8" path="res://scripts/trampas/baldosarota.gd" id="2_d32fi"]
+[ext_resource type="AudioStream" uid="uid://oe3ytial2c7e" path="res://assets/sounds/sfx/Baldosa rompiendose.wav" id="3_th5uv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mjkrw"]
 atlas = ExtResource("1_c2wvs")
@@ -17,8 +18,9 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)])
 agent_radius = 0.0
 
-[node name="BaldosaRota" type="Area2D" unique_id=500927486]
+[node name="BaldosaRota" type="Area2D" unique_id=500927486 node_paths=PackedStringArray("sonido")]
 script = ExtResource("2_d32fi")
+sonido = NodePath("SonidoRota")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1560515397]
 z_index = 1
@@ -30,3 +32,7 @@ shape = SubResource("RectangleShape2D_mjkrw")
 
 [node name="Navegacion" type="NavigationRegion2D" parent="." unique_id=563222036]
 navigation_polygon = SubResource("NavigationPolygon_asod4")
+
+[node name="SonidoRota" type="AudioStreamPlayer2D" parent="." unique_id=778838920]
+stream = ExtResource("3_th5uv")
+bus = &"SFX"

@@ -1,6 +1,15 @@
 extends Node
 signal solicitar_fijar_pieza
 
+@export_group("Sonidos")
+## Suena cada vez que la pieza baja una fila (caída normal y soft drop). Un AudioStreamPlayer con
+## el bus SFX. Opcional.
+@export var sonido_bajar: AudioStreamPlayer
+## Si está apagado, el sonido solo suena en la caída normal y no con el soft drop (baja una
+## fila cada 0,05 s y el sonido se repetiría sin parar).
+@export var sonar_en_soft_drop := true
+@export_group("")
+
 var tablero_nodo: Node
 var piezas: Node
 var current_piece: Node2D
@@ -142,6 +151,8 @@ func mover_pieza(direccion: Vector2i) -> void:
 		posicion_pieza = nueva_posicion
 		actualizar_pieza_actual()
 		actualizar_pieza_fantasma()
+		if direccion.y > 0 and sonido_bajar != null and (sonar_en_soft_drop or not soft_drop_activo):
+			sonido_bajar.play()
 	elif direccion.y > 0:
 		solicitar_fijar_pieza.emit()
 

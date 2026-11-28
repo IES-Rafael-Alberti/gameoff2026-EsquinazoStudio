@@ -7,6 +7,15 @@ extends JugadorEstado
 ## Segundos que el Area2D está activo. Si lo cambias, pon Speed del SpriteFrames "Onda" = 4 / duracion_golpe.
 @export_range(0.01, 1.0, 0.01, "suffix:s") var duracion_golpe := 0.133
 
+@export_group("Sonido")
+## Sonido del ataque: un AudioStreamPlayer2D hijo del jugador (bus SFX). Suena al empezar el golpe.
+## Opcional.
+@export var sonido_ataque: AudioStreamPlayer2D
+## Segundo del archivo desde el que empieza a sonar, para saltar el silencio inicial y que el
+## pico del sonido coincida con el golpe.
+@export_range(0.0, 1.0, 0.01, "suffix:s") var inicio_sonido := 0.3
+@export_group("")
+
 enum Fase { ANTICIPACION, GOLPE, RECUPERACION }
 
 var _tiempo := 0.0
@@ -54,6 +63,8 @@ func _empezar_golpe() -> void:
 	jugador.empezar_golpe()
 	jugador.onda_ataque.visible = true
 	jugador.onda_ataque.play("Onda")
+	if sonido_ataque != null:
+		sonido_ataque.play(inicio_sonido)
 
 
 func _terminar_golpe() -> void:

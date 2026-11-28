@@ -16,14 +16,17 @@
 [ext_resource type="FontFile" uid="uid://b7uvyhvotmcby" path="res://assets/fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="12_2i828"]
 [ext_resource type="Script" uid="uid://dncor5rirsw2k" path="res://scripts/ui/controles_pantalla.gd" id="13_ctrls"]
 [ext_resource type="Texture2D" uid="uid://dvqppbgt3o6ss" path="res://assets/sprites/menu/pergamino con pieza.png" id="14_icono"]
+[ext_resource type="AudioStream" uid="uid://4n0k7vou4ijn" path="res://assets/sounds/sfx/pieza colocada.wav" id="17_nku77"]
+[ext_resource type="AudioStream" uid="uid://c7w63j0kx4j2w" path="res://assets/sounds/sfx/pieza bajando.wav" id="18_sp45m"]
 
 [sub_resource type="FontVariation" id="FontVariation_bfpv7"]
 base_font = ExtResource("12_2i828")
 spacing_glyph = 4
 
-[node name="Tetris" type="Node2D" unique_id=545254014 node_paths=PackedStringArray("aviso_salida")]
+[node name="Tetris" type="Node2D" unique_id=545254014 node_paths=PackedStringArray("sonido_pieza_colocada", "aviso_salida")]
 script = ExtResource("1_6ccle")
 Configuracion = ExtResource("2_ajih5")
+sonido_pieza_colocada = NodePath("Sonidos/SonidoPiezaColocada")
 aviso_salida = NodePath("PanelIzquierdo/AvisoLabel")
 altura_centro_desde_abajo = 0.5
 separacion_panel_izquierdo = 30.0
@@ -65,8 +68,9 @@ script = ExtResource("7_4f33l")
 [node name="Piezas" type="Node" parent="." unique_id=392330731]
 script = ExtResource("8_5r8ga")
 
-[node name="ControladorPieza" type="Node" parent="." unique_id=1241629587]
+[node name="ControladorPieza" type="Node" parent="." unique_id=1241629587 node_paths=PackedStringArray("sonido_bajar")]
 script = ExtResource("9_lawg1")
+sonido_bajar = NodePath("../Sonidos/SonidoBajar")
 
 [node name="SidePanel" type="Control" parent="." unique_id=1758495758]
 z_index = 5
@@ -259,3 +263,13 @@ theme_override_font_sizes/font_size = 28
 text = "Exit reached. Press SPACE/A 
 to continue placing pieces"
 autowrap_mode = 3
+
+[node name="Sonidos" type="Node" parent="." unique_id=1496717506]
+
+[node name="SonidoPiezaColocada" type="AudioStreamPlayer" parent="Sonidos" unique_id=2139748460]
+stream = ExtResource("17_nku77")
+bus = &"SFX"
+
+[node name="SonidoBajar" type="AudioStreamPlayer" parent="Sonidos" unique_id=1375101335]
+stream = ExtResource("18_sp45m")
+bus = &"SFX"
