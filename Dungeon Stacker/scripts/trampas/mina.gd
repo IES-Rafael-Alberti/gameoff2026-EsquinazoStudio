@@ -37,6 +37,16 @@ const TAM_CELDA := 64.0
 ## Segundos que se ve cada uno de los dos sprites de la explosión antes de cambiar al otro.
 @export_range(0.01, 1.0, 0.01, "suffix:s") var intervalo_explosion := 0.1
 
+@export_group("Sonido")
+## Sonido de la explosión (AudioStreamPlayer2D hijo de la mina, bus SFX). Opcional.
+@export var sonido: AudioStreamPlayer2D
+## Segundos desde que explota hasta que la mina se borra. Es lo que dura el sonido que se
+## oye (el wav dura 3,09 s pero el último segundo sobra). La mina ya no hace daño ni se ve
+## pasada la explosión; solo se queda para que el sonido no se corte.
+@export var duracion_sonido := 2.1
+## Segundos finales en los que el volumen baja hasta silencio para que no se corte de golpe.
+@export var fundido_final := 0.3
+
 @export_group("Sprites")
 ## Los 7 sprites de la bomba, en orden.
 @export var fotogramas_bomba: Array[Texture2D]
@@ -121,6 +131,8 @@ func _explotar() -> void:
 	_sprite.visible = false
 	_sprites_explosion.visible = true
 	_explosion.activo = true
+	if sonido != null:
+		sonido.play()
 	explotada.emit()
 
 	var transcurrido := 0.0
@@ -132,6 +144,19 @@ func _explotar() -> void:
 			return
 		transcurrido += intervalo_explosion
 		indice += 1
+
+	# Acabó la explosión visual: ya no se ve ni hace daño, pero se queda hasta que acabe el sonido.
+	_sprites_explosion.visible = false
+	_explosion.activo = false
+	var resto := duracion_sonido - transcurrido
+	if sonido != null and resto > 0.0:
+		var fundido := minf(fundido_final, resto)
+		var fin := create_tween()
+		fin.tween_interval(resto - fundido)
+		fin.tween_property(sonido, "volume_db", -40.0, fundido)
+		await fin.finished
+		if not is_inside_tree():
+			return
 	queue_free()
 
 ## Identifica esta mina dentro de su sala: su posición. Cada celda guarda su propia lista.
