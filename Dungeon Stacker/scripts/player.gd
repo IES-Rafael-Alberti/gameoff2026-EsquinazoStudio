@@ -21,6 +21,11 @@ signal caida_terminada
 @export var zona_golpe: Area2D
 @export var onda_ataque: AnimatedSprite2D
 
+@export_group("Sonidos")
+## Suena cuando se cura vida de verdad (con la vida llena no suena). Un AudioStreamPlayer2D con el
+## bus SFX. Opcional.
+@export var sonido_cura: AudioStreamPlayer2D
+
 @export_group("Daño recibido")
 ## Segundos sin poder recibir daño tras un golpe (el sprite parpadea).
 @export var invulnerabilidad := 1.0
@@ -191,6 +196,8 @@ func curar(cantidad: int) -> bool:
 ## Curación real: chirivitas rojas.
 func _on_vida_curada(_cantidad: int) -> void:
 	_mostrar_chirivitas(_chirivitas_curacion)
+	if sonido_cura != null:
+		sonido_cura.play()
 
 ## Poción recogida con la vida ya llena: chirivitas negras.
 func chirivitas_vida_llena() -> void:

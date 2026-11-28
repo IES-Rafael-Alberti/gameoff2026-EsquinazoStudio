@@ -21,6 +21,8 @@
 [ext_resource type="AudioStream" uid="uid://c3s702jnm315" path="res://assets/sounds/sfx/caida.wav" id="12_i4ail"]
 [ext_resource type="AudioStream" uid="uid://cp70p0hg5ifbt" path="res://assets/sounds/sfx/Pasos bucle.wav" id="15_60mlk"]
 [ext_resource type="Script" uid="uid://dbxkrb5gexfvl" path="res://scripts/jugador/jugador_resbalar.gd" id="18_fulsm"]
+[ext_resource type="AudioStream" uid="uid://cihx2jmw7scsd" path="res://assets/sounds/sfx/Ataque rey.wav" id="22_a38lo"]
+[ext_resource type="AudioStream" uid="uid://7hbmki4rc2u6" path="res://assets/sounds/sfx/cura.wav" id="23_4ni07"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8txt3"]
 atlas = ExtResource("3_qfm1y")
@@ -567,7 +569,7 @@ _data = {
 &"caer": SubResource("Animation_qhqgy")
 }
 
-[node name="player" type="CharacterBody2D" unique_id=802599124 node_paths=PackedStringArray("zona_golpe", "onda_ataque")]
+[node name="player" type="CharacterBody2D" unique_id=802599124 node_paths=PackedStringArray("zona_golpe", "onda_ataque", "sonido_cura")]
 z_index = 2
 scale = Vector2(1.6, 1.469)
 collision_layer = 2
@@ -581,6 +583,7 @@ speed = 240.0
 alcance_ataque = 44.0
 zona_golpe = NodePath("ZonaGolpe")
 onda_ataque = NodePath("ZonaGolpe/Onda")
+sonido_cura = NodePath("Sonidos/SonidoCura")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=234885392]
 scale = Vector2(0.125, 0.125)
@@ -654,8 +657,9 @@ script = ExtResource("4_ur7pv")
 script = ExtResource("5_y4r1p")
 sonido_pasos = NodePath("../../Sonidos/SonidoPasos")
 
-[node name="Atacar" type="Node" parent="MaquinaEstados" unique_id=1114941719]
+[node name="Atacar" type="Node" parent="MaquinaEstados" unique_id=1114941719 node_paths=PackedStringArray("sonido_ataque")]
 script = ExtResource("6_d2wvv")
+sonido_ataque = NodePath("../../Sonidos/SonidoAtaque")
 
 [node name="Herido" type="Node" parent="MaquinaEstados" unique_id=1825464734]
 script = ExtResource("7_3v2ag")
@@ -676,4 +680,12 @@ stream = ExtResource("15_60mlk")
 bus = &"SFX"
 
 [node name="SonidoCaer" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=492739312]
+bus = &"SFX"
+
+[node name="SonidoAtaque" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=894425719]
+stream = ExtResource("22_a38lo")
+bus = &"SFX"
+
+[node name="SonidoCura" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=1406163153]
+stream = ExtResource("23_4ni07")
 bus = &"SFX"
