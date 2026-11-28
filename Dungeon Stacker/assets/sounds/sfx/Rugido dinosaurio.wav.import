@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bgbgbh5cqx7uf"
-path="res://.godot/imported/Rugido dinosaurio.wav-1f55d2397bf9d0da7d54eeff4d1928db.sample"
+path="res://.godot/imported/Rugido dinosaurio.wav-bc699c3aedbc80bdb7025e0b4c5e9332.sample"
 
 [deps]
 
-source_file="res://Sonidos juego/Rugido dinosaurio.wav"
-dest_files=["res://.godot/imported/Rugido dinosaurio.wav-1f55d2397bf9d0da7d54eeff4d1928db.sample"]
+source_file="res://assets/sounds/sfx/Rugido dinosaurio.wav"
+dest_files=["res://.godot/imported/Rugido dinosaurio.wav-bc699c3aedbc80bdb7025e0b4c5e9332.sample"]
 
 [params]
 

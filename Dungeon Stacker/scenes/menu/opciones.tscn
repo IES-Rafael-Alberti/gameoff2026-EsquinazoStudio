@@ -25,7 +25,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="Opciones" type="Control" unique_id=2128798694]
+[node name="Opciones" type="Control" unique_id=2128798694 node_paths=PackedStringArray("deslizador_master", "deslizador_musica", "deslizador_sfx")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,6 +33,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dqsu3")
+deslizador_master = NodePath("Master")
+deslizador_musica = NodePath("Music")
+deslizador_sfx = NodePath("SFX")
 metadata/_edit_vertical_guides_ = [1472.0]
 metadata/_edit_horizontal_guides_ = [384.0]
 

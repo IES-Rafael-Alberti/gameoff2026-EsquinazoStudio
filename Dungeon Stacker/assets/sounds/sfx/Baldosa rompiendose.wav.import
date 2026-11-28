@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://oe3ytial2c7e"
-path="res://.godot/imported/Baldosa rompiendose.wav-80475fba5ba3447095dae21e5d94bb6a.sample"
+path="res://.godot/imported/Baldosa rompiendose.wav-fb9c96055d5a0a1b34879ab2ef414617.sample"
 
 [deps]
 
-source_file="res://Sonidos juego/Baldosa rompiendose.wav"
-dest_files=["res://.godot/imported/Baldosa rompiendose.wav-80475fba5ba3447095dae21e5d94bb6a.sample"]
+source_file="res://assets/sounds/sfx/Baldosa rompiendose.wav"
+dest_files=["res://.godot/imported/Baldosa rompiendose.wav-fb9c96055d5a0a1b34879ab2ef414617.sample"]
 
 [params]
 

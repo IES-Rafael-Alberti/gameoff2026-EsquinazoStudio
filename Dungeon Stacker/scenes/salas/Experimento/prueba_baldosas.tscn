@@ -10,14 +10,28 @@
 [node name="HabitacionBase" unique_id=1972970273 instance=ExtResource("1_hupk4")]
 
 [node name="Lanzallamas" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="0" unique_id=1214608391 node_paths=PackedStringArray("placas") instance=ExtResource("2_nn23d")]
-position = Vector2(544, 192)
+position = Vector2(992, 352)
 placas = [NodePath("../Placa"), NodePath("../../Placa")]
 
-[node name="Placa" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="1" unique_id=909371902 instance=ExtResource("3_0xe0q")]
+[node name="Lanzallamas2" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="1" unique_id=427075572 node_paths=PackedStringArray("placas") instance=ExtResource("2_nn23d")]
+position = Vector2(992, 416)
+rotation = 1.5707964
+placas = [NodePath("../Placa"), NodePath("../../Placa")]
+
+[node name="Lanzallamas3" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="2" unique_id=1642947684 node_paths=PackedStringArray("placas") instance=ExtResource("2_nn23d")]
+position = Vector2(928, 416)
+rotation = 3.1415927
+placas = [NodePath("../Placa"), NodePath("../../Placa")]
+
+[node name="Lanzallamas4" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="3" unique_id=57235857 node_paths=PackedStringArray("placas") instance=ExtResource("2_nn23d")]
+position = Vector2(928, 352)
+rotation = -1.5707964
+placas = [NodePath("../Placa"), NodePath("../../Placa")]
+
+[node name="Placa" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="4" unique_id=909371902 instance=ExtResource("3_0xe0q")]
 position = Vector2(1056, 768)
 
 [node name="CambiadorBaldosas" parent="." index="8" unique_id=970107115 node_paths=PackedStringArray("placas") instance=ExtResource("2_rf64y")]
-position = Vector2(0, -32)
 tile_map_data = PackedByteArray("AAAIAA4AAAAAAAEAAAAIAA0AAAAAAAAAAAAIAAwAAAAAAAEAAAAIAAsAAAAAAAAAAAAJAAsAAAAAAAAAAAAKAAsAAAAAAAAAAAALAAsAAAAAAAAAAAALAAwAAAAAAAAAAAALAA0AAAAAAAAAAAALAA4AAAAAAAAAAAAJAA4AAAAAAAAAAAAKAA4AAAAAAAEAAAAJAA0AAAAAAAAAAAAKAA0AAAAAAAEAAAAKAAwAAAAAAAEAAAAJAAwAAAAAAAEAAAAMAA4AAAAAAAEAAAAMAA0AAAAAAAEAAAAMAAwAAAAAAAEAAAAMAAsAAAAAAAEAAAALAAoAAAAAAAEAAAAMAAoAAAAAAAEAAAAKAAoAAAAAAAEAAAAJAAoAAAAAAAEAAAAIAAoAAAAAAAEAAAANAA4AAAAAAAAAAAANAA0AAAAAAAAAAAANAAwAAAAAAAAAAAANAAsAAAAAAAAAAAANAAoAAAAAAAAAAAANAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAA=")
 placas = [NodePath("../Placa")]
 

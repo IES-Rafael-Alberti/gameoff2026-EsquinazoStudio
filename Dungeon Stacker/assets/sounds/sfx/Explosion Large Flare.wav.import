@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dgnwcj5wmbold"
-path="res://.godot/imported/Explosion Large Flare.wav-5321d0e7adbd8b64d4fbb4fb4ed0814d.sample"
+path="res://.godot/imported/Explosion Large Flare.wav-aec75efae773151d92e2011db1444067.sample"
 
 [deps]
 
-source_file="res://Sonidos juego/Explosion Large Flare.wav"
-dest_files=["res://.godot/imported/Explosion Large Flare.wav-5321d0e7adbd8b64d4fbb4fb4ed0814d.sample"]
+source_file="res://assets/sounds/sfx/Explosion Large Flare.wav"
+dest_files=["res://.godot/imported/Explosion Large Flare.wav-aec75efae773151d92e2011db1444067.sample"]
 
 [params]
 

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://c7f0ghuq3ns7x"
-path="res://.godot/imported/Flamethrower Burst 03.wav-66967145d623e981f90570f91ea14f15.sample"
+path="res://.godot/imported/Flamethrower Burst 03.wav-5e93268d6a77924c81eb920f7ae20fdc.sample"
 
 [deps]
 
-source_file="res://Sonidos juego/Flamethrower Burst 03.wav"
-dest_files=["res://.godot/imported/Flamethrower Burst 03.wav-66967145d623e981f90570f91ea14f15.sample"]
+source_file="res://assets/sounds/sfx/Flamethrower Burst 03.wav"
+dest_files=["res://.godot/imported/Flamethrower Burst 03.wav-5e93268d6a77924c81eb920f7ae20fdc.sample"]
 
 [params]
 

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://juqkwfxx1a25"
-path="res://.godot/imported/Ataque enemigo.wav-f26d47bd7c1af236432ad598b190b14e.sample"
+path="res://.godot/imported/Ataque enemigo.wav-9c0016664586de121e0eb717c9c2bec8.sample"
 
 [deps]
 
-source_file="res://Sonidos juego/Ataque enemigo.wav"
-dest_files=["res://.godot/imported/Ataque enemigo.wav-f26d47bd7c1af236432ad598b190b14e.sample"]
+source_file="res://assets/sounds/sfx/Ataque enemigo.wav"
+dest_files=["res://.godot/imported/Ataque enemigo.wav-9c0016664586de121e0eb717c9c2bec8.sample"]
 
 [params]
 

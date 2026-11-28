@@ -22,6 +22,8 @@ extends Peligro
 ##     └ Fin    (AnimatedSprite2D: ídem)
 ## Las animaciones y su velocidad se hacen en el editor, en el SpriteFrames de cada pieza.
 ## Dejar el Lanzallamas con escala 1: la separación entre piezas está en píxeles.
+## Si apunta hacia la izquierda (rotación de unos 180º), el arma y la llama se reflejan en
+## vertical para que el dibujo no quede boca abajo. Hacia arriba y hacia abajo solo rotan.
 
 enum Fase { APAGADA, ESPERANDO_JUGADOR, RETARDO, ESPERA, AVISO, ACTIVA }
 
@@ -72,16 +74,15 @@ var _piezas_centro: Array[Node2D] = []
 @onready var _fin: Node2D = $Llama/Fin
 @onready var _forma: CollisionShape2D = $CollisionShape2D
 
-
 func _init() -> void:
 	# Valores de partida distintos a los de Peligro: daño continuo y sin retroceso.
 	intervalo_dano = 0.0
 	retroceso = false
 
-
 func _ready() -> void:
 	super._ready()
 	_montar_llama()
+	_orientar_dibujo()
 	activo = false # el daño solo está activo mientras la llama está encendida
 	_poner_llama(false)
 
@@ -90,7 +91,6 @@ func _ready() -> void:
 			placa.activada.connect(alternar)
 	if not empieza_encendido:
 		return
-
 	if retardo_inicio > 0.0:
 		_habitacion = _buscar_habitacion()
 		if _habitacion == null:
@@ -101,7 +101,6 @@ func _ready() -> void:
 	else:
 		_cambiar_fase(Fase.AVISO)
 
-
 # Sin awaits: la sala se destruye al salir de ella y un temporizador pendiente intentaría
 # seguir sobre un nodo que ya no existe.
 func _physics_process(delta: float) -> void:
@@ -110,13 +109,11 @@ func _physics_process(delta: float) -> void:
 		return
 	if fase == Fase.ACTIVA and infinita:
 		return
-
 	_tiempo -= delta
 	if fase == Fase.AVISO:
 		_parpadear()
 	if _tiempo > 0.0:
 		return
-
 	match fase:
 		Fase.RETARDO, Fase.ESPERA:
 			_cambiar_fase(Fase.AVISO)
@@ -125,18 +122,15 @@ func _physics_process(delta: float) -> void:
 		Fase.ACTIVA:
 			_cambiar_fase(Fase.ESPERA)
 
-
 ## Lo enciende desde fuera: empieza por el aviso, sin esperar el retardo. No hace nada si ya
 ## está en marcha.
 func encender() -> void:
 	if fase == Fase.APAGADA or fase == Fase.ESPERANDO_JUGADOR:
 		_cambiar_fase(Fase.AVISO)
 
-
 ## Lo apaga desde fuera: la llama desaparece y el ciclo se para.
 func apagar() -> void:
 	_cambiar_fase(Fase.APAGADA)
-
 
 func alternar() -> void:
 	if fase == Fase.APAGADA or fase == Fase.ESPERANDO_JUGADOR:
@@ -144,11 +138,9 @@ func alternar() -> void:
 	else:
 		apagar()
 
-
 func _on_jugador_entro() -> void:
 	if fase == Fase.ESPERANDO_JUGADOR:
 		_cambiar_fase(Fase.RETARDO)
-
 
 func _cambiar_fase(nueva: Fase) -> void:
 	fase = nueva
@@ -173,7 +165,6 @@ func _cambiar_fase(nueva: Fase) -> void:
 			_poner_llama(true)
 			activo = true
 
-
 ## El arma alterna entre su color y el rojo durante el aviso.
 func _parpadear() -> void:
 	if duracion_aviso <= 0.0:
@@ -181,7 +172,6 @@ func _parpadear() -> void:
 	var avance := 1.0 - clampf(_tiempo / duracion_aviso, 0.0, 1.0)
 	var en_rojo := int(avance * parpadeos_aviso * 2.0) % 2 == 0
 	_arma.modulate = color_aviso if en_rojo else Color.WHITE
-
 
 ## Coloca arma, inicio, centros y fin en fila, y ajusta la zona de daño a su longitud.
 func _montar_llama() -> void:
@@ -210,6 +200,15 @@ func _montar_llama() -> void:
 	_forma.shape = forma
 	_forma.position = Vector2(separacion / 2.0 + anchura / 2.0, 0.0)
 
+## Al apuntar hacia la izquierda, girar el nodo 180º dejaría el dibujo boca abajo: se refleja
+## en vertical el arma y la llama (la zona de daño no cambia, es simétrica).
+func _orientar_dibujo() -> void:
+	if cos(global_rotation) >= -0.01:
+		return # hacia la derecha, arriba o abajo: el giro normal basta
+	var arma := _arma as Node2D
+	if arma != null:
+		arma.scale.y = -arma.scale.y
+	_llama.scale.y = -_llama.scale.y
 
 ## Muestra u oculta la llama y arranca o para las animaciones de sus piezas.
 func _poner_llama(encendida: bool) -> void:
@@ -224,7 +223,6 @@ func _poner_llama(encendida: bool) -> void:
 			animada.play()
 		else:
 			animada.stop()
-
 
 func _buscar_habitacion() -> Habitacion:
 	var nodo := get_parent()
