@@ -16,6 +16,9 @@ var modo := Modo.MAZMORRA
 ## mazmorra, "controles" se coloca en la misma posición que este. Opcional: sin él, el texto de
 ## la mazmorra se queda donde lo pusiste en el editor.
 @export var controles_tetris: Control
+## Suena al pasar de tetris a mazmorra y al revés (solo cuando el cambio se hace, no al empezar el
+## nivel). Un AudioStreamPlayer con el bus SFX. Opcional.
+@export var sonido_cambio_modo: AudioStreamPlayer
 
 ## Antes de que nada del tablero lea su configuración (el padre entra en el árbol antes que sus
 ## hijos), se pone la del nivel elegido en el menú. Sin nivel elegido (F6 sobre esta escena)
@@ -61,6 +64,8 @@ func cambiar_modo() -> void:
 		modo = Modo.MAZMORRA
 	else:
 		modo = Modo.TETRIS
+	if sonido_cambio_modo != null:
+		sonido_cambio_modo.play()
 	_aplicar_modo()
 
 ## Solo el modo activo se ve y recibe entrada y procesamiento; el otro queda congelado.

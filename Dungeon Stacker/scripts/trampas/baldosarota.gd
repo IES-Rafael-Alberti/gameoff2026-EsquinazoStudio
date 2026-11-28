@@ -6,6 +6,9 @@ extends Area2D
 
 signal rota(baldosa: BaldosaRota)
 
+## Sonido al romperse: un AudioStreamPlayer2D hijo de la baldosa (bus SFX). Opcional.
+@export var sonido: AudioStreamPlayer2D
+
 var _jugador_dentro := false
 var _rota := false
 
@@ -37,6 +40,8 @@ func _on_body_exited(body: Node2D) -> void:
 	_rota = true
 	_sprite.visible = false
 	_navegacion.enabled = false
+	if sonido != null:
+		sonido.play()
 	rota.emit(self)
 
 
