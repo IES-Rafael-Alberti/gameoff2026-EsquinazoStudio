@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://ggm2i2hxrt00" path="res://scripts/jugador/jugador_muerte.gd" id="9_f1ej7"]
 [ext_resource type="Texture2D" uid="uid://bae3ugb0auep7" path="res://assets/sprites/personaje/Andar Izquierda.png" id="10_l71n6"]
 [ext_resource type="Texture2D" uid="uid://i5p4bq5wquly" path="res://assets/sprites/personaje/Area ataque.png" id="11_4r5pv"]
+[ext_resource type="AudioStream" uid="uid://c3s702jnm315" path="res://assets/sounds/sfx/caida.wav" id="12_i4ail"]
 [ext_resource type="AudioStream" uid="uid://cp70p0hg5ifbt" path="res://assets/sounds/sfx/Pasos bucle.wav" id="15_60mlk"]
 [ext_resource type="Script" uid="uid://dbxkrb5gexfvl" path="res://scripts/jugador/jugador_resbalar.gd" id="18_fulsm"]
 
@@ -544,6 +545,21 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(0.125, 0.125), Vector2(1e-05, 1e-05)]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sonidos/SonidoCaer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("12_i4ail")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dqkch"]
 _data = {
@@ -657,4 +673,7 @@ script = ExtResource("18_fulsm")
 
 [node name="SonidoPasos" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=475222552]
 stream = ExtResource("15_60mlk")
+bus = &"SFX"
+
+[node name="SonidoCaer" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=492739312]
 bus = &"SFX"
