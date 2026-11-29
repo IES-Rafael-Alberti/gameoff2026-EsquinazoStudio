@@ -116,11 +116,12 @@ height = 160
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gqhdy"]
 size = Vector2(180, 180)
 
-[node name="Juego" type="Node" unique_id=1710010088 node_paths=PackedStringArray("pantalla_muerte", "controles", "controles_tetris", "sonido_cambio_modo")]
+[node name="Juego" type="Node" unique_id=1710010088 node_paths=PackedStringArray("pantalla_muerte", "controles", "controles_tetris", "leyenda", "sonido_cambio_modo")]
 script = ExtResource("1_x4n2o")
 pantalla_muerte = NodePath("PantallaMuerte")
 controles = NodePath("Mazmorra/Interfaz/Controles")
 controles_tetris = NodePath("Tetris/PanelIzquierdo/Controles")
+leyenda = NodePath("Leyenda")
 sonido_cambio_modo = NodePath("SonidoCambiarModo")
 metadata/_edit_horizontal_guides_ = [847.0]
 
@@ -225,15 +226,16 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = -1
 offset_left = 16.0
-offset_top = 503.0
+offset_top = 504.0
 offset_right = 309.0
-offset_bottom = 604.0
+offset_bottom = 584.0
 scale = Vector2(0.75, 0.75)
 mouse_filter = 2
 theme_override_constants/separation = 12
 
 [node name="Icono" type="TextureRect" parent="Leyenda/Fila4" unique_id=1438796167]
-custom_minimum_size = Vector2(64, 80)
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("28_kf4jg")

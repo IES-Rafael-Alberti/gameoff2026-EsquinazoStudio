@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dwv2iyh8xsoov"
+path="res://.godot/imported/fin de nivel.wav-8b72ec9cb7dba3e05eeb4f9c9a1461d6.sample"
+
+[deps]
+
+source_file="res://assets/sounds/sfx/fin de nivel.wav"
+dest_files=["res://.godot/imported/fin de nivel.wav-8b72ec9cb7dba3e05eeb4f9c9a1461d6.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

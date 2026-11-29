@@ -74,7 +74,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="Niveles" type="Control" unique_id=2128798694 node_paths=PackedStringArray("botones_nivel")]
+[node name="Niveles" type="Control" unique_id=2128798694]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -82,7 +82,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cddyd")
-botones_nivel = [NodePath("Level1Button"), NodePath("Level2Button"), NodePath("Level3Button"), NodePath("Level4Button")]
 metadata/_edit_vertical_guides_ = [480.0, 1058.0, 850.0]
 metadata/_edit_horizontal_guides_ = [288.0, 608.0]
 
@@ -216,7 +215,12 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_kxtlq")
 text = "RETURN"
 
 [connection signal="pressed" from="Level1Button" to="." method="_on_tutorial_pressed"]
+[connection signal="pressed" from="Level1Button" to="." method="_on_boton_pressed"]
 [connection signal="pressed" from="Level2Button" to="." method="_on_nivel_1_pressed"]
+[connection signal="pressed" from="Level2Button" to="." method="_on_boton_pressed"]
 [connection signal="pressed" from="Level3Button" to="." method="_on_nivel_2_pressed"]
+[connection signal="pressed" from="Level3Button" to="." method="_on_boton_pressed"]
 [connection signal="pressed" from="Level4Button" to="." method="_on_nivel_3_pressed"]
+[connection signal="pressed" from="Level4Button" to="." method="_on_boton_pressed"]
 [connection signal="pressed" from="Volver" to="." method="_on_volver_pressed"]
+[connection signal="pressed" from="Volver" to="." method="_on_boton_pressed"]

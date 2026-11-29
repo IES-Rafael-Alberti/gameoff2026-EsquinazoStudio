@@ -123,3 +123,4 @@ text = "RETURN"
 [connection signal="value_changed" from="Music" to="." method="_on_music_value_changed"]
 [connection signal="value_changed" from="SFX" to="." method="_on_sfx_value_changed"]
 [connection signal="pressed" from="Volver" to="." method="_on_volver_pressed"]
+[connection signal="pressed" from="Volver" to="." method="_on_boton_pressed"]

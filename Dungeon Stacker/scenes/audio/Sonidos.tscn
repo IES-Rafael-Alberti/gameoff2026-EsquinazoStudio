@@ -5,8 +5,8 @@
 
 [node name="Sonidos" type="Node" unique_id=22089738 node_paths=PackedStringArray("click_boton")]
 script = ExtResource("1_lhhlw")
-click_boton = NodePath("AudioStreamPlayer")
+click_boton = NodePath("Click")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1374929282]
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=1374929282]
 stream = ExtResource("2_6jvru")
 bus = &"SFX"

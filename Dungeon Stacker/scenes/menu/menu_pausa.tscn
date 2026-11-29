@@ -78,10 +78,8 @@ metadata/_edit_vertical_guides_ = [1921.0, 960.0]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=572782468]
 layout_mode = 0
-offset_left = 491.63
-offset_top = 157.255
-offset_right = 2475.63
-offset_bottom = 1309.255
+offset_right = 1920.0
+offset_bottom = 1080.0
 color = Color(0, 0, 0, 0.19607843)
 
 [node name="PanelPrincipal" type="Control" parent="." unique_id=1724485117]
@@ -150,7 +148,11 @@ visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="PanelPrincipal/Reanudar" to="." method="_on_reanudar_pressed"]
+[connection signal="pressed" from="PanelPrincipal/Reanudar" to="." method="_on_boton_pressed"]
 [connection signal="pressed" from="PanelPrincipal/Reiniciar" to="." method="_on_reiniciar_pressed"]
+[connection signal="pressed" from="PanelPrincipal/Reiniciar" to="." method="_on_boton_pressed"]
 [connection signal="pressed" from="PanelPrincipal/Opciones2" to="." method="_on_opciones_pressed"]
+[connection signal="pressed" from="PanelPrincipal/Opciones2" to="." method="_on_boton_pressed"]
 [connection signal="pressed" from="PanelPrincipal/Menu" to="." method="_on_menu_principal_pressed"]
+[connection signal="pressed" from="PanelPrincipal/Menu" to="." method="_on_boton_pressed"]
 [connection signal="cerrado" from="Opciones" to="." method="_on_opciones_cerrado"]
