@@ -23,6 +23,9 @@ signal barreras_a_apagar_pedidas(grupos: Array[StringName])
 ## Suena una sola vez cuando las puertas se abren tras un combate o puzle (no una por puerta).
 ## AudioStreamPlayer2D hijo de la sala (bus SFX). Opcional.
 @export var sonido_abrir_puertas: AudioStreamPlayer2D
+## Suena una sola vez cuando las puertas se cierran al empezar un combate o puzle.
+## AudioStreamPlayer2D hijo de la sala (bus SFX). Opcional.
+@export var sonido_cerrar_puertas: AudioStreamPlayer2D
 
 var posicion_tablero := Vector2i.ZERO
 var categoria: CategoriaSala
@@ -267,8 +270,9 @@ func _actualizar_puertas() -> void:
 			puerta.cerrar()
 		else:
 			puerta.abrir()
-	if not debe_cerrar and sonido_abrir_puertas != null:
-		sonido_abrir_puertas.play()
+	var sonido := sonido_cerrar_puertas if debe_cerrar else sonido_abrir_puertas
+	if sonido != null:
+		sonido.play()
 
 func cerrar() -> void:
 	_cerrando = true

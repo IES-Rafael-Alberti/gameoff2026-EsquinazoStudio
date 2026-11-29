@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://lms712vs40ot" path="res://scenes/mazmorra/puerta.tscn" id="3_egxel"]
 [ext_resource type="AudioStream" uid="uid://cfiqr6f385jwa" path="res://assets/sounds/sfx/door.wav" id="4_eikff"]
 [ext_resource type="PackedScene" uid="uid://b6gcy3tgbshv2" path="res://scenes/_Componentes/Puzle.tscn" id="5_3bv12"]
+[ext_resource type="AudioStream" uid="uid://xcwntaldehgv" path="res://assets/sounds/sfx/door closed.wav" id="5_7wmh4"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_4usg8"]
 vertices = PackedVector2Array(256, 256, -256, 256, -256, -256, 256, -256)
@@ -128,6 +129,10 @@ script = ExtResource("3_7pj2k")
 
 [node name="SonidoAbrirPuerta" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=521481399]
 stream = ExtResource("4_eikff")
+bus = &"SFX"
+
+[node name="SonidoCerrarPuerta" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=2005414809]
+stream = ExtResource("5_7wmh4")
 bus = &"SFX"
 
 [node name="Puertas" type="Node2D" parent="." unique_id=1354287463]
