@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c6rnmi8ud5mre"
+path="res://.godot/imported/guardar pieza.wav-ff8efd9ca9fd4380f6111fef9d50cfbc.sample"
+
+[deps]
+
+source_file="res://assets/sounds/sfx/guardar pieza.wav"
+dest_files=["res://.godot/imported/guardar pieza.wav-ff8efd9ca9fd4380f6111fef9d50cfbc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
