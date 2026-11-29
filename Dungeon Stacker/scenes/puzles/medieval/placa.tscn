@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dsfgu64hsdtnk" path="res://scripts/puzles/placa.gd" id="1_dcmf6"]
 [ext_resource type="Texture2D" uid="uid://c2236sptj5ycq" path="res://assets/sprites/tiles/medieval.png" id="2_linji"]
+[ext_resource type="AudioStream" uid="uid://kfce48otae0p" path="res://assets/sounds/sfx/boton pulsar.wav" id="3_gmpdi"]
+[ext_resource type="AudioStream" uid="uid://btkxxgyiee7vl" path="res://assets/sounds/sfx/boton soltar.wav" id="4_jur4g"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_linji"]
 atlas = ExtResource("2_linji")
@@ -16,14 +18,24 @@ filter_clip = true
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mjkrw"]
 size = Vector2(32, 32)
 
-[node name="Placa" type="Area2D" unique_id=909371902]
+[node name="Placa" type="Area2D" unique_id=909371902 node_paths=PackedStringArray("sonido_pulsar", "sonido_soltar")]
 collision_layer = 0
 collision_mask = 6
 script = ExtResource("1_dcmf6")
 sprite_levantada = SubResource("AtlasTexture_linji")
 sprite_hundida = SubResource("AtlasTexture_hov1w")
+sonido_pulsar = NodePath("SonidoPulsar")
+sonido_soltar = NodePath("SonidoSoltar")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1691265324]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=517540391]
 shape = SubResource("RectangleShape2D_mjkrw")
+
+[node name="SonidoPulsar" type="AudioStreamPlayer2D" parent="." unique_id=1430419584]
+stream = ExtResource("3_gmpdi")
+bus = &"SFX"
+
+[node name="SonidoSoltar" type="AudioStreamPlayer2D" parent="." unique_id=1662991995]
+stream = ExtResource("4_jur4g")
+bus = &"SFX"

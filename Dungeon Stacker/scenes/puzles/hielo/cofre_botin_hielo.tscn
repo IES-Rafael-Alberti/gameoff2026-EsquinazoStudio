@@ -11,6 +11,7 @@ region = Rect2(1536, 2048, 512, 512)
 atlas = ExtResource("2_smlit")
 region = Rect2(1536, 1536, 512, 512)
 
-[node name="CofreBotin" unique_id=2110658979 instance=ExtResource("1_v72kp")]
+[node name="CofreBotin" unique_id=2110658979 node_paths=PackedStringArray("sonido") instance=ExtResource("1_v72kp")]
+sonido = NodePath("AudioStreamPlayer2D")
 sprite_cerrado = SubResource("AtlasTexture_smlit")
 sprite_abierto = SubResource("AtlasTexture_kaeey")

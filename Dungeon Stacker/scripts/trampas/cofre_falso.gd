@@ -34,6 +34,11 @@ const MODO_CONTACTO := 2
 ## Segundos entre la apertura y la aparición (para dar tiempo a una animación de apertura).
 @export var retardo_aparicion := 0.0
 
+@export_group("Sonido")
+## Suena al abrirse (solo la primera vez, no al volver a una sala con el cofre ya abierto).
+## AudioStreamPlayer2D hijo del cofre (bus SFX). Opcional.
+@export var sonido: AudioStreamPlayer2D
+
 @export_group("Sprites")
 @export var sprite_cerrado: Texture2D
 @export var sprite_abierto: Texture2D
@@ -64,6 +69,8 @@ func _abrir() -> void:
 		return
 	abierto = true
 	_poner_sprite(true)
+	if sonido != null:
+		sonido.play()
 	if _zona_contacto != null:
 		_zona_contacto.set_deferred("monitoring", false)
 	# Tras abrirse ya no estorba: el enemigo sale justo encima y no debe quedarse atrapado.

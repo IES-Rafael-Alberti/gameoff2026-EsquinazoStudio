@@ -23,6 +23,9 @@
 [ext_resource type="Script" uid="uid://dbxkrb5gexfvl" path="res://scripts/jugador/jugador_resbalar.gd" id="18_fulsm"]
 [ext_resource type="AudioStream" uid="uid://cihx2jmw7scsd" path="res://assets/sounds/sfx/Ataque rey.wav" id="22_a38lo"]
 [ext_resource type="AudioStream" uid="uid://7hbmki4rc2u6" path="res://assets/sounds/sfx/cura.wav" id="23_4ni07"]
+[ext_resource type="AudioStream" uid="uid://c8tun5fwdmt6w" path="res://assets/sounds/sfx/grito1.wav" id="24_ujl30"]
+[ext_resource type="AudioStream" uid="uid://cvkdrk0fpc04f" path="res://assets/sounds/sfx/grito2.wav" id="25_31cv2"]
+[ext_resource type="AudioStream" uid="uid://cg7j7vbf4ks7s" path="res://assets/sounds/sfx/grito3.wav" id="26_pf23h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8txt3"]
 atlas = ExtResource("3_qfm1y")
@@ -569,6 +572,12 @@ _data = {
 &"caer": SubResource("Animation_qhqgy")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mjkrw"]
+streams_count = 3
+stream_0/stream = ExtResource("24_ujl30")
+stream_1/stream = ExtResource("25_31cv2")
+stream_2/stream = ExtResource("26_pf23h")
+
 [node name="player" type="CharacterBody2D" unique_id=802599124 node_paths=PackedStringArray("zona_golpe", "onda_ataque", "sonido_cura")]
 z_index = 2
 scale = Vector2(1.6, 1.469)
@@ -688,4 +697,8 @@ bus = &"SFX"
 
 [node name="SonidoCura" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=1406163153]
 stream = ExtResource("23_4ni07")
+bus = &"SFX"
+
+[node name="SonidoDano" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=1794156013]
+stream = SubResource("AudioStreamRandomizer_mjkrw")
 bus = &"SFX"
