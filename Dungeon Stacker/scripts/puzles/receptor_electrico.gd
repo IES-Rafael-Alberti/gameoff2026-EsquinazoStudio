@@ -7,9 +7,6 @@ extends Node2D
 
 enum Accion { NADA, ALTERNAR, ENCENDER, APAGAR }
 
-## Se emite cuando la luz llega (true) o se corta (false) en la casilla del receptor.
-signal corriente_cambiada(hay_corriente: bool)
-
 @export_group("Efecto")
 ## Qué hace a los destinos cuando la corriente llega a este receptor.
 @export var al_llegar_corriente := Accion.NADA
@@ -21,7 +18,6 @@ signal corriente_cambiada(hay_corriente: bool)
 
 ## Lo llama la CapaElectrica.
 func recibir_corriente(hay_corriente: bool) -> void:
-	corriente_cambiada.emit(hay_corriente)
 	var accion := al_llegar_corriente if hay_corriente else al_cortarse_corriente
 	for destino in destinos:
 		if destino == null:

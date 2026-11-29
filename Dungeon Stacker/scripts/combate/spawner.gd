@@ -96,7 +96,6 @@ func _empezar() -> void:
 
 ## El desafío de la sala se ha acabado: deja de invocar y, si toca, quita lo invocado.
 func _apagar() -> void:
-	print("[Spawner] apagado, vivos: ", _vivos.size())
 	_apagado = true
 	set_physics_process(false)
 	if not eliminar_invocados:

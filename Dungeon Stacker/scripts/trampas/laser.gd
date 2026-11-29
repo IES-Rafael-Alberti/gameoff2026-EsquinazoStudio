@@ -31,9 +31,6 @@ extends Peligro
 ## Las animaciones y su velocidad se hacen en el editor, en el SpriteFrames de cada pieza. El
 ## centro solo se ve encendido; los emisores cambian entre "encendido" y "apagado".
 
-## Se emite al encenderse (true) o apagarse (false).
-signal estado_cambiado(encendido: bool)
-
 ## Placas que encienden y apagan el láser: pisar cualquiera alterna. No tienen por qué ser un
 ## desafío. Vacío = no hay botón.
 @export var placas: Array[Placa] = []
@@ -186,7 +183,6 @@ func _poner_estado(nuevo: bool) -> void:
 			pieza.stop()
 	_actualizar_corte(true)
 	_actualizar_navegacion.call_deferred()
-	estado_cambiado.emit(nuevo)
 
 
 ## Mira qué piezas del haz tienen una caja o una pared y recalcula los tramos que siguen activos.

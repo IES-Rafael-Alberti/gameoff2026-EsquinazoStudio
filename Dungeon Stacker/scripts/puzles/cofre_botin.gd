@@ -11,9 +11,6 @@ extends StaticBody2D
 ## por contacto). Opcional: Provisional (un dibujo de relleno mientras no haya sprites).
 ## En el editor: capa Muros (1), sin máscara.
 
-## Se emite al abrirse, con las piezas que ha dado.
-signal abierto(cantidad: int)
-
 ## Lado de la celda en píxeles: el sprite se escala a este tamaño.
 const TAM_CELDA := 64.0
 
@@ -81,7 +78,6 @@ func _abrir() -> void:
 	if _habitacion != null:
 		_habitacion.registrar_cofre_abierto(_clave())
 		_habitacion.entregar_piezas(cantidad)
-	abierto.emit(cantidad)
 
 
 func _calcular_piezas() -> int:

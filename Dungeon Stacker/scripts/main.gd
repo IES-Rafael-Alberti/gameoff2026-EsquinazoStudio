@@ -279,7 +279,6 @@ func fijar_pieza() -> void:
 		bloqueado = true
 		controlador_pieza.limpiar_pieza()
 		actualizar_contador()
-		print("BLOQUEADO - PULSA R PARA REINICIAR")
 		return
 
 	generar_pieza()

@@ -56,8 +56,8 @@ func _input(event: InputEvent) -> void:
 		cambiar_modo()
 
 func cambiar_modo() -> void:
+	# Con la sala sin resolver no se puede salir de la mazmorra.
 	if modo == Modo.MAZMORRA and not _mazmorra.puede_cambiar_modo():
-		print("Sala sin resolver: no se puede cambiar de modo")
 		return
 	if modo == Modo.TETRIS:
 		_mazmorra.sincronizar(_tetris.tablero)
@@ -73,7 +73,6 @@ func _aplicar_modo() -> void:
 	_activar(_tetris, modo == Modo.TETRIS)
 	_activar(_mazmorra, modo == Modo.MAZMORRA)
 	_mazmorra.set_activa(modo == Modo.MAZMORRA)
-	print("Modo: ", Modo.keys()[modo])
 	if controles != null:
 		controles.mostrar_modo(modo == Modo.TETRIS)
 	_igualar_posicion_controles()

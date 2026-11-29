@@ -2,8 +2,6 @@ class_name Habitacion
 extends Node2D
 
 signal jugador_entro
-signal puertas_cerradas
-signal puertas_abiertas
 signal desafios_resueltos
 ## Un desafío que se había resuelto vuelve a estar pendiente.
 signal desafios_reabiertos
@@ -264,10 +262,6 @@ func _actualizar_puertas() -> void:
 			puerta.cerrar()
 		else:
 			puerta.abrir()
-	if debe_cerrar:
-		puertas_cerradas.emit()
-	else:
-		puertas_abiertas.emit()
 
 func cerrar() -> void:
 	_cerrando = true
