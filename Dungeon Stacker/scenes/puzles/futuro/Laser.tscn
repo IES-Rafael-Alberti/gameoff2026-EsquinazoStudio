@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0p3qibis7idp" path="res://scripts/trampas/laser.gd" id="1_w2j2x"]
 [ext_resource type="Texture2D" uid="uid://qcq1s05pw44e" path="res://assets/sprites/tiles/futuro.png" id="2_biir2"]
+[ext_resource type="Shape2D" uid="uid://debayvffsw4e1" path="res://resources/EmisorA.tres" id="3_27voq"]
 [ext_resource type="AudioStream" uid="uid://btdk6fv4uept5" path="res://assets/sounds/sfx/laser apagado.wav" id="3_biir2"]
 [ext_resource type="AudioStream" uid="uid://da8j0dysr6djr" path="res://assets/sounds/sfx/laser.wav" id="3_ktgtd"]
 [ext_resource type="AudioStream" uid="uid://bs7siwo75563n" path="res://assets/sounds/sfx/laser encendido.wav" id="4_27voq"]
@@ -143,8 +144,11 @@ animation = &"apagado"
 [node name="Bloqueo" type="StaticBody2D" parent="." unique_id=1222470930]
 
 [node name="EmisorA" type="CollisionShape2D" parent="Bloqueo" unique_id=331397833]
+shape = ExtResource("3_27voq")
 
 [node name="EmisorB" type="CollisionShape2D" parent="Bloqueo" unique_id=521773348]
+shape = ExtResource("3_27voq")
+debug_color = Color(0.49151397, 0.43284258, 1, 0.41960785)
 
 [node name="BloqueoHaz" type="StaticBody2D" parent="." unique_id=504448727]
 light_mask = 0
