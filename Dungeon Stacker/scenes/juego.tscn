@@ -396,6 +396,7 @@ visible = false
 
 [node name="SonidoCambiarModo" type="AudioStreamPlayer" parent="." unique_id=932242976]
 stream = ExtResource("28_81l22")
+bus = &"SFX"
 
 [connection signal="nivel_completado" from="Mazmorra" to="." method="_on_mazmorra_nivel_completado"]
 [connection signal="reinicio_pedido" from="Menu" to="." method="reiniciar_nivel"]

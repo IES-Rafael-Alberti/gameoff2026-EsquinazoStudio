@@ -509,3 +509,4 @@ vframes = 2
 probabilidad = 25.0
 
 [node name="SonidoAtaque" type="AudioStreamPlayer2D" parent="." index="7" unique_id=665891433]
+bus = &"SFX"
