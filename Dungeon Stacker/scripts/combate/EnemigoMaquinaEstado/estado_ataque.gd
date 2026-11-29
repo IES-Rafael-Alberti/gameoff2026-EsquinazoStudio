@@ -40,6 +40,11 @@ enum Fase { ANTICIPACION, GOLPE, RECUPERACION }
 @export_group("Embestida")
 @export var velocidad_embestida := 240.0
 
+@export_group("Sonido")
+## Suena al empezar el golpe (no la anticipación). Un AudioStreamPlayer2D hijo del enemigo
+## (bus SFX). Opcional: cada enemigo pone el suyo.
+@export var sonido: AudioStreamPlayer2D
+
 @export_group("Animaciones")
 @export var animacion_anticipacion: StringName = &"ataque_anticipacion"
 @export var animacion_golpe: StringName = &"ataque_golpe"
@@ -111,6 +116,8 @@ func _empezar_fase(nueva: Fase) -> void:
 		Fase.GOLPE:
 			_restante = duracion_golpe
 			enemigo.reproducir(animacion_golpe)
+			if sonido != null:
+				sonido.play()
 			if tipo == Tipo.CUERPO_A_CUERPO and zona_golpe != null:
 				zona_golpe.monitoring = true
 		Fase.RECUPERACION:

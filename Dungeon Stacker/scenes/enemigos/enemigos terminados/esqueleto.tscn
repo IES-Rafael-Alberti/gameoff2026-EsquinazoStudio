@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bey2x3ry7ap7f" path="res://assets/sprites/enemigo/esqueleto/Esqueleto ataque.png" id="4_l84dp"]
 [ext_resource type="Texture2D" uid="uid://bxm781id6i8vq" path="res://assets/sprites/enemigo/esqueleto/Esqueleto muerte.png" id="5_o3o3c"]
 [ext_resource type="PackedScene" uid="uid://dtu3yh1sacj6f" path="res://scenes/enemigos/botin_piezas.tscn" id="6_bi4d1"]
+[ext_resource type="AudioStream" uid="uid://juqkwfxx1a25" path="res://assets/sounds/sfx/Ataque enemigo.wav" id="7_l84dp"]
 
 [sub_resource type="Animation" id="Animation_b2cy6"]
 length = 0.001
@@ -727,3 +728,6 @@ vframes = 2
 
 [node name="BotinPiezas" parent="." index="10" unique_id=2125955471 instance=ExtResource("6_bi4d1")]
 probabilidad = 10.0
+
+[node name="SonidoAtaque" parent="." index="11" unique_id=706594516]
+stream = ExtResource("7_l84dp")

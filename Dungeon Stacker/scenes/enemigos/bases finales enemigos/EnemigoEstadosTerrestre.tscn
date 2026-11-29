@@ -7,9 +7,12 @@
 script = ExtResource("2_tnkp4")
 intervalo_ruta = 0.25
 
-[node name="ZonaGolpe" parent="." index="3" unique_id=2003133916]
+[node name="ZonaGolpe" parent="." index="2" unique_id=2003133916]
 light_mask = 0
 visibility_layer = 2
+
+[node name="Ataque" parent="MaquinaEstados" parent_id_path=PackedInt32Array(46075694) index="6" unique_id=1763796683 node_paths=PackedStringArray("sonido")]
+sonido = NodePath("../../SonidoAtaque")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." index="4" unique_id=1587483118]
 path_postprocessing = 1
@@ -18,3 +21,6 @@ radius = 28.0
 neighbor_distance = 150.0
 max_neighbors = 5
 time_horizon_agents = 1.25
+
+[node name="SonidoAtaque" type="AudioStreamPlayer2D" parent="." index="5" unique_id=706594516]
+bus = &"SFX"
