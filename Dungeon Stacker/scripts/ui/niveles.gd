@@ -33,3 +33,7 @@ func _on_nivel_3_pressed() -> void:
 func _on_volver_pressed() -> void:
 	visible = false
 	cerrado.emit()
+
+## Click de botón. Conecta aquí la señal pressed de cada botón (además de su método de siempre).
+func _on_boton_pressed() -> void:
+	Sonidos.sonar_click()

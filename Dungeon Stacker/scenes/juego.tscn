@@ -87,7 +87,7 @@ script = ExtResource("4_c173r")
 categoria = ExtResource("15_spu22")
 peso = 7.0
 
-[sub_resource type="Resource" id="Resource_81l22"]
+[sub_resource type="Resource" id="Resource_xieuk"]
 resource_local_to_scene = true
 script = ExtResource("14_rcahx")
 COLUMNAS = 10
@@ -116,16 +116,17 @@ height = 160
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gqhdy"]
 size = Vector2(180, 180)
 
-[node name="Juego" type="Node" unique_id=1710010088 node_paths=PackedStringArray("pantalla_muerte", "controles", "controles_tetris", "sonido_cambio_modo")]
+[node name="Juego" type="Node" unique_id=1710010088 node_paths=PackedStringArray("pantalla_muerte", "controles", "controles_tetris", "leyenda", "sonido_cambio_modo")]
 script = ExtResource("1_x4n2o")
 pantalla_muerte = NodePath("PantallaMuerte")
 controles = NodePath("Mazmorra/Interfaz/Controles")
 controles_tetris = NodePath("Tetris/PanelIzquierdo/Controles")
+leyenda = NodePath("Leyenda")
 sonido_cambio_modo = NodePath("SonidoCambiarModo")
 metadata/_edit_horizontal_guides_ = [847.0]
 
 [node name="Tetris" parent="." unique_id=545254014 instance=ExtResource("2_pew7j")]
-Configuracion = SubResource("Resource_81l22")
+Configuracion = SubResource("Resource_xieuk")
 
 [node name="Mazmorra" parent="." unique_id=1787572250 instance=ExtResource("4_ervc2")]
 
@@ -225,15 +226,16 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = -1
 offset_left = 16.0
-offset_top = 503.0
+offset_top = 504.0
 offset_right = 309.0
-offset_bottom = 604.0
+offset_bottom = 584.0
 scale = Vector2(0.75, 0.75)
 mouse_filter = 2
 theme_override_constants/separation = 12
 
 [node name="Icono" type="TextureRect" parent="Leyenda/Fila4" unique_id=1438796167]
-custom_minimum_size = Vector2(64, 80)
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("28_kf4jg")
@@ -396,6 +398,7 @@ visible = false
 
 [node name="SonidoCambiarModo" type="AudioStreamPlayer" parent="." unique_id=932242976]
 stream = ExtResource("28_81l22")
+bus = &"SFX"
 
 [connection signal="nivel_completado" from="Mazmorra" to="." method="_on_mazmorra_nivel_completado"]
 [connection signal="reinicio_pedido" from="Menu" to="." method="reiniciar_nivel"]

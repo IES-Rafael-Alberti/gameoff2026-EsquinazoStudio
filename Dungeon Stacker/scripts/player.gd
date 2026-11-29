@@ -25,6 +25,13 @@ signal caida_terminada
 ## Suena cuando se cura vida de verdad (con la vida llena no suena). Un AudioStreamPlayer2D con el
 ## bus SFX. Opcional.
 @export var sonido_cura: AudioStreamPlayer2D
+## Suena al recoger una poción con la vida ya llena (la cura "falla"). Un AudioStreamPlayer2D con
+## el bus SFX. Opcional.
+@export var sonido_cura_fallida: AudioStreamPlayer2D
+## Suena cada vez que recibe daño (también el que lo mata y la caída al vacío). Un
+## AudioStreamPlayer2D con el bus SFX; para tener variedad, su Stream puede ser un
+## AudioStreamRandomizer con varios gritos. Opcional.
+@export var sonido_dano: AudioStreamPlayer2D
 
 @export_group("Daño recibido")
 ## Segundos sin poder recibir daño tras un golpe (el sprite parpadea).
@@ -58,6 +65,7 @@ func _ready() -> void:
 	add_child(vida)
 	vida.murio.connect(_on_vida_murio)
 	vida.curada.connect(_on_vida_curada)
+	vida.danada.connect(_on_vida_danada)
 	_chirivitas_curacion.texture = _crear_textura_chirivita()
 	_chirivitas_llena.texture = _crear_textura_chirivita_con_halo()
 	maquina.iniciar(self)
@@ -193,6 +201,11 @@ func caer_al_vacio(dano: int, destino: Vector2) -> void:
 func curar(cantidad: int) -> bool:
 	return vida.curar(cantidad)
 
+## Cualquier daño real a la vida (tras la invulnerabilidad), también el que mata.
+func _on_vida_danada(_cantidad: int) -> void:
+	if sonido_dano != null:
+		sonido_dano.play()
+
 ## Curación real: chirivitas rojas.
 func _on_vida_curada(_cantidad: int) -> void:
 	_mostrar_chirivitas(_chirivitas_curacion)
@@ -204,6 +217,8 @@ func chirivitas_vida_llena() -> void:
 	if not vida.esta_viva() or not vida.esta_llena():
 		return
 	_mostrar_chirivitas(_chirivitas_llena)
+	if sonido_cura_fallida != null:
+		sonido_cura_fallida.play()
 
 func _mostrar_chirivitas(particulas: CPUParticles2D) -> void:
 	particulas.emitting = true

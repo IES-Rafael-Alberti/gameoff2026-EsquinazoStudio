@@ -18,6 +18,11 @@ extends Peligro
 ## Altura (píxeles) desde la que cae.
 @export var altura_caida := 160.0
 @export_range(0.05, 3.0, 0.05, "suffix:s") var duracion_caida := 0.4
+@export_group("Sonido")
+## Sonido de rodar (wav en bucle: Loop Mode Forward al importarlo). Suena desde que aterriza hasta
+## que se encoge por un vacío o choca con una pared. AudioStreamPlayer2D hijo de la bola (bus
+## SFX): se borra con ella. Opcional.
+@export var sonido_rodar: AudioStreamPlayer2D
 @export_group("Vacío")
 ## Segundos que tarda en encogerse al caer por el vacío.
 @export_range(0.05, 3.0, 0.05, "suffix:s") var duracion_encogido := 0.4
@@ -66,12 +71,16 @@ func _physics_process(delta: float) -> void:
 func _aterrizar() -> void:
 	_fase = Fase.RODANDO
 	activo = true
+	if sonido_rodar != null:
+		sonido_rodar.play()
 
 
 ## Cae por un vacío: deja de hacer daño, se para y se encoge hasta desaparecer.
 func _encoger() -> void:
 	_fase = Fase.ENCOGIENDO
 	activo = false
+	if sonido_rodar != null:
+		sonido_rodar.stop()
 	if sprite == null:
 		queue_free()
 		return

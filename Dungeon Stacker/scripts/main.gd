@@ -22,6 +22,9 @@ static func de(nodo: Node) -> Tetris:
 ## Suena cada vez que el contador de piezas aumenta (cofres, botín de enemigos...), una sola
 ## vez por tanda aunque se sumen varias piezas. Un AudioStreamPlayer con el bus SFX. Opcional.
 @export var sonido_pieza_conseguida: AudioStreamPlayer
+## Suena al guardar la pieza en la reserva o cambiarla por la guardada (solo si se hace de verdad,
+## no cuando la acción no se puede). Un AudioStreamPlayer con el bus SFX. Opcional.
+@export var sonido_pieza_guardada: AudioStreamPlayer
 @export_group("")
 
 @export_group("Aviso de salida")
@@ -279,7 +282,6 @@ func fijar_pieza() -> void:
 		bloqueado = true
 		controlador_pieza.limpiar_pieza()
 		actualizar_contador()
-		print("BLOQUEADO - PULSA R PARA REINICIAR")
 		return
 
 	generar_pieza()
@@ -309,6 +311,8 @@ func guardar_pieza() -> void:
 		pieza_guardada = actual
 		controlador_pieza.establecer_pieza(sacada)
 
+	if sonido_pieza_guardada != null:
+		sonido_pieza_guardada.play()
 	actualizar_hold()
 	actualizar_contador()
 

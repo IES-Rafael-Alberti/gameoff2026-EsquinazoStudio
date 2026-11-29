@@ -228,7 +228,6 @@ func cargar_habitacion(celda: Vector2i, entrada: int = -1) -> void:
 
 	_actualizar_camara()
 	_interfaz.refrescar_minimapa()
-	print("Habitación ", celda, " [", _letra_de(datos_celda.categoria), "] -> ", describir_vecinos(celda))
 	
 ## Pasa a un vestíbulo. columna >= 0: delante de su puerta; columna < 0: en la zona de spawn.
 func _entrar_vestibulo(donde: Lugar, columna: int) -> void:
@@ -245,7 +244,6 @@ func _entrar_vestibulo(donde: Lugar, columna: int) -> void:
 		jugador.global_position = vestibulo.posicion_entrada(columna)
 	_actualizar_camara()
 	_interfaz.refrescar_minimapa()
-	print("Vestíbulo ", Lugar.keys()[donde], " columna ", columna)
 
 
 ## Pinta el contador de piezas del tetris en la interfaz de la mazmorra. Lo conecta Juego.
@@ -303,17 +301,6 @@ func vecinos_de(celda: Vector2i) -> Dictionary:
 		var vector := Puerta.vector_de(dir)
 		vecinos[dir] = hay_conexion(celda + vector) and _paso_permitido(celda, vector)
 	return vecinos
-
-func describir_vecinos(celda: Vector2i) -> String:
-	var nombres := []
-	var vecinos := vecinos_de(celda)
-	for dir in vecinos:
-		if vecinos[dir]:
-			nombres.append(Puerta.Direccion.keys()[dir])
-	return ", ".join(nombres)
-
-func _letra_de(categoria: CategoriaSala) -> String:
-	return "-" if categoria == null else categoria.letra
 
 ## Se llama al pasar de tetris a mazmorra.
 func sincronizar(matriz: Array) -> void:

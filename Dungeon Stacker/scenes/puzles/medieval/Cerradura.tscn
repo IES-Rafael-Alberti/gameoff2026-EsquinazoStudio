@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://kqaubytxgti5" path="res://scripts/puzles/cerradura.gd" id="1_qx8bx"]
 [ext_resource type="Texture2D" uid="uid://c2236sptj5ycq" path="res://assets/sprites/tiles/medieval.png" id="2_qdjdd"]
+[ext_resource type="AudioStream" uid="uid://0nga8wx0gwha" path="res://assets/sounds/sfx/candado.wav" id="3_1t8r3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qx8bx"]
 atlas = ExtResource("2_qdjdd")
@@ -24,3 +25,7 @@ shape = SubResource("RectangleShape2D_mjkrw")
 
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=243430147]
 radius = 40.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1043335943]
+stream = ExtResource("3_1t8r3")
+bus = &"SFX"

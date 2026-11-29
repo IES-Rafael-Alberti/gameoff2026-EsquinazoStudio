@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bmmimprkyw545"
+path="res://.godot/imported/click boton.wav-abec8706f50de24d14bdea35332756dd.sample"
+
+[deps]
+
+source_file="res://assets/sounds/sfx/click boton.wav"
+dest_files=["res://.godot/imported/click boton.wav-abec8706f50de24d14bdea35332756dd.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

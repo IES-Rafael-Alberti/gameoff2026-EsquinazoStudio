@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bs7siwo75563n"
+path="res://.godot/imported/laser encendido.wav-cbe579830be9fb6b1667a5deb2abc337.sample"
+
+[deps]
+
+source_file="res://assets/sounds/sfx/laser encendido.wav"
+dest_files=["res://.godot/imported/laser encendido.wav-cbe579830be9fb6b1667a5deb2abc337.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

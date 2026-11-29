@@ -221,3 +221,4 @@ hframes = 3
 vframes = 2
 
 [node name="SonidoExplosion" type="AudioStreamPlayer2D" parent="." index="6" unique_id=843880425]
+bus = &"SFX"

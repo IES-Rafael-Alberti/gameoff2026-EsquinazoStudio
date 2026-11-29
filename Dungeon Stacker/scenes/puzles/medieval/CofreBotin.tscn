@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dlx828idnyhr4" path="res://scripts/puzles/cofre_botin.gd" id="1_x8d5e"]
 [ext_resource type="Script" uid="uid://cbdw87fav6ajs" path="res://scripts/utilidades/bloqueo_navegacion.gd" id="2_nd3xo"]
 [ext_resource type="Texture2D" uid="uid://c2236sptj5ycq" path="res://assets/sprites/tiles/medieval.png" id="2_yo0s7"]
+[ext_resource type="AudioStream" uid="uid://cve2koqtbxgsa" path="res://assets/sounds/sfx/cofre.wav" id="4_f5s4x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8er28"]
 atlas = ExtResource("2_yo0s7")
@@ -17,9 +18,10 @@ filter_clip = true
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mjkrw"]
 size = Vector2(32, 32)
 
-[node name="CofreBotin" type="StaticBody2D" unique_id=2110658979]
+[node name="CofreBotin" type="StaticBody2D" unique_id=2110658979 node_paths=PackedStringArray("sonido")]
 script = ExtResource("1_x8d5e")
 modos_apertura = 2
+sonido = NodePath("SonidoCofre")
 sprite_cerrado = SubResource("AtlasTexture_8er28")
 sprite_abierto = SubResource("AtlasTexture_ufxmn")
 
@@ -31,3 +33,7 @@ shape = SubResource("RectangleShape2D_mjkrw")
 
 [node name="BloqueoNavegacion" type="Node2D" parent="." unique_id=1192894532]
 script = ExtResource("2_nd3xo")
+
+[node name="SonidoCofre" type="AudioStreamPlayer2D" parent="." unique_id=1499551341]
+stream = ExtResource("4_f5s4x")
+bus = &"SFX"

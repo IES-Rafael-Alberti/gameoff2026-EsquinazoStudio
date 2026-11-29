@@ -11,9 +11,6 @@ extends Node2D
 ## Estructura esperada: Sprite (Sprite2D), Deteccion (Area2D con un CollisionShape2D
 ## circular) y Explosion (Area2D con el script peligro.gd y un rectángulo de 192x192).
 
-## Se emite al explotar, antes de borrarse.
-signal explotada
-
 ## Lado de una casilla en píxeles.
 const TAM_CELDA := 64.0
 
@@ -133,7 +130,6 @@ func _explotar() -> void:
 	_explosion.activo = true
 	if sonido != null:
 		sonido.play()
-	explotada.emit()
 
 	var transcurrido := 0.0
 	var indice := 0

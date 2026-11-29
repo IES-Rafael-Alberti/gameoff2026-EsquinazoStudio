@@ -11,9 +11,6 @@ extends StaticBody2D
 ## por contacto). Opcional: Provisional (un dibujo de relleno mientras no haya sprites).
 ## En el editor: capa Muros (1), sin máscara.
 
-## Se emite al abrirse, con las piezas que ha dado.
-signal abierto(cantidad: int)
-
 ## Lado de la celda en píxeles: el sprite se escala a este tamaño.
 const TAM_CELDA := 64.0
 
@@ -35,6 +32,11 @@ const MODO_CONTACTO := 2
 @export var usar_rango := false
 @export_range(0, 99) var piezas_minimas := 2
 @export_range(0, 99) var piezas_maximas := 4
+
+@export_group("Sonido")
+## Suena al abrirse (solo la primera vez, no al volver a una sala con el cofre ya abierto).
+## AudioStreamPlayer2D hijo del cofre (bus SFX). Opcional.
+@export var sonido: AudioStreamPlayer2D
 
 @export_group("Sprites")
 @export var sprite_cerrado: Texture2D
@@ -74,6 +76,8 @@ func _abrir() -> void:
 		return
 	esta_abierto = true
 	_poner_sprite(true)
+	if sonido != null:
+		sonido.play()
 	if _zona_contacto != null:
 		_zona_contacto.set_deferred("monitoring", false)
 
@@ -81,7 +85,6 @@ func _abrir() -> void:
 	if _habitacion != null:
 		_habitacion.registrar_cofre_abierto(_clave())
 		_habitacion.entregar_piezas(cantidad)
-	abierto.emit(cantidad)
 
 
 func _calcular_piezas() -> int:

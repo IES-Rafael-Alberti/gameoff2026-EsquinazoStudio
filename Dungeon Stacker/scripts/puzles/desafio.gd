@@ -6,10 +6,6 @@ extends Node2D
 ## Se registra solo como desafío de su sala, igual que los enemigos: las puertas se
 ## cierran y no se puede cambiar de modo mientras quede alguno sin resolver.
 
-signal resuelto
-## El puzle ha dejado de cumplirse y vuelve a contar como desafío de la sala.
-signal reabierto
-
 var esta_resuelto := false
 
 var _habitacion: Habitacion
@@ -34,7 +30,6 @@ func resolver() -> void:
 		return
 	esta_resuelto = true
 	_al_resolver()
-	resuelto.emit()
 	if _habitacion != null:
 		_habitacion.resolver_desafio(self)
 
@@ -45,7 +40,6 @@ func desresolver() -> void:
 		return
 	esta_resuelto = false
 	_al_desresolver()
-	reabierto.emit()
 	if _habitacion != null:
 		_habitacion.reabrir_desafio(self)
 

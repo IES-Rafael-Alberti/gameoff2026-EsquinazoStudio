@@ -16,6 +16,9 @@ var modo := Modo.MAZMORRA
 ## mazmorra, "controles" se coloca en la misma posición que este. Opcional: sin él, el texto de
 ## la mazmorra se queda donde lo pusiste en el editor.
 @export var controles_tetris: Control
+## La leyenda de iconos del tetris (el nodo Control "Leyenda"). Solo se ve en modo tetris; en la
+## mazmorra se oculta. Opcional.
+@export var leyenda: Control
 ## Suena al pasar de tetris a mazmorra y al revés (solo cuando el cambio se hace, no al empezar el
 ## nivel). Un AudioStreamPlayer con el bus SFX. Opcional.
 @export var sonido_cambio_modo: AudioStreamPlayer
@@ -56,8 +59,8 @@ func _input(event: InputEvent) -> void:
 		cambiar_modo()
 
 func cambiar_modo() -> void:
+	# Con la sala sin resolver no se puede salir de la mazmorra.
 	if modo == Modo.MAZMORRA and not _mazmorra.puede_cambiar_modo():
-		print("Sala sin resolver: no se puede cambiar de modo")
 		return
 	if modo == Modo.TETRIS:
 		_mazmorra.sincronizar(_tetris.tablero)
@@ -73,7 +76,8 @@ func _aplicar_modo() -> void:
 	_activar(_tetris, modo == Modo.TETRIS)
 	_activar(_mazmorra, modo == Modo.MAZMORRA)
 	_mazmorra.set_activa(modo == Modo.MAZMORRA)
-	print("Modo: ", Modo.keys()[modo])
+	if leyenda != null:
+		leyenda.visible = modo == Modo.TETRIS
 	if controles != null:
 		controles.mostrar_modo(modo == Modo.TETRIS)
 	_igualar_posicion_controles()

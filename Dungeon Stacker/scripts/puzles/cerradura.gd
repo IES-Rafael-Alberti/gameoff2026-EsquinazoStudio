@@ -1,4 +1,3 @@
-
 class_name Cerradura
 extends StaticBody2D
 
@@ -7,6 +6,10 @@ signal abierta_senal
 const TAM_CELDA := 64.0
 
 @export var margen_contacto := 4.0
+
+@export_group("Sonido")
+## Suena al abrirse con la llave. AudioStreamPlayer2D hijo de la cerradura (bus SFX). Opcional.
+@export var sonido: AudioStreamPlayer2D
 
 @export_group("Puzle")
 @export var cuenta_como_requisito := false
@@ -85,7 +88,17 @@ func _abrir() -> void:
 		_habitacion.registrar_cerradura_abierta(_clave())
 
 	abierta_senal.emit()
-	queue_free()
+	_desaparecer()
+
+
+## Se oculta y se borra al acabar el sonido (si no, el sonido se cortaría con ella).
+func _desaparecer() -> void:
+	if sonido == null or sonido.stream == null:
+		queue_free()
+		return
+	visible = false
+	sonido.finished.connect(queue_free)
+	sonido.play()
 
 
 func _clave() -> Vector2i:

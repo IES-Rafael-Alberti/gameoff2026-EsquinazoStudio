@@ -26,6 +26,12 @@ const TAM_CELDA := 64.0
 ## Blanco = sin cambio. El de por defecto es un tono cálido suave.
 @export var color_caja := Color(1.0, 0.88, 0.7)
 
+@export_group("Sonido")
+## Suena al hundirse. AudioStreamPlayer2D hijo de la placa (bus SFX). Opcional.
+@export var sonido_pulsar: AudioStreamPlayer2D
+## Suena al levantarse de verdad (no suena si se_queda_activa, porque no sube). Opcional.
+@export var sonido_soltar: AudioStreamPlayer2D
+
 var activa := false
 
 var _ocupantes: Array[Node2D] = []
@@ -44,7 +50,7 @@ func _ready() -> void:
 ## Vuelve a estar levantada. Si algo válido sigue encima, hay que salir y volver a entrar.
 func reiniciar() -> void:
 	_ocupantes.clear()
-	_poner_activa(false)	
+	_poner_activa(false, false) # el reinicio de la sala la levanta sin sonido
 
 
 ## Deja la placa hundida sin emitir señales (sala ya resuelta).
@@ -77,11 +83,15 @@ func _evaluar() -> void:
 		_poner_activa(false)
 
 
-func _poner_activa(valor: bool) -> void:
+func _poner_activa(valor: bool, con_sonido := true) -> void:
 	if valor == activa:
 		return
 	activa = valor
 	_aplicar_sprite()
+	if con_sonido:
+		var sonido := sonido_pulsar if activa else sonido_soltar
+		if sonido != null:
+			sonido.play()
 	if activa:
 		activada.emit()
 	else:

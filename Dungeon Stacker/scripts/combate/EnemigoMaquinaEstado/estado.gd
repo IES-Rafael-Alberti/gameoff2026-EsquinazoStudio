@@ -9,7 +9,6 @@ extends Node
 ## Se emite para pedir un cambio de estado. "datos" viaja al estado siguiente (entrar()).
 signal terminado(siguiente: StringName, datos: Dictionary)
 
-const APARICION := &"Aparicion"
 const INACTIVO := &"Inactivo"
 const PERSEGUIR := &"Perseguir"
 const ATAQUE := &"Ataque"
