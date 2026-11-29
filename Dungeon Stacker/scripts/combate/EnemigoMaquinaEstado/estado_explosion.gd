@@ -15,12 +15,41 @@ const EXPLOSION := &"Explosion"
 ## Daño al jugador y a los enemigos dentro del radio.
 @export var dano := 1
 
+@export_group("Sonido")
+## Sonido de la explosión. Opcional.
+@export var sonido: AudioStream
+## Bus por el que suena.
+@export var bus_sonido := &"SFX"
+## Segundos que se oye (el wav dura 3,09 s pero el último segundo sobra).
+@export var duracion_sonido := 2.1
+## Segundos finales en los que el volumen baja hasta silencio.
+@export var fundido_final := 0.3
+
 func _init() -> void:
 	animacion = &"explosion"
 
 func entrar(anterior: StringName, datos: Dictionary) -> void:
 	_danar_en_area()
+	_sonar()
 	super.entrar(anterior, datos)
+
+## El enemigo se borra al acabar su animación (y con él, sus nodos), así que el sonido se
+## reproduce en un reproductor propio colgado de la sala, que se borra solo al terminar.
+func _sonar() -> void:
+	var sala := enemigo.get_parent()
+	if sonido == null or sala == null:
+		return
+	var reproductor := AudioStreamPlayer2D.new()
+	reproductor.stream = sonido
+	reproductor.bus = bus_sonido
+	sala.add_child(reproductor)
+	reproductor.global_position = enemigo.global_position
+	reproductor.play()
+	var fundido := minf(fundido_final, duracion_sonido)
+	var fin := reproductor.create_tween()
+	fin.tween_interval(duracion_sonido - fundido)
+	fin.tween_property(reproductor, "volume_db", -40.0, fundido)
+	fin.tween_callback(reproductor.queue_free)
 
 func _danar_en_area() -> void:
 	var forma := CircleShape2D.new()

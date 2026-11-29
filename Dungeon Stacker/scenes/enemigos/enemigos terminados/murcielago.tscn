@@ -485,10 +485,11 @@ visible = false
 collision_layer = 0
 collision_mask = 2
 
-[node name="Ataque" parent="MaquinaEstados" parent_id_path=PackedInt32Array(46075694) index="6" unique_id=1763796683]
+[node name="Ataque" parent="MaquinaEstados" parent_id_path=PackedInt32Array(46075694) index="6" unique_id=1763796683 node_paths=PackedStringArray("sonido")]
 tipo = 1
 rango = 200.0
 velocidad_embestida = 1000.0
+sonido = NodePath("../../SonidoAtaque")
 
 [node name="SpriteMovimiento" type="Sprite2D" parent="." index="4" unique_id=293824979]
 z_index = 2
@@ -506,3 +507,5 @@ vframes = 2
 
 [node name="BotinPiezas" parent="." index="6" unique_id=2125955471 instance=ExtResource("4_mramu")]
 probabilidad = 25.0
+
+[node name="SonidoAtaque" type="AudioStreamPlayer2D" parent="." index="7" unique_id=665891433]

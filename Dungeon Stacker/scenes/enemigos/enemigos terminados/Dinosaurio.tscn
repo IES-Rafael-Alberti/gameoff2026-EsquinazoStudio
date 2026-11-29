@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dtu3yh1sacj6f" path="res://scenes/enemigos/botin_piezas.tscn" id="5_wbbpb"]
 [ext_resource type="Texture2D" uid="uid://ce6nkx1d16c2j" path="res://assets/sprites/enemigo/Dinosaurio/Dinosaurio muerte Spritesheet.png" id="5_xotn2"]
 [ext_resource type="Texture2D" uid="uid://brqsrx486c3bi" path="res://assets/sprites/enemigo/Dinosaurio/Ataque dino.png" id="6_3sn4x"]
+[ext_resource type="AudioStream" uid="uid://bgbgbh5cqx7uf" path="res://assets/sounds/sfx/Rugido dinosaurio.wav" id="6_xotn2"]
 
 [sub_resource type="Animation" id="Animation_cgpg0"]
 resource_name = "RESET"
@@ -732,3 +733,6 @@ vframes = 2
 
 [node name="BotinPiezas" parent="." index="9" unique_id=2125955471 instance=ExtResource("5_wbbpb")]
 probabilidad = 25.0
+
+[node name="SonidoAtaque" parent="." index="10" unique_id=706594516]
+stream = ExtResource("6_xotn2")

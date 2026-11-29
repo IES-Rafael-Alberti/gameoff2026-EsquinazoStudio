@@ -11,9 +11,13 @@ signal reinicio_pedido
 @export var panel_principal: Control
 ## La instancia de opciones.tscn dentro de esta escena.
 @export var opciones: Control
+## Los controles táctiles (la CanvasLayer ControlesTactiles de Juego). Se ocultan mientras el
+## menú está abierto y vuelven como estaban al cerrarlo. Opcional.
+@export var controles_tactiles: CanvasLayer
 
 # Si el árbol ya estaba en pausa al abrir (pantalla de muerte), al cerrar se queda como estaba.
 var _arbol_estaba_pausado := false
+var _controles_estaban_visibles := false
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pausa"):
@@ -29,9 +33,14 @@ func abrir() -> void:
 	Musica.atenuar_pausa(true)
 	_mostrar_principal()
 	visible = true
+	if controles_tactiles != null:
+		_controles_estaban_visibles = controles_tactiles.visible
+		controles_tactiles.visible = false
 
 func cerrar() -> void:
 	visible = false
+	if controles_tactiles != null:
+		controles_tactiles.visible = _controles_estaban_visibles
 	get_tree().paused = _arbol_estaba_pausado
 	Musica.atenuar_pausa(false)
 
@@ -43,6 +52,8 @@ func _on_reanudar_pressed() -> void:
 	cerrar()
 
 func _on_reiniciar_pressed() -> void:
+	if controles_tactiles != null:
+		controles_tactiles.visible = _controles_estaban_visibles
 	Musica.atenuar_pausa(false)
 	reinicio_pedido.emit()
 
@@ -55,5 +66,7 @@ func _on_opciones_cerrado() -> void:
 	_mostrar_principal()
 
 func _on_menu_principal_pressed() -> void:
+	if controles_tactiles != null:
+		controles_tactiles.visible = _controles_estaban_visibles
 	Musica.atenuar_pausa(false)
 	Partida.volver_al_menu()
