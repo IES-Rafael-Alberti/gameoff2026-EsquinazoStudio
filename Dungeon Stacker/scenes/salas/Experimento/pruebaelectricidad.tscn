@@ -48,7 +48,11 @@ longitud = 2
 [node name="Laser3" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="1" unique_id=1590120396 instance=ExtResource("7_pq45n")]
 position = Vector2(928, 256)
 rotation = 1.5707964
-longitud = 11
+longitud = 6
+corte = 1
+
+[node name="Placa" parent="." index="10" unique_id=909371902 instance=ExtResource("11_wno2j")]
+position = Vector2(928, 768)
 
 [node name="Caja" parent="Objetos" parent_id_path=PackedInt32Array(653114024) index="0" unique_id=1664255518 instance=ExtResource("2_xdjh3")]
 position = Vector2(800, 256)
@@ -56,8 +60,5 @@ position = Vector2(800, 256)
 [node name="CambiadorBaldosas" parent="Objetos" parent_id_path=PackedInt32Array(653114024) index="1" unique_id=970107115 node_paths=PackedStringArray("placas") instance=ExtResource("10_7oi5a")]
 tile_map_data = PackedByteArray("AAANAAsAAAAAAAAAAAAOAAsAAAAAAAAAAAAPAAsAAAAAAAAAAAANAA0AAAAAAAEAAAAOAA0AAAAAAAEAAAAPAA0AAAAAAAEAAAAQAA0AAAAAAAEAAAA=")
 placas = [NodePath("../../Placa")]
-
-[node name="Placa" parent="." index="10" unique_id=909371902 instance=ExtResource("11_wno2j")]
-position = Vector2(928, 768)
 
 [editable path="Puzle"]
