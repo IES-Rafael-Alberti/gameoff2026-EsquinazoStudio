@@ -113,8 +113,9 @@ sources/0 = SubResource("TileSetAtlasSource_egxel")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mjkrw"]
 size = Vector2(831, 831)
 
-[node name="HabitacionBase" type="Node2D" unique_id=1972970273]
+[node name="HabitacionBase" type="Node2D" unique_id=1972970273 node_paths=PackedStringArray("sonido_abrir_puertas")]
 script = ExtResource("1_qdygs")
+sonido_abrir_puertas = NodePath("Sonidos/SonidoAbrirPuerta")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1996153903]
 position = Vector2(0, -32)
@@ -125,7 +126,7 @@ script = ExtResource("3_7pj2k")
 
 [node name="Sonidos" type="Node2D" parent="." unique_id=2102060908]
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=521481399]
+[node name="SonidoAbrirPuerta" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=521481399]
 stream = ExtResource("4_eikff")
 bus = &"SFX"
 

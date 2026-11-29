@@ -57,6 +57,15 @@ enum Corte {
 ## Cómo corta una caja o una pared que hay en el haz. El emisor A es el origen del nodo Laser.
 @export var corte := Corte.SOLO_EMISOR_A
 
+@export_group("Sonido")
+## Zumbido continuo mientras está encendido (wav en bucle: Loop Mode Forward al importarlo).
+## AudioStreamPlayer2D hijo del láser (bus SFX). Opcional.
+@export var sonido_zumbido: AudioStreamPlayer2D
+## Suena al encenderse (por placa, encender() o alternar(); no al cargar la sala). Opcional.
+@export var sonido_encender: AudioStreamPlayer2D
+## Suena al apagarse (por placa, apagar() o alternar(); no al cargar la sala). Opcional.
+@export var sonido_apagar: AudioStreamPlayer2D
+
 @export_group("Navegación")
 ## Si los enemigos que andan lo esquivan: los emisores siempre, y el haz mientras está encendido.
 @export var bloquear_navegacion := true
@@ -100,7 +109,7 @@ func _ready() -> void:
 	for placa in placas:
 		if placa != null:
 			placa.activada.connect(alternar)
-	_poner_estado(empieza_encendido)
+	_poner_estado(empieza_encendido, false)
 
 
 func _physics_process(delta: float) -> void:
@@ -111,7 +120,7 @@ func _physics_process(delta: float) -> void:
 
 ## La sala resuelta lo deja como estaba al salir.
 func restaurar(estaba_encendido: bool) -> void:
-	_poner_estado(estaba_encendido)
+	_poner_estado(estaba_encendido, false)
 
 
 func encender() -> void:
@@ -170,7 +179,8 @@ func _montar() -> void:
 	_forma_emisor_b.position = fin
 
 
-func _poner_estado(nuevo: bool) -> void:
+func _poner_estado(nuevo: bool, con_sonido := true) -> void:
+	var cambio := nuevo != encendido
 	encendido = nuevo
 	activo = nuevo # el daño de Peligro solo funciona encendido
 	_aplicar_tramos()
@@ -183,6 +193,22 @@ func _poner_estado(nuevo: bool) -> void:
 			pieza.stop()
 	_actualizar_corte(true)
 	_actualizar_navegacion.call_deferred()
+	_sonar(nuevo, con_sonido and cambio)
+
+
+## El zumbido sigue al estado; el sonido de encender o apagar solo suena al cambiar de verdad
+## (no al cargar la sala ni al restaurarla).
+func _sonar(nuevo: bool, transicion: bool) -> void:
+	if sonido_zumbido != null:
+		if nuevo and not sonido_zumbido.playing:
+			sonido_zumbido.play()
+		elif not nuevo:
+			sonido_zumbido.stop()
+	if not transicion:
+		return
+	var puntual := sonido_encender if nuevo else sonido_apagar
+	if puntual != null:
+		puntual.play()
 
 
 ## Mira qué piezas del haz tienen una caja o una pared y recalcula los tramos que siguen activos.

@@ -30,6 +30,10 @@ enum Estado { ARMADO, CAYENDO, CAIDO, SUBIENDO, ENFRIANDO, AGOTADO }
 ## Altura (píxeles) desde la que caen (y a la que suben) los pinchos.
 @export var altura_caida := 48.0
 @export_range(0.01, 1.0, 0.01, "suffix:s") var duracion_caida := 0.1
+@export_group("Sonido")
+## Suena cuando los pinchos caen y se clavan (cada vez, también al rearmarse). AudioStreamPlayer2D
+## hijo de la trampa (bus SFX). Opcional.
+@export var sonido_caida: AudioStreamPlayer2D
 @export_group("Dibujo")
 ## Círculo del suelo: se ve armado y se oculta al caer.
 @export var circulo: CanvasItem
@@ -88,6 +92,8 @@ func _impactar() -> void:
 	_estado = Estado.CAIDO
 	if pinchos != null:
 		pinchos.activo = true
+	if sonido_caida != null:
+		sonido_caida.play()
 	match modo:
 		Modo.PERMANENTE:
 			pass

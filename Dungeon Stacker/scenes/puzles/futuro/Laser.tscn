@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://d0p3qibis7idp" path="res://scripts/trampas/laser.gd" id="1_w2j2x"]
 [ext_resource type="Texture2D" uid="uid://qcq1s05pw44e" path="res://assets/sprites/tiles/futuro.png" id="2_biir2"]
+[ext_resource type="AudioStream" uid="uid://btdk6fv4uept5" path="res://assets/sounds/sfx/laser apagado.wav" id="3_biir2"]
+[ext_resource type="AudioStream" uid="uid://da8j0dysr6djr" path="res://assets/sounds/sfx/laser.wav" id="3_ktgtd"]
+[ext_resource type="AudioStream" uid="uid://bs7siwo75563n" path="res://assets/sounds/sfx/laser encendido.wav" id="4_27voq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o64qf"]
 atlas = ExtResource("2_biir2")
@@ -147,3 +150,17 @@ animation = &"apagado"
 light_mask = 0
 
 [node name="Haz" type="CollisionShape2D" parent="BloqueoHaz" unique_id=919836830]
+
+[node name="Sonido" type="Node2D" parent="." unique_id=929586934]
+
+[node name="SonidoZumbido" type="AudioStreamPlayer2D" parent="Sonido" unique_id=1040967149]
+stream = ExtResource("3_ktgtd")
+bus = &"SFX"
+
+[node name="SonidoEncender" type="AudioStreamPlayer2D" parent="Sonido" unique_id=1472968505]
+stream = ExtResource("4_27voq")
+bus = &"SFX"
+
+[node name="SonidoApagar" type="AudioStreamPlayer2D" parent="Sonido" unique_id=1384144189]
+stream = ExtResource("3_biir2")
+bus = &"SFX"
