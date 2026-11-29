@@ -188,6 +188,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_ysipo")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Lluvia" type="CanvasLayer" parent="." unique_id=589255363]
 layer = -4
