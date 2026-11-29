@@ -2,11 +2,17 @@
 
 [ext_resource type="Script" uid="uid://0wmbd3ii4t3h" path="res://scripts/audio/sonidos.gd" id="1_lhhlw"]
 [ext_resource type="AudioStream" uid="uid://bmmimprkyw545" path="res://assets/sounds/sfx/click boton.wav" id="2_6jvru"]
+[ext_resource type="AudioStream" uid="uid://dwv2iyh8xsoov" path="res://assets/sounds/sfx/fin de nivel.wav" id="3_6jvru"]
 
-[node name="Sonidos" type="Node" unique_id=22089738 node_paths=PackedStringArray("click_boton")]
+[node name="Sonidos" type="Node" unique_id=22089738 node_paths=PackedStringArray("click_boton", "fin_nivel")]
 script = ExtResource("1_lhhlw")
 click_boton = NodePath("Click")
+fin_nivel = NodePath("SonidoFinNivel")
 
 [node name="Click" type="AudioStreamPlayer" parent="." unique_id=1374929282]
 stream = ExtResource("2_6jvru")
+bus = &"SFX"
+
+[node name="SonidoFinNivel" type="AudioStreamPlayer" parent="." unique_id=2047316121]
+stream = ExtResource("3_6jvru")
 bus = &"SFX"

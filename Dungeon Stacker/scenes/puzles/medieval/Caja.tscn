@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bovb0w1c8sfso" path="res://scripts/puzles/caja.gd" id="1_qn5tf"]
 [ext_resource type="Texture2D" uid="uid://c2236sptj5ycq" path="res://assets/sprites/tiles/medieval.png" id="2_eyvyp"]
+[ext_resource type="AudioStream" uid="uid://bmm6a5s48e2rk" path="res://assets/sounds/sfx/caja arrastre bucle.wav" id="3_n4hha"]
+[ext_resource type="AudioStream" uid="uid://b8mmqsv4cmhh3" path="res://assets/sounds/sfx/alexzavesa-woosh-and-boom-8-458035.mp3.wav" id="4_wmfk4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mjkrw"]
 atlas = ExtResource("2_eyvyp")
@@ -48,11 +50,13 @@ _data = {
 &"caida": SubResource("Animation_eyvyp")
 }
 
-[node name="Caja" type="AnimatableBody2D" unique_id=1664255518]
+[node name="Caja" type="AnimatableBody2D" unique_id=1664255518 node_paths=PackedStringArray("sonido_arrastre", "sonido_intercambio")]
 z_index = 2
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_qn5tf")
+sonido_arrastre = NodePath("SonidoArrastre")
+sonido_intercambio = NodePath("SonidoIntercambio")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1584494231]
 scale = Vector2(0.125, 0.125)
@@ -66,3 +70,11 @@ libraries/ = SubResource("AnimationLibrary_kwuax")
 
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=697786505]
 radius = 40.0
+
+[node name="SonidoArrastre" type="AudioStreamPlayer2D" parent="." unique_id=1230921734]
+stream = ExtResource("3_n4hha")
+bus = &"SFX"
+
+[node name="SonidoIntercambio" type="AudioStreamPlayer2D" parent="." unique_id=156856754]
+stream = ExtResource("4_wmfk4")
+bus = &"SFX"

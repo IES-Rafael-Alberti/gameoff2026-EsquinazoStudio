@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dc6u2layoghjb"]
+
+[ext_resource type="PackedScene" uid="uid://dlr0fnvr181pk" path="res://scenes/menu/cinematica/cinematica.tscn" id="1_djdcj"]
+[ext_resource type="VideoStream" uid="uid://chg0ejcwpv26t" path="res://assets/animations/inicio.ogv" id="2_0ssog"]
+
+[node name="Cinematica" unique_id=1250186772 instance=ExtResource("1_djdcj")]
+es_inicio = true
+
+[node name="VideoStreamPlayer" parent="." index="1" unique_id=499076074]
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("2_0ssog")

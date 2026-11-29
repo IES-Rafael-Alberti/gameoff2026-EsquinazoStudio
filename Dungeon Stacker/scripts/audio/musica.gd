@@ -62,6 +62,20 @@ func reproducir_menu() -> void:
 	_transicion(fundido_menu, _cargar_menu)
 
 
+## Fundido a silencio y para la música (cinemáticas con su propio sonido). reproducir_menu() o
+## iniciar_juego() la vuelven a poner.
+func silenciar() -> void:
+	_en_menu = false
+	_juego_cargado = false
+	if _tween != null:
+		_tween.kill()
+	if not _player.playing:
+		return
+	_tween = create_tween()
+	_tween.tween_method(_poner_volumen, _volumen_lineal(), 0.0, fundido_menu)
+	_tween.tween_callback(_player.stop)
+
+
 ## Empieza la música del juego desde el principio, en el bioma y el modo indicados.
 func iniciar_juego(bioma: int, modo: Modo) -> void:
 	_en_menu = false

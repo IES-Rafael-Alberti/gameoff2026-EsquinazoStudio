@@ -38,6 +38,10 @@ func _on_options_button_pressed() -> void:
 	panel_principal.visible = false
 	opciones.visible = true
 
+## Botón que vuelve a ver la cinemática de inicio.
+func _on_intro_button_pressed() -> void:
+	Partida.ver_inicio()
+
 func _on_exit_button_pressed() -> void:
 	get_tree().quit()
 
