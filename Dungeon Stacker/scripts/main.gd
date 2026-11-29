@@ -19,6 +19,9 @@ static func de(nodo: Node) -> Tetris:
 ## Suena al completar una o varias líneas a la vez (un solo sonido, sea cual sea el número).
 ## Un AudioStreamPlayer con el bus SFX. Opcional.
 @export var sonido_linea: AudioStreamPlayer
+## Suena cada vez que el contador de piezas aumenta (cofres, botín de enemigos...), una sola
+## vez por tanda aunque se sumen varias piezas. Un AudioStreamPlayer con el bus SFX. Opcional.
+@export var sonido_pieza_conseguida: AudioStreamPlayer
 @export_group("")
 
 @export_group("Aviso de salida")
@@ -359,6 +362,8 @@ func agregar_piezas(cantidad: int) -> void:
 	if cantidad <= 0:
 		return
 	piezas_disponibles += cantidad
+	if sonido_pieza_conseguida != null:
+		sonido_pieza_conseguida.play()
 	refrescar_cola()
 	actualizar_contador()
 	if not bloqueado and controlador_pieza.pieza_actual == null:
@@ -389,4 +394,4 @@ func actualizar_contador() -> void:
 	var total := total_piezas()
 	if piezas_label != null:
 		piezas_label.text = "PIECES: %d" % total
-	piezas_cambiadas.emit(total)	
+	piezas_cambiadas.emit(total)

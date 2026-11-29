@@ -35,6 +35,11 @@ const DIBUJO_ALTERNATIVO := &"Sprite2Alter"
 ## Distancia máxima a la que detecta al jugador. 0 = toda la sala.
 @export var alcance_deteccion := 0.0
 
+@export_group("Sonido")
+## Sonido de la sierra moviéndose (AudioStreamPlayer2D hijo de la sierra, bus SFX, wav en
+## bucle). Suena desde que sale disparada hasta que vuelve a su sitio. Opcional.
+@export var sonido: AudioStreamPlayer2D
+
 @export_group("Colisión")
 ## true: el jugador pasa por encima y solo recibe daño. false: la sierra es sólida.
 @export var atravesable := true
@@ -117,6 +122,8 @@ func _vigilar(delta: float) -> void:
 	if _tiempo_alineado >= tiempo_alineado_minimo:
 		_direccion = VECTORES[indice]
 		_estado = Estado.ATACANDO
+		if sonido != null:
+			sonido.play()
 
 
 func _atacar(delta: float) -> void:
@@ -133,6 +140,8 @@ func _volver(delta: float) -> void:
 	if hacia.length() <= paso:
 		global_position = _inicio
 		_estado = Estado.REPOSO
+		if sonido != null:
+			sonido.stop()
 		_pausa = pausa_entre_ataques
 		_tiempo_alineado = 0.0
 		_indice_alineado = -1

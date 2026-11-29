@@ -19,16 +19,18 @@
 [ext_resource type="AudioStream" uid="uid://4n0k7vou4ijn" path="res://assets/sounds/sfx/pieza colocada.wav" id="17_nku77"]
 [ext_resource type="AudioStream" uid="uid://do5bhyaykr7a7" path="res://assets/sounds/sfx/linea.wav" id="18_8op8y"]
 [ext_resource type="AudioStream" uid="uid://c7w63j0kx4j2w" path="res://assets/sounds/sfx/pieza bajando.wav" id="18_sp45m"]
+[ext_resource type="AudioStream" uid="uid://dhc1d0s14gxsh" path="res://assets/sounds/sfx/conseguir pieza.wav" id="19_pc82k"]
 
 [sub_resource type="FontVariation" id="FontVariation_bfpv7"]
 base_font = ExtResource("12_2i828")
 spacing_glyph = 4
 
-[node name="Tetris" type="Node2D" unique_id=545254014 node_paths=PackedStringArray("sonido_pieza_colocada", "sonido_linea", "aviso_salida")]
+[node name="Tetris" type="Node2D" unique_id=545254014 node_paths=PackedStringArray("sonido_pieza_colocada", "sonido_linea", "sonido_pieza_conseguida", "aviso_salida")]
 script = ExtResource("1_6ccle")
 Configuracion = ExtResource("2_ajih5")
 sonido_pieza_colocada = NodePath("Sonidos/SonidoPiezaColocada")
 sonido_linea = NodePath("Sonidos/SonidoLinea")
+sonido_pieza_conseguida = NodePath("Sonidos/SonidoConseguirPieza")
 aviso_salida = NodePath("PanelIzquierdo/AvisoLabel")
 altura_centro_desde_abajo = 0.5
 separacion_panel_izquierdo = 30.0
@@ -274,6 +276,10 @@ bus = &"SFX"
 
 [node name="SonidoLinea" type="AudioStreamPlayer" parent="Sonidos" unique_id=208639694]
 stream = ExtResource("18_8op8y")
+bus = &"SFX"
+
+[node name="SonidoConseguirPieza" type="AudioStreamPlayer" parent="Sonidos" unique_id=235544723]
+stream = ExtResource("19_pc82k")
 bus = &"SFX"
 
 [node name="SonidoBajar" type="AudioStreamPlayer" parent="Sonidos" unique_id=1375101335]
