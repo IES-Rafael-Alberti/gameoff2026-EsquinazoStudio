@@ -118,10 +118,13 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Laser" type="Area2D" unique_id=1590120396]
+[node name="Laser" type="Area2D" unique_id=1590120396 node_paths=PackedStringArray("sonido_zumbido", "sonido_encender", "sonido_apagar")]
 collision_layer = 32
 collision_mask = 10
 script = ExtResource("1_w2j2x")
+sonido_zumbido = NodePath("Sonido/SonidoZumbido")
+sonido_encender = NodePath("Sonido/SonidoEncender")
+sonido_apagar = NodePath("Sonido/SonidoApagar")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1537885625]
 

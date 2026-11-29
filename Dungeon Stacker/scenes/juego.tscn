@@ -390,8 +390,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Menu" parent="." unique_id=1079454129 instance=ExtResource("25_bh3c7")]
+[node name="Menu" parent="." unique_id=1079454129 node_paths=PackedStringArray("controles_tactiles") instance=ExtResource("25_bh3c7")]
 visible = false
+controles_tactiles = NodePath("../ControlesTactiles")
 
 [node name="PantallaMuerte" parent="." unique_id=1832468433 instance=ExtResource("27_vf1pr")]
 visible = false
