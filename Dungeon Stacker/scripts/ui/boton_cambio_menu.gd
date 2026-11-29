@@ -40,3 +40,7 @@ func _on_options_button_pressed() -> void:
 
 func _on_exit_button_pressed() -> void:
 	get_tree().quit()
+
+## Click de botón. Conecta aquí la señal pressed de cada botón (además de su método de siempre).
+func _on_boton_pressed() -> void:
+	Sonidos.sonar_click()
