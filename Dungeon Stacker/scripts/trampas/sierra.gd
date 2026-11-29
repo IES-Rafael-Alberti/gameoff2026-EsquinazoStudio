@@ -39,6 +39,9 @@ const DIBUJO_ALTERNATIVO := &"Sprite2Alter"
 ## Sonido de la sierra moviéndose (AudioStreamPlayer2D hijo de la sierra, bus SFX, wav en
 ## bucle). Suena desde que sale disparada hasta que vuelve a su sitio. Opcional.
 @export var sonido: AudioStreamPlayer2D
+## Decibelios que se le restan al volumen del sonido mientras la sierra vuelve a su sitio
+## (negativo = más bajo). 0 = suena igual que al atacar. Al atacar recupera su volumen.
+@export_range(-40.0, 0.0, 0.5, "suffix:dB") var volumen_retorno_db := -10.0
 
 @export_group("Colisión")
 ## true: el jugador pasa por encima y solo recibe daño. false: la sierra es sólida.
@@ -53,11 +56,14 @@ var _visual: Node2D # dibujo opcional que gira (hijo "Visual")
 var _tiempo_alineado := 0.0
 var _indice_alineado := -1
 var _pausa := 0.0
+var _volumen_base := 0.0 # volumen del nodo de sonido tal como lo dejó el diseñador
 
 
 func _ready() -> void:
 	super._ready()
 	_inicio = global_position
+	if sonido != null:
+		_volumen_base = sonido.volume_db
 	_cuerpo = get_node_or_null("Cuerpo") as CollisionObject2D
 	if _cuerpo != null:
 		_cuerpo.collision_layer = 0 if atravesable else Capas.SIERRAS
@@ -123,6 +129,7 @@ func _vigilar(delta: float) -> void:
 		_direccion = VECTORES[indice]
 		_estado = Estado.ATACANDO
 		if sonido != null:
+			sonido.volume_db = _volumen_base
 			sonido.play()
 
 
@@ -130,6 +137,8 @@ func _atacar(delta: float) -> void:
 	var paso: Vector2 = _direccion * velocidad * delta
 	if _hay_obstaculo(global_position + paso):
 		_estado = Estado.VOLVIENDO
+		if sonido != null:
+			sonido.volume_db = _volumen_base + volumen_retorno_db
 		return
 	global_position += paso
 

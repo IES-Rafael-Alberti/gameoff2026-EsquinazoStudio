@@ -27,6 +27,7 @@ script = ExtResource("1_fbe2b")
 velocidad_retorno = 180.0
 velocidad_giro = 1440.0
 sonido = NodePath("SonidoSierra")
+volumen_retorno_db = -20.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=649842274]
 shape = SubResource("CircleShape2D_mjkrw")

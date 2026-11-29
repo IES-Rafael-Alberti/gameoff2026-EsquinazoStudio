@@ -181,9 +181,12 @@ grow_vertical = 2
 [node name="Fondo" type="CanvasLayer" parent="." unique_id=1462611102]
 layer = -5
 
-[node name="SpriteCielo" type="Sprite2D" parent="Fondo" unique_id=559321162]
-position = Vector2(960, 540)
-scale = Vector2(0.99999994, 1)
+[node name="TextureRect" type="TextureRect" parent="Fondo" unique_id=1800307649]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("1_ysipo")
 
 [node name="Lluvia" type="CanvasLayer" parent="." unique_id=589255363]
