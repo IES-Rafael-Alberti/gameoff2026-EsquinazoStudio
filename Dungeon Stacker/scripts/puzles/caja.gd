@@ -21,6 +21,14 @@ const TAM_CELDA := 64.0
 ## eléctricos que lo exigen.
 @export var conduce_electricidad := false
 
+@export_group("Sonido")
+## Suena mientras la caja se mueve (en bucle; se corta al parar). Un AudioStreamPlayer2D hijo de
+## la caja (bus SFX) con "caja arrastre bucle.wav" y Loop Mode Forward al importarlo. Opcional.
+@export var sonido_arrastre: AudioStreamPlayer2D
+## Suena cuando la caja y el jugador intercambian el sitio. AudioStreamPlayer2D hijo de la caja
+## (bus SFX). Opcional.
+@export var sonido_intercambio: AudioStreamPlayer2D
+
 var _posicion_inicial := Vector2.ZERO
 var _moviendo := false
 var _direccion := Vector2.ZERO
@@ -90,6 +98,7 @@ func caer_al_vacio() -> void:
 	_intercambiando = false
 	_empujada = false
 	_acumulado = 0.0
+	_parar_arrastre()
 	_colision.set_deferred("disabled", true)
 	_animacion.play("caida")
 	await _animacion.animation_finished
@@ -108,6 +117,7 @@ func reiniciar() -> void:
 		_tween.kill()
 		_tween = null
 	_animacion.stop()
+	_parar_arrastre()
 	_moviendo = false
 	_intercambiando = false
 	cayendo = false
@@ -134,6 +144,8 @@ func _intentar_mover(direccion: Vector2, jugador: CharacterBody2D, encadenado :=
 ## Mueve la caja a la casilla de destino (la que ya se ha comprobado que está libre).
 func _mover_a(destino: Vector2) -> void:
 	_moviendo = true
+	if sonido_arrastre != null and not sonido_arrastre.playing:
+		sonido_arrastre.play()
 	_tween = create_tween()
 	_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_tween.tween_property(self, "global_position", destino, duracion_movimiento)
@@ -144,6 +156,8 @@ func _on_tween_finished() -> void:
 	_fin_movimiento_ms = Time.get_ticks_msec()
 	_tween = null
 	_seguir_resbalando()
+	if not _moviendo:
+		_parar_arrastre() # si resbala a otra casilla, el sonido sigue sin cortarse
 
 ## Si la caja ha acabado sobre hielo y la casilla siguiente está libre, avanza otra casilla.
 ## En una casilla que no es hielo (o con algo delante) se queda ahí.
@@ -172,7 +186,13 @@ func _intercambiar(direccion: Vector2, jugador: CharacterBody2D) -> void:
 	var destino_jugador := jugador.global_position + global_position - centro_jugador
 	_sincronizar_body(jugador, destino_jugador)
 	_sincronizar_body(self, detras)
+	if sonido_intercambio != null:
+		sonido_intercambio.play()
 	_intercambiando = false
+
+func _parar_arrastre() -> void:
+	if sonido_arrastre != null:
+		sonido_arrastre.stop()
 
 func _sincronizar_body(cuerpo: CollisionObject2D, destino: Vector2) -> void:
 	var transform := cuerpo.global_transform

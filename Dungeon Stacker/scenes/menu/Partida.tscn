@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bx1agdn2f4cw7" path="res://scenes/juego.tscn" id="2_usjx2"]
 [ext_resource type="PackedScene" uid="uid://dj2nxkf615ihj" path="res://scenes/menu/menu_principal.tscn" id="3_injly"]
 [ext_resource type="Script" uid="uid://l2dv12p10t3s" path="res://scripts/configuracion.gd" id="4_7e8vb"]
+[ext_resource type="PackedScene" uid="uid://dc6u2layoghjb" path="res://scenes/menu/cinematica/CinematicaInicio.tscn" id="4_m1dfk"]
+[ext_resource type="PackedScene" uid="uid://b3sas15qkrihj" path="res://scenes/menu/cinematica/CinematicaFin.tscn" id="5_nrbps"]
 [ext_resource type="Resource" uid="uid://bxa6y8k8sk2k1" path="res://resources/niveles/tutorial.tres" id="5_wao8a"]
 [ext_resource type="Resource" uid="uid://ce6xapbus542h" path="res://resources/niveles/nivel1.tres" id="6_6yk5c"]
 [ext_resource type="Resource" uid="uid://drcyek0mc4aon" path="res://resources/niveles/nivel2.tres" id="7_6yk5c"]
@@ -12,4 +14,6 @@
 script = ExtResource("1_cqp8k")
 escena_juego = ExtResource("2_usjx2")
 escena_menu = ExtResource("3_injly")
+escena_inicio = ExtResource("4_m1dfk")
+escena_fin = ExtResource("5_nrbps")
 configuraciones = Array[ExtResource("4_7e8vb")]([ExtResource("5_wao8a"), ExtResource("6_6yk5c"), ExtResource("7_6yk5c"), ExtResource("6_6yk5c")])

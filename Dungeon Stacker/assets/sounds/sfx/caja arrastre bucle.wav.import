@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bmm6a5s48e2rk"
+path="res://.godot/imported/caja arrastre bucle.wav-595e94d857e90e0366430b66cef36e57.sample"
+
+[deps]
+
+source_file="res://assets/sounds/sfx/caja arrastre bucle.wav"
+dest_files=["res://.godot/imported/caja arrastre bucle.wav-595e94d857e90e0366430b66cef36e57.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

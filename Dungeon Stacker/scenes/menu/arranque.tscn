@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://citojvully157"]
+
+[ext_resource type="Script" uid="uid://dhbrvfgkpac01" path="res://scripts/ui/arranque.gd" id="1_082ti"]
+
+[node name="Arranque" type="Node" unique_id=1815594539]
+script = ExtResource("1_082ti")

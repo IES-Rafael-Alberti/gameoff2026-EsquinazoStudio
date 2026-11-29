@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dlr0fnvr181pk"]
+
+[ext_resource type="Script" uid="uid://dqqnb3gixirb0" path="res://scripts/ui/cinematica.gd" id="1_olddr"]
+[ext_resource type="FontFile" uid="uid://b7uvyhvotmcby" path="res://assets/fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="2_lyno0"]
+
+[sub_resource type="FontVariation" id="FontVariation_bfpv7"]
+base_font = ExtResource("2_lyno0")
+spacing_glyph = 4
+
+[node name="Cinematica" type="Control" unique_id=1250186772 node_paths=PackedStringArray("video", "aviso")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_olddr")
+video = NodePath("VideoStreamPlayer")
+aviso = NodePath("Label")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=289548209]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=499076074]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+bus = &"SFX"
+
+[node name="Label" type="Label" parent="." unique_id=706011894]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 928.0
+offset_right = 1244.0
+offset_bottom = 1005.0
+theme_override_fonts/font = SubResource("FontVariation_bfpv7")
+theme_override_font_sizes/font_size = 64
+text = "Tap again to skip"

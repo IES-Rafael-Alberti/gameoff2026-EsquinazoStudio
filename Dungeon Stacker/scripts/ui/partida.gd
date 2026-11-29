@@ -10,6 +10,10 @@ const RUTA_GUARDADO := "user://progreso.cfg"
 ## La escena del juego (scenes/juego.tscn). Es la misma para todos los niveles.
 @export var escena_juego: PackedScene
 @export var escena_menu: PackedScene
+## Cinemática de inicio (la primera vez que se abre el juego, y desde el botón del menú).
+@export var escena_inicio: PackedScene
+## Cinemática de fin: se ve al terminar el último nivel y luego se vuelve al menú.
+@export var escena_fin: PackedScene
 
 @export_group("Niveles")
 ## Una configuración por nivel, en orden: 0 = tutorial, 1..3 = niveles.
@@ -22,9 +26,32 @@ var nivel_actual := -1
 ## -1 = vida completa (al empezar desde el menú).
 var vida_al_empezar := -1
 var _completados: Array[bool] = []
+## true cuando ya se ha visto la cinemática de inicio (queda guardado en disco).
+var inicio_visto := false
 
 func _ready() -> void:
 	_cargar()
+
+## Primera escena del juego (la llama Arranque): la cinemática de inicio si aún no se ha visto;
+## si no, el menú.
+func empezar() -> void:
+	if inicio_visto or escena_inicio == null:
+		volver_al_menu()
+	else:
+		ver_inicio()
+
+## Muestra la cinemática de inicio (también desde el botón del menú principal).
+func ver_inicio() -> void:
+	if escena_inicio == null:
+		return
+	get_tree().paused = false
+	get_tree().change_scene_to_packed(escena_inicio)
+
+func marcar_inicio_visto() -> void:
+	if inicio_visto:
+		return
+	inicio_visto = true
+	_guardar()
 
 ## La configuración del nivel elegido, o null si no hay ninguno elegido.
 func configuracion_actual() -> Configuracion_Tablero:
@@ -76,7 +103,7 @@ func continuar() -> void:
 		jugar_nivel(siguiente_nivel())
 
 ## El jugador cruza la puerta de salida: el nivel queda completado y pasa al siguiente con la
-## vida que lleva. Tras el último nivel, vuelve al menú.
+## vida que lleva. Tras el último nivel, se ve la cinemática de fin (que vuelve al menú).
 func terminar_nivel(vida_final: int) -> void:
 	if nivel_actual < 0:
 		push_warning("Partida: terminar_nivel sin nivel elegido (¿juego.tscn lanzado con F6?).")
@@ -85,10 +112,20 @@ func terminar_nivel(vida_final: int) -> void:
 	completar_nivel(terminado)
 	var siguiente := terminado + 1
 	if siguiente >= configuraciones.size():
-		volver_al_menu()
+		ver_final()
 		return
 	vida_al_empezar = vida_final
 	jugar_nivel(siguiente, true)
+
+## Cinemática de fin; sin ella, directamente al menú.
+func ver_final() -> void:
+	if escena_fin == null:
+		volver_al_menu()
+		return
+	nivel_actual = -1
+	vida_al_empezar = -1
+	get_tree().paused = false
+	get_tree().change_scene_to_packed(escena_fin)
 
 func volver_al_menu() -> void:
 	nivel_actual = -1
@@ -104,9 +141,11 @@ func _cargar() -> void:
 		return
 	for i in configuraciones.size():
 		_completados[i] = archivo.get_value("niveles", str(i), false)
+	inicio_visto = archivo.get_value("cinematicas", "inicio_visto", false)
 
 func _guardar() -> void:
 	var archivo := ConfigFile.new()
 	for i in _completados.size():
 		archivo.set_value("niveles", str(i), _completados[i])
+	archivo.set_value("cinematicas", "inicio_visto", inicio_visto)
 	archivo.save(RUTA_GUARDADO)

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bti4bucsp6glp" path="res://assets/sprites/menu/pergamino normal.png" id="3_luowc"]
 [ext_resource type="PackedScene" uid="uid://71eejpow8g62" path="res://scenes/menu/fondo_menu.tscn" id="4_4mcpf"]
 [ext_resource type="FontFile" uid="uid://b7uvyhvotmcby" path="res://assets/fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="4_luowc"]
+[ext_resource type="Texture2D" uid="uid://ymwolo3nbupl" path="res://assets/sprites/icon/play.png" id="5_ngrfs"]
 
 [sub_resource type="FontVariation" id="FontVariation_bfpv7"]
 base_font = ExtResource("4_luowc")
@@ -167,6 +168,23 @@ theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxFlat_m7ih0")
 text = "EXIT"
 
+[node name="Cinematica" type="Button" parent="Menu" unique_id=383787235]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 608.0
+offset_right = 416.0
+offset_bottom = 672.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_bfpv7")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_m7ih0")
+
+[node name="Sprite2D" type="Sprite2D" parent="Menu/Cinematica" unique_id=1638826064]
+position = Vector2(32, 32)
+rotation = 1.5707964
+scale = Vector2(0.124654874, 0.12549263)
+texture = ExtResource("5_ngrfs")
+
 [node name="Opciones" parent="." unique_id=2128798694 instance=ExtResource("2_4yl6o")]
 visible = false
 layout_mode = 1
@@ -184,5 +202,6 @@ layout_mode = 1
 [connection signal="pressed" from="Menu/Opciones" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="Menu/Opciones" to="." method="_on_boton_pressed"]
 [connection signal="pressed" from="Menu/Salir" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="Menu/Cinematica" to="." method="_on_intro_button_pressed"]
 [connection signal="cerrado" from="Opciones" to="." method="_on_submenu_cerrado"]
 [connection signal="cerrado" from="Niveles" to="." method="_on_submenu_cerrado"]
