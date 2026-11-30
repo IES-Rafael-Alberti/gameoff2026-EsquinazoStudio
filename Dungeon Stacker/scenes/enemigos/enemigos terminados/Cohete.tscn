@@ -195,7 +195,7 @@ volador = true
 libraries/ = SubResource("AnimationLibrary_5e36a")
 
 [node name="MaquinaEstados" parent="." index="3" unique_id=46075694 node_paths=PackedStringArray("estado_inicial")]
-estado_inicial = NodePath("Perseguir")
+estado_inicial = NodePath("Aparicion")
 
 [node name="Perseguir" parent="MaquinaEstados" index="4" unique_id=586746999]
 script = ExtResource("3_p4tcp")
