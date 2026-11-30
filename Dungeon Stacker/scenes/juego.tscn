@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" uid="uid://dqf1j2wp4ia8t" path="res://scenes/menu/pantalla_muerte.tscn" id="27_vf1pr"]
 [ext_resource type="AudioStream" uid="uid://c3lp8vompji4j" path="res://assets/sounds/sfx/cambio escena.wav" id="28_81l22"]
 [ext_resource type="Texture2D" uid="uid://dtckbxrxjriqb" path="res://assets/sprites/icon/U.png" id="28_kf4jg"]
+[ext_resource type="Texture2D" uid="uid://ymwolo3nbupl" path="res://assets/sprites/icon/play.png" id="31_2m2sp"]
 [ext_resource type="Script" uid="uid://dwuliwonrp8w6" path="res://scripts/ui/aviso_shift.gd" id="34_fxic8"]
 
 [sub_resource type="Resource" id="Resource_ervc2"]
@@ -260,19 +261,6 @@ vertical_alignment = 1
 layer = 40
 script = ExtResource("18_spu22")
 
-[node name="VirtualJoystick" type="VirtualJoystick" parent="ControlesTactiles" unique_id=2041898598]
-offset_left = 200.0
-offset_top = 483.0
-offset_right = 540.0
-offset_bottom = 823.0
-joystick_size = 240.0
-tip_size = 110.0
-deadzone_ratio = 0.15
-action_left = &"mover_izquierda"
-action_right = &"mover_derecha"
-action_up = &"mover_arriba"
-action_down = &"mover_abajo"
-
 [node name="BotonRotarDer" type="TouchScreenButton" parent="ControlesTactiles" unique_id=911350923]
 self_modulate = Color(1, 1, 1, 0.25)
 position = Vector2(1472, 864)
@@ -285,6 +273,69 @@ action = "rotar_derecha"
 position = Vector2(80, 80)
 scale = Vector2(0.44444445, 0.44444445)
 texture = ExtResource("25_rcahx")
+
+[node name="DpadArriba" type="TouchScreenButton" parent="ControlesTactiles" unique_id=1051908043]
+self_modulate = Color(1, 1, 1, 0.25)
+position = Vector2(225, 460)
+scale = Vector2(0.8, 0.8)
+texture_normal = SubResource("GradientTexture2D_mjkrw")
+shape = SubResource("RectangleShape2D_gqhdy")
+shape_visible = false
+passby_press = true
+action = "mover_arriba"
+
+[node name="Sprite2D" type="Sprite2D" parent="ControlesTactiles/DpadArriba" unique_id=1754218636]
+position = Vector2(80, 80)
+scale = Vector2(0.234, 0.234)
+texture = ExtResource("31_2m2sp")
+
+[node name="DpadAbajo" type="TouchScreenButton" parent="ControlesTactiles" unique_id=1707983384]
+self_modulate = Color(1, 1, 1, 0.25)
+position = Vector2(224, 717)
+scale = Vector2(0.8, 0.8)
+texture_normal = SubResource("GradientTexture2D_mjkrw")
+shape = SubResource("RectangleShape2D_gqhdy")
+shape_visible = false
+passby_press = true
+action = "mover_abajo"
+
+[node name="Sprite2D" type="Sprite2D" parent="ControlesTactiles/DpadAbajo" unique_id=2144095102]
+position = Vector2(80, 80)
+rotation = 3.1415927
+scale = Vector2(0.234, 0.234)
+texture = ExtResource("31_2m2sp")
+
+[node name="DpadIzquierda" type="TouchScreenButton" parent="ControlesTactiles" unique_id=1486678064]
+self_modulate = Color(1, 1, 1, 0.25)
+position = Vector2(96.00001, 588)
+scale = Vector2(0.8, 0.8)
+texture_normal = SubResource("GradientTexture2D_mjkrw")
+shape = SubResource("RectangleShape2D_gqhdy")
+shape_visible = false
+passby_press = true
+action = "mover_izquierda"
+
+[node name="Sprite2D" type="Sprite2D" parent="ControlesTactiles/DpadIzquierda" unique_id=2104048040]
+position = Vector2(80, 80)
+rotation = -1.5707964
+scale = Vector2(0.234, 0.234)
+texture = ExtResource("31_2m2sp")
+
+[node name="DpadDerecha" type="TouchScreenButton" parent="ControlesTactiles" unique_id=960862824]
+self_modulate = Color(1, 1, 1, 0.25)
+position = Vector2(354, 589)
+scale = Vector2(0.8, 0.8)
+texture_normal = SubResource("GradientTexture2D_mjkrw")
+shape = SubResource("RectangleShape2D_gqhdy")
+shape_visible = false
+passby_press = true
+action = "mover_derecha"
+
+[node name="Sprite2D" type="Sprite2D" parent="ControlesTactiles/DpadDerecha" unique_id=1274169855]
+position = Vector2(80, 80)
+rotation = 1.5707964
+scale = Vector2(0.234, 0.234)
+texture = ExtResource("31_2m2sp")
 
 [node name="BotonRotarIzq" type="TouchScreenButton" parent="ControlesTactiles" unique_id=2118160007]
 self_modulate = Color(1, 1, 1, 0.25)
