@@ -19,6 +19,10 @@ var modo := Modo.MAZMORRA
 ## La leyenda de iconos del tetris (el nodo Control "Leyenda"). Solo se ve en modo tetris; en la
 ## mazmorra se oculta. Opcional.
 @export var leyenda: Control
+## Textos "SHIFT" (AvisoShift) que destacan cuando conviene cambiar de modo: en el tetris con 0
+## piezas (ir a buscar más a la mazmorra) y en el vestíbulo inferior de la mazmorra (ir al tetris).
+## Pueden ser varios (el texto suelto y el del botón táctil). Opcional.
+@export var avisos_shift: Array[AvisoShift] = []
 ## Suena al pasar de tetris a mazmorra y al revés (solo cuando el cambio se hace, no al empezar el
 ## nivel). Un AudioStreamPlayer con el bus SFX. Opcional.
 @export var sonido_cambio_modo: AudioStreamPlayer
@@ -110,6 +114,19 @@ func _on_mazmorra_nivel_completado() -> void:
 func reiniciar_nivel() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+func _process(_delta: float) -> void:
+	if avisos_shift.is_empty():
+		return
+	var en_tetris := modo == Modo.TETRIS
+	var destacar: bool
+	if en_tetris:
+		destacar = _tetris.total_piezas() == 0
+	else:
+		destacar = _mazmorra.lugar == Mazmorra.Lugar.VESTIBULO_INFERIOR
+	for aviso in avisos_shift:
+		if aviso != null:
+			aviso.actualizar(en_tetris, destacar)
 
 func _apagar_barreras(grupos: Array[StringName]) -> void:
 	for grupo in grupos:

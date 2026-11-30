@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" uid="uid://dqf1j2wp4ia8t" path="res://scenes/menu/pantalla_muerte.tscn" id="27_vf1pr"]
 [ext_resource type="AudioStream" uid="uid://c3lp8vompji4j" path="res://assets/sounds/sfx/cambio escena.wav" id="28_81l22"]
 [ext_resource type="Texture2D" uid="uid://dtckbxrxjriqb" path="res://assets/sprites/icon/U.png" id="28_kf4jg"]
+[ext_resource type="Script" uid="uid://dwuliwonrp8w6" path="res://scripts/ui/aviso_shift.gd" id="34_fxic8"]
 
 [sub_resource type="Resource" id="Resource_ervc2"]
 script = ExtResource("4_c173r")
@@ -87,7 +88,7 @@ script = ExtResource("4_c173r")
 categoria = ExtResource("15_spu22")
 peso = 7.0
 
-[sub_resource type="Resource" id="Resource_xieuk"]
+[sub_resource type="Resource" id="Resource_2m2sp"]
 resource_local_to_scene = true
 script = ExtResource("14_rcahx")
 COLUMNAS = 10
@@ -116,17 +117,18 @@ height = 160
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gqhdy"]
 size = Vector2(180, 180)
 
-[node name="Juego" type="Node" unique_id=1710010088 node_paths=PackedStringArray("pantalla_muerte", "controles", "controles_tetris", "leyenda", "sonido_cambio_modo")]
+[node name="Juego" type="Node" unique_id=1710010088 node_paths=PackedStringArray("pantalla_muerte", "controles", "controles_tetris", "leyenda", "avisos_shift", "sonido_cambio_modo")]
 script = ExtResource("1_x4n2o")
 pantalla_muerte = NodePath("PantallaMuerte")
 controles = NodePath("Mazmorra/Interfaz/Controles")
 controles_tetris = NodePath("Tetris/PanelIzquierdo/Controles")
 leyenda = NodePath("Leyenda")
+avisos_shift = [NodePath("Shift"), NodePath("ControlesTactiles/BotonModo/Label")]
 sonido_cambio_modo = NodePath("SonidoCambiarModo")
 metadata/_edit_horizontal_guides_ = [847.0]
 
 [node name="Tetris" parent="." unique_id=545254014 instance=ExtResource("2_pew7j")]
-Configuracion = SubResource("Resource_xieuk")
+Configuracion = SubResource("Resource_2m2sp")
 
 [node name="Mazmorra" parent="." unique_id=1787572250 instance=ExtResource("4_ervc2")]
 
@@ -306,6 +308,7 @@ action = "accion"
 [node name="Label" type="Label" parent="ControlesTactiles/BotonAccion" unique_id=1156895470]
 offset_right = 160.0
 offset_bottom = 160.0
+theme_override_fonts/font = SubResource("FontVariation_bfpv7")
 theme_override_font_sizes/font_size = 64
 text = "A"
 horizontal_alignment = 1
@@ -322,10 +325,13 @@ action = "cambiar_modo"
 [node name="Label" type="Label" parent="ControlesTactiles/BotonModo" unique_id=662712]
 offset_right = 160.0
 offset_bottom = 160.0
+theme_override_fonts/font = SubResource("FontVariation_bfpv7")
 theme_override_font_sizes/font_size = 40
 text = "SHIFT"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("34_fxic8")
+cambiar_texto = false
 metadata/_edit_use_anchors_ = true
 
 [node name="BotonPausa" type="TouchScreenButton" parent="ControlesTactiles" unique_id=1357206867]
@@ -340,6 +346,7 @@ action = "pausa"
 [node name="Label" type="Label" parent="ControlesTactiles/BotonPausa" unique_id=1131412200]
 offset_right = 160.0
 offset_bottom = 160.0
+theme_override_fonts/font = SubResource("FontVariation_bfpv7")
 theme_override_font_sizes/font_size = 64
 text = "||"
 horizontal_alignment = 1
@@ -362,6 +369,7 @@ anchor_bottom = 0.25
 offset_right = 160.0
 offset_bottom = 160.0
 scale = Vector2(0.8, 0.8)
+theme_override_fonts/font = SubResource("FontVariation_bfpv7")
 theme_override_font_sizes/font_size = 64
 text = "R"
 horizontal_alignment = 1
@@ -384,6 +392,7 @@ anchor_bottom = 0.25
 offset_right = 160.0
 offset_bottom = 160.0
 scale = Vector2(0.8, 0.8)
+theme_override_fonts/font = SubResource("FontVariation_bfpv7")
 theme_override_font_sizes/font_size = 64
 text = "HOLD"
 horizontal_alignment = 1
@@ -400,6 +409,16 @@ visible = false
 [node name="SonidoCambiarModo" type="AudioStreamPlayer" parent="." unique_id=932242976]
 stream = ExtResource("28_81l22")
 bus = &"SFX"
+
+[node name="Shift" type="Label" parent="." unique_id=848023858]
+offset_left = 768.0
+offset_top = 928.0
+offset_right = 1152.0
+offset_bottom = 1005.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_bfpv7")
+theme_override_font_sizes/font_size = 32
+script = ExtResource("34_fxic8")
 
 [connection signal="nivel_completado" from="Mazmorra" to="." method="_on_mazmorra_nivel_completado"]
 [connection signal="reinicio_pedido" from="Menu" to="." method="reiniciar_nivel"]

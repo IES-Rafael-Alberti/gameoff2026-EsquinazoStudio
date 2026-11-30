@@ -232,24 +232,20 @@ Q / E  Rotate
 S  Soft drop
 Space  Hard drop
 Tab  Hold
-Shift  Enter dungeon
 R  Restart
 P  Pause"
 mazmorra_teclado = "WASD  Move
 Space  Attack
-Shift  Enter tetris
 P  Pause"
 tetris_mando = "D-pad / Stick  Move
 X / B  Rotate
 LB / RB  Rotate
 A  Hard drop
 Left stick click  Hold
-Select  Enter dungeon
 Y  Restart
 Start  Pause"
 mazmorra_mando = "D-pad / Stick  Move
 A  Attack
-Select  Enter tetris
 Start  Pause"
 
 [node name="AvisoLabel" type="Label" parent="PanelIzquierdo" unique_id=1440733841]
