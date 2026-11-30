@@ -12,6 +12,18 @@ func mostrar() -> void:
 	for i in botones_nivel.size():
 		botones_nivel[i].disabled = not Partida.nivel_disponible(i)
 	visible = true
+	# Foco del mando en el primer nivel disponible.
+	for boton in botones_nivel:
+		if not boton.disabled:
+			boton.grab_focus()
+			break
+
+
+## El botón B del mando (o Escape) vuelve atrás.
+func _input(event: InputEvent) -> void:
+	if is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_on_volver_pressed()
 
 
 func _on_tutorial_pressed() -> void:

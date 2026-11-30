@@ -20,6 +20,16 @@ func _ready() -> void:
 func _on_visibility_changed() -> void:
 	if visible:
 		_leer_volumenes()
+		# Foco del mando en el primer deslizador.
+		if deslizador_master != null:
+			deslizador_master.grab_focus.call_deferred()
+
+
+## El botón B del mando (o Escape) vuelve atrás.
+func _input(event: InputEvent) -> void:
+	if is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_on_volver_pressed()
 
 
 func _on_master_value_changed(valor: float) -> void:
