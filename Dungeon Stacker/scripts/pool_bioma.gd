@@ -3,6 +3,9 @@ extends Resource
 ## Todas las salas posibles de un bioma, agrupadas por categoría.
 
 @export var bioma: Catalogo.Bioma = Catalogo.Bioma.MEDIEVAL
+## Probabilidad relativa de este bioma frente a los otros del nivel (no hace falta que sumen 100:
+## 60 y 30 = 2/3 y 1/3). 0 = no sale. Un bioma sin PoolBioma en el nivel no sale nunca.
+@export_range(0.0, 100.0, 0.1) var peso := 1.0
 @export var categorias: Array[PoolCategoria] = []
 
 

@@ -82,7 +82,11 @@ func _draw() -> void:
 			var pos := _origen + Vector2(x, y) * (_tam_celda + SEPARACION)
 			var rect := Rect2(pos, Vector2(_tam_celda, _tam_celda))
 			draw_rect(rect, COLOR_RESUELTA if datos.resuelta else COLOR_PENDIENTE, true)
-			_dibujar_categoria(rect, datos.categoria)
+			# Sala objetivo (casilla fija): su textura del nivel hace de icono; el resto, su categoría.
+			if datos.fija and datos.textura_fondo != null:
+				_dibujar_icono(rect, datos.textura_fondo)
+			else:
+				_dibujar_categoria(rect, datos.categoria)
 			if datos.solo_horizontal:
 				_dibujar_marca_horizontal(rect)
 			if mazmorra.lugar == Mazmorra.Lugar.SALA and celda == mazmorra.celda_actual:
@@ -90,16 +94,22 @@ func _draw() -> void:
 	_dibujar_vestibulos()
 
 
+## Textura centrada en la casilla, al 70 % y respetando su proporción.
+func _dibujar_icono(rect: Rect2, textura: Texture2D) -> void:
+	var medida := textura.get_size()
+	if medida.x <= 0.0 or medida.y <= 0.0:
+		return
+	var escala := minf(rect.size.x / medida.x, rect.size.y / medida.y) * 0.7
+	var tam := medida * escala
+	draw_texture_rect(textura, Rect2(rect.position + (rect.size - tam) * 0.5, tam), false)
+
+
 func _dibujar_categoria(rect: Rect2, categoria: CategoriaSala) -> void:
 	if categoria == null:
 		return
 
 	if categoria.icono != null:
-		var medida := categoria.icono.get_size()
-		if medida.x > 0.0 and medida.y > 0.0:
-			var escala := minf(rect.size.x / medida.x, rect.size.y / medida.y) * 0.7
-			var tam := medida * escala
-			draw_texture_rect(categoria.icono, Rect2(rect.position + (rect.size - tam) * 0.5, tam), false)
+		_dibujar_icono(rect, categoria.icono)
 		return
 
 	var fuente := get_theme_default_font()

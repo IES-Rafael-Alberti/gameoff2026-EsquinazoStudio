@@ -16,6 +16,8 @@ var solo_horizontal := false
 var fija := false
 ## Solo en casillas fijas: barreras que se apagan al resolver esta sala (ver CasillaFija).
 var barreras_a_apagar: Array[StringName] = []
+## Solo en casillas fijas: el sonido de objetivo cumplido ya sonó (no se repite si se rehace el puzle).
+var objetivo_sonado := false
 ## Casilla bloqueada del nivel: muro inmóvil que no se borra, cuenta para las líneas y no es sala.
 var bloqueada := false
 var resuelta := false

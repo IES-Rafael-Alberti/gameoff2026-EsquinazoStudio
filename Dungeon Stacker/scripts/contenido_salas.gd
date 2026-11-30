@@ -23,6 +23,32 @@ func biomas_disponibles() -> Array[int]:
 	return disponibles
 
 
+## Sortea un bioma entre los disponibles según el peso de su PoolBioma. -1 si no hay ninguno.
+## Si todos los pesos son 0, salen a partes iguales.
+func elegir_bioma() -> int:
+	var candidatos := biomas_disponibles()
+	if candidatos.is_empty():
+		return -1
+	var total := 0.0
+	for bioma in candidatos:
+		total += _peso_de(bioma)
+	if total <= 0.0:
+		push_warning("Todos los pesos de bioma están en 0; usando uniforme.")
+		return candidatos.pick_random()
+	var umbral := randf() * total
+	var acumulado := 0.0
+	for bioma in candidatos:
+		acumulado += _peso_de(bioma)
+		if umbral < acumulado:
+			return bioma
+	return candidatos.back()
+
+
+func _peso_de(bioma: int) -> float:
+	var pool_bioma := _pool_bioma(bioma)
+	return 0.0 if pool_bioma == null else pool_bioma.peso
+
+
 ## Categorías que se pueden generar en este bioma (las que tienen salas en su pool).
 func categorias_disponibles(bioma: int) -> Array[CategoriaSala]:
 	var pool_bioma := _pool_bioma(bioma)

@@ -27,6 +27,9 @@ var modo := Modo.MAZMORRA
 ## Suena al pasar de tetris a mazmorra y al revés (solo cuando el cambio se hace, no al empezar el
 ## nivel). Un AudioStreamPlayer con el bus SFX. Opcional.
 @export var sonido_cambio_modo: AudioStreamPlayer
+## Suena al resolver por primera vez una sala objetivo (casilla fija del nivel). Un AudioStreamPlayer
+## con el bus SFX (objetivo alcanzado.wav). Opcional.
+@export var sonido_objetivo: AudioStreamPlayer
 
 ## Antes de que nada del tablero lea su configuración (el padre entra en el árbol antes que sus
 ## hijos), se pone la del nivel elegido en el menú. Sin nivel elegido (F6 sobre esta escena)
@@ -43,6 +46,7 @@ func _ready() -> void:
 	_mazmorra.piezas_obtenidas.connect(_tetris.agregar_piezas)
 	# Las salas objetivo resueltas apagan barreras del tetris.
 	_mazmorra.barreras_a_apagar_pedidas.connect(_apagar_barreras)
+	_mazmorra.objetivo_resuelto.connect(_on_objetivo_resuelto)
 	# El contador de piezas se ve también en la interfaz de la mazmorra.
 	_tetris.piezas_cambiadas.connect(_mazmorra.mostrar_piezas)
 	_mazmorra.mostrar_piezas(_tetris.total_piezas())
@@ -137,6 +141,10 @@ func _todas_salas_resueltas() -> bool:
 		if not celda.resuelta:
 			return false
 	return true
+
+func _on_objetivo_resuelto() -> void:
+	if sonido_objetivo != null:
+		sonido_objetivo.play()
 
 func _apagar_barreras(grupos: Array[StringName]) -> void:
 	for grupo in grupos:

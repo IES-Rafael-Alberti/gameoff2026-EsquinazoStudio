@@ -35,6 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://dtckbxrxjriqb" path="res://assets/sprites/icon/U.png" id="28_kf4jg"]
 [ext_resource type="Texture2D" uid="uid://ymwolo3nbupl" path="res://assets/sprites/icon/play.png" id="31_2m2sp"]
 [ext_resource type="Script" uid="uid://dwuliwonrp8w6" path="res://scripts/ui/aviso_shift.gd" id="34_fxic8"]
+[ext_resource type="AudioStream" uid="uid://btbqp00ecj5te" path="res://assets/sounds/sfx/objetivo alcanzado.wav" id="36_p2ray"]
 
 [sub_resource type="Resource" id="Resource_ervc2"]
 script = ExtResource("4_c173r")
@@ -474,6 +475,10 @@ theme_override_fonts/font = SubResource("FontVariation_bfpv7")
 theme_override_font_sizes/font_size = 32
 script = ExtResource("34_fxic8")
 referencia_mazmorra = NodePath("../Mazmorra/Interfaz/Controles")
+
+[node name="SonidoObjetivo" type="AudioStreamPlayer2D" parent="." unique_id=1847369622]
+stream = ExtResource("36_p2ray")
+bus = &"SFX"
 
 [connection signal="nivel_completado" from="Mazmorra" to="." method="_on_mazmorra_nivel_completado"]
 [connection signal="reinicio_pedido" from="Menu" to="." method="reiniciar_nivel"]
