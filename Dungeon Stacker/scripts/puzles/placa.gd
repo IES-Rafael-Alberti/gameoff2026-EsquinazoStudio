@@ -88,7 +88,8 @@ func _poner_activa(valor: bool, con_sonido := true) -> void:
 		return
 	activa = valor
 	_aplicar_sprite()
-	if con_sonido:
+	# Al descargar la sala, el jugador "sale" de la placa cuando ya no está en el árbol: ahí no suena.
+	if con_sonido and is_inside_tree():
 		var sonido := sonido_pulsar if activa else sonido_soltar
 		if sonido != null:
 			sonido.play()

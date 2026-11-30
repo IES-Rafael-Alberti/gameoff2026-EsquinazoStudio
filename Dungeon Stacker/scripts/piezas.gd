@@ -248,8 +248,7 @@ func _pieza_normal() -> PiezaGenerada:
 	pieza.forma = FORMAS[nombre]
 	pieza.textura_fondo = TEXTURAS_COLOR[nombre]
 
-	var biomas := _obtener_biomas()
-	pieza.bioma = biomas.pick_random()
+	pieza.bioma = _elegir_bioma()
 	pieza.textura_marco = Catalogo.marco_bioma(pieza.bioma)
 
 	# Sin habitación: sin categorías (ni icono ni letra) y con la textura de las casillas bloqueadas.
@@ -284,15 +283,15 @@ func _sale_solo_horizontal() -> bool:
 		return false
 	return randf() * 100.0 < config.PROBABILIDAD_SOLO_HORIZONTAL
 
-## Biomas del nivel: los que tienen salas en el ContenidoSalas. Sin pools, Medieval.
-func _obtener_biomas() -> Array[int]:
+## Bioma de la pieza: se sortea entre los PoolBioma del nivel según su peso (los que tienen salas).
+## Sin pools, Medieval.
+func _elegir_bioma() -> int:
 	var config = Tetris.de(self).Configuracion
-	var biomas: Array[int] = []
 	if config != null and config.CONTENIDO != null:
-		biomas = config.CONTENIDO.biomas_disponibles()
-	if biomas.is_empty():
-		biomas = [Catalogo.Bioma.MEDIEVAL]
-	return biomas
+		var bioma: int = config.CONTENIDO.elegir_bioma()
+		if bioma != -1:
+			return bioma
+	return Catalogo.Bioma.MEDIEVAL
 
 ## Categorías que pueden salir en este bioma: solo las que tienen salas en su pool.
 func _candidatas(bioma: int) -> Array[CategoriaSala]:

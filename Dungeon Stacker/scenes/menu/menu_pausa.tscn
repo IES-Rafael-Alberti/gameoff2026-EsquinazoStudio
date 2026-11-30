@@ -61,7 +61,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="Menu" type="Control" unique_id=1079454129 node_paths=PackedStringArray("panel_principal", "opciones")]
+[node name="Menu" type="Control" unique_id=1079454129 node_paths=PackedStringArray("panel_principal", "opciones", "foco_inicial")]
 process_mode = 3
 z_index = 100
 layout_mode = 3
@@ -73,6 +73,7 @@ grow_vertical = 2
 script = ExtResource("1_1mqv3")
 panel_principal = NodePath("PanelPrincipal")
 opciones = NodePath("Opciones")
+foco_inicial = NodePath("PanelPrincipal/Reanudar")
 metadata/_edit_horizontal_guides_ = [1080.0]
 metadata/_edit_vertical_guides_ = [1921.0, 960.0]
 
@@ -147,12 +148,12 @@ text = "MENU
 visible = false
 layout_mode = 1
 
-[connection signal="pressed" from="PanelPrincipal/Reanudar" to="." method="_on_reanudar_pressed"]
 [connection signal="pressed" from="PanelPrincipal/Reanudar" to="." method="_on_boton_pressed"]
-[connection signal="pressed" from="PanelPrincipal/Reiniciar" to="." method="_on_reiniciar_pressed"]
+[connection signal="pressed" from="PanelPrincipal/Reanudar" to="." method="_on_reanudar_pressed"]
 [connection signal="pressed" from="PanelPrincipal/Reiniciar" to="." method="_on_boton_pressed"]
+[connection signal="pressed" from="PanelPrincipal/Reiniciar" to="." method="_on_reiniciar_pressed"]
 [connection signal="pressed" from="PanelPrincipal/Opciones2" to="." method="_on_opciones_pressed"]
 [connection signal="pressed" from="PanelPrincipal/Opciones2" to="." method="_on_boton_pressed"]
-[connection signal="pressed" from="PanelPrincipal/Menu" to="." method="_on_menu_principal_pressed"]
 [connection signal="pressed" from="PanelPrincipal/Menu" to="." method="_on_boton_pressed"]
+[connection signal="pressed" from="PanelPrincipal/Menu" to="." method="_on_menu_principal_pressed"]
 [connection signal="cerrado" from="Opciones" to="." method="_on_opciones_cerrado"]

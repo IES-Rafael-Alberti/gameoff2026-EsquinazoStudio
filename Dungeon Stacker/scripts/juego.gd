@@ -16,9 +16,20 @@ var modo := Modo.MAZMORRA
 ## mazmorra, "controles" se coloca en la misma posición que este. Opcional: sin él, el texto de
 ## la mazmorra se queda donde lo pusiste en el editor.
 @export var controles_tetris: Control
+## La leyenda de iconos del tetris (el nodo Control "Leyenda"). Solo se ve en modo tetris; en la
+## mazmorra se oculta. Opcional.
+@export var leyenda: Control
+## Textos "SHIFT" (AvisoShift) que destacan cuando conviene cambiar de modo: en el tetris con 0
+## piezas (ir a buscar más a la mazmorra) y en la mazmorra, en el vestíbulo inferior o con todas las
+## salas resueltas (ir al tetris).
+## Pueden ser varios (el texto suelto y el del botón táctil). Opcional.
+@export var avisos_shift: Array[AvisoShift] = []
 ## Suena al pasar de tetris a mazmorra y al revés (solo cuando el cambio se hace, no al empezar el
 ## nivel). Un AudioStreamPlayer con el bus SFX. Opcional.
 @export var sonido_cambio_modo: AudioStreamPlayer
+## Suena al resolver por primera vez una sala objetivo (casilla fija del nivel). Un AudioStreamPlayer
+## con el bus SFX (objetivo alcanzado.wav). Opcional.
+@export var sonido_objetivo: AudioStreamPlayer
 
 ## Antes de que nada del tablero lea su configuración (el padre entra en el árbol antes que sus
 ## hijos), se pone la del nivel elegido en el menú. Sin nivel elegido (F6 sobre esta escena)
@@ -35,6 +46,7 @@ func _ready() -> void:
 	_mazmorra.piezas_obtenidas.connect(_tetris.agregar_piezas)
 	# Las salas objetivo resueltas apagan barreras del tetris.
 	_mazmorra.barreras_a_apagar_pedidas.connect(_apagar_barreras)
+	_mazmorra.objetivo_resuelto.connect(_on_objetivo_resuelto)
 	# El contador de piezas se ve también en la interfaz de la mazmorra.
 	_tetris.piezas_cambiadas.connect(_mazmorra.mostrar_piezas)
 	_mazmorra.mostrar_piezas(_tetris.total_piezas())
@@ -73,6 +85,8 @@ func _aplicar_modo() -> void:
 	_activar(_tetris, modo == Modo.TETRIS)
 	_activar(_mazmorra, modo == Modo.MAZMORRA)
 	_mazmorra.set_activa(modo == Modo.MAZMORRA)
+	if leyenda != null:
+		leyenda.visible = modo == Modo.TETRIS
 	if controles != null:
 		controles.mostrar_modo(modo == Modo.TETRIS)
 	_igualar_posicion_controles()
@@ -105,6 +119,32 @@ func _on_mazmorra_nivel_completado() -> void:
 func reiniciar_nivel() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+func _process(_delta: float) -> void:
+	if avisos_shift.is_empty():
+		return
+	var en_tetris := modo == Modo.TETRIS
+	var destacar: bool
+	if en_tetris:
+		destacar = _tetris.total_piezas() == 0
+	else:
+		destacar = _mazmorra.lugar == Mazmorra.Lugar.VESTIBULO_INFERIOR or _todas_salas_resueltas()
+	for aviso in avisos_shift:
+		if aviso != null:
+			aviso.actualizar(en_tetris, destacar)
+
+## Todas las salas del mapa están resueltas (las mismas que el minimapa pinta como resueltas).
+func _todas_salas_resueltas() -> bool:
+	if _mazmorra.celdas.is_empty():
+		return false
+	for celda: CeldaTablero in _mazmorra.celdas.values():
+		if not celda.resuelta:
+			return false
+	return true
+
+func _on_objetivo_resuelto() -> void:
+	if sonido_objetivo != null:
+		sonido_objetivo.play()
 
 func _apagar_barreras(grupos: Array[StringName]) -> void:
 	for grupo in grupos:

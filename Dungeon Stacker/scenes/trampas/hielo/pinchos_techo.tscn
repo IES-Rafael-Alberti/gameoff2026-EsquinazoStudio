@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://61akx2q0ybs5" path="res://scripts/trampas/pincho_techo.gd" id="1_my3c0"]
 [ext_resource type="Texture2D" uid="uid://db03r62170fax" path="res://assets/sprites/tiles/hielo.png" id="2_bqpio"]
 [ext_resource type="PackedScene" uid="uid://dlmb5evknos0p" path="res://scenes/trampas/hielo/pinchos_estaticos_nieve.tscn" id="3_ve8ir"]
+[ext_resource type="AudioStream" uid="uid://b24bqtrd3nskn" path="res://assets/sounds/sfx/estalactita.wav" id="4_y4n6f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_my3c0"]
 size = Vector2(64, 64)
@@ -11,12 +12,13 @@ size = Vector2(64, 64)
 atlas = ExtResource("2_bqpio")
 region = Rect2(1536, 2560, 512, 512)
 
-[node name="PinchosTecho" type="Area2D" unique_id=2090656361 node_paths=PackedStringArray("circulo", "pinchos")]
+[node name="PinchosTecho" type="Area2D" unique_id=2090656361 node_paths=PackedStringArray("sonido_caida", "circulo", "pinchos")]
 collision_layer = 32
 collision_mask = 10
 script = ExtResource("1_my3c0")
 modo = 2
 retardo = 0.7
+sonido_caida = NodePath("SonidoPincho")
 circulo = NodePath("Circulo")
 pinchos = NodePath("PinchosEstaticos")
 
@@ -32,5 +34,6 @@ texture = SubResource("AtlasTexture_my3c0")
 
 [node name="PinchosEstaticos" parent="." unique_id=204095970 instance=ExtResource("3_ve8ir")]
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=137154768]
+[node name="SonidoPincho" type="AudioStreamPlayer2D" parent="." unique_id=137154768]
+stream = ExtResource("4_y4n6f")
 bus = &"SFX"

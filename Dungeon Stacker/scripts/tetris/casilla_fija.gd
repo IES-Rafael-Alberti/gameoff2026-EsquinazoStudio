@@ -8,3 +8,8 @@ extends Resource
 
 ## Escena de la sala que se carga en esa casilla.
 @export var escena: PackedScene
+
+## Barreras que se apagan al resolver esta sala (el nombre del GrupoBarrera, igual que en la
+## configuración del nivel). Vacío = no apaga nada. Es de esta casilla, no de la escena de la sala:
+## la misma sala puede salir como fija en un nivel y al azar en otro sin apagar nada.
+@export var barreras_a_apagar: Array[StringName] = []
