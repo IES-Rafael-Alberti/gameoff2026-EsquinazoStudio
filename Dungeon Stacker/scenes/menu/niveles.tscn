@@ -82,7 +82,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cddyd")
-botones_nivel = [NodePath("Level1Button"), NodePath("Level2Button"), NodePath("Level3Button"), NodePath("Level4Button"), NodePath("Volver")]
+botones_nivel = [NodePath("Level1Button"), NodePath("Level2Button"), NodePath("Level3Button"), NodePath("Level4Button")]
 metadata/_edit_vertical_guides_ = [480.0, 1058.0, 850.0]
 metadata/_edit_horizontal_guides_ = [288.0, 608.0]
 

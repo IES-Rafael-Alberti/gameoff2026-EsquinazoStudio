@@ -59,9 +59,40 @@
 [ext_resource type="PackedScene" uid="uid://dtp8bo84mve8a" path="res://scenes/salas/Medieval/TesoroCuracion/TesoroCuracion1.tscn" id="56_vtcgn"]
 [ext_resource type="PackedScene" uid="uid://dcudvlaiud7d0" path="res://scenes/salas/Medieval/TesoroPuzle/TesoroPuzle1.tscn" id="58_8be6g"]
 [ext_resource type="PackedScene" uid="uid://cu2risgn7np4d" path="res://scenes/salas/Medieval/Vacio/Vacio3.tscn" id="62_iwlye"]
+[ext_resource type="PackedScene" uid="uid://bsqmf3qe0tl45" path="res://scenes/salas/Futuro/Combate/Combate1.tscn" id="62_vlw1t"]
 [ext_resource type="PackedScene" uid="uid://cf55g64r2b6qk" path="res://scenes/salas/Medieval/Vacio/Vacio4.tscn" id="63_3f8kf"]
+[ext_resource type="PackedScene" uid="uid://dpb8hqbay726t" path="res://scenes/salas/Futuro/Combate/Combate2.tscn" id="63_jqyxr"]
 [ext_resource type="PackedScene" uid="uid://cxg6j72bhdno0" path="res://scenes/salas/Medieval/Vacio/vacio5.tscn" id="64_jhydo"]
+[ext_resource type="PackedScene" uid="uid://bq47ugau1sx2m" path="res://scenes/salas/Futuro/Combate/Combate3.tscn" id="64_prxm5"]
 [ext_resource type="PackedScene" uid="uid://trqwt4x6dtpf" path="res://scenes/salas/Medieval/Vacio/Vacio6.tscn" id="65_883u4"]
+[ext_resource type="PackedScene" uid="uid://chadwpvp35nwr" path="res://scenes/salas/Futuro/CuracionCombate/CuracionCombate1.tscn" id="65_lub8c"]
+[ext_resource type="PackedScene" uid="uid://5vxjod8lq4fu" path="res://scenes/salas/Futuro/CuracionCombate/CuracionCombate2.tscn" id="66_efrak"]
+[ext_resource type="PackedScene" uid="uid://dqrenlqxk6ran" path="res://scenes/salas/Futuro/CuracionCombate/CuracionCombate3.tscn" id="67_gye15"]
+[ext_resource type="PackedScene" uid="uid://dhcnuu72jvq8w" path="res://scenes/salas/Futuro/CombatePuzzle/CombatePuzzle1.tscn" id="68_gu2b4"]
+[ext_resource type="PackedScene" uid="uid://dorde3s7tw8ok" path="res://scenes/salas/Futuro/Curacion/Curacion1.tscn" id="69_i6rrj"]
+[ext_resource type="PackedScene" uid="uid://cvbfwmamafskp" path="res://scenes/salas/Futuro/Curacion/Curacion2.tscn" id="70_s0oik"]
+[ext_resource type="PackedScene" uid="uid://dkeiexxva31cm" path="res://scenes/salas/Futuro/Curacion/Curacion3.tscn" id="71_2ngdo"]
+[ext_resource type="PackedScene" uid="uid://b33nk21opux8s" path="res://scenes/salas/Futuro/Puzzles/Puzzle1.tscn" id="72_3j5b1"]
+[ext_resource type="PackedScene" uid="uid://blk77e70g2bnh" path="res://scenes/salas/Futuro/Puzzles/Puzzle2.tscn" id="73_1l1hg"]
+[ext_resource type="PackedScene" uid="uid://1616ui6uyrb2" path="res://scenes/salas/Futuro/Puzzles/Puzzle3.tscn" id="74_cqcfb"]
+[ext_resource type="PackedScene" uid="uid://5q683hc65e3p" path="res://scenes/salas/Futuro/Puzzles/Puzzle4.tscn" id="75_22caf"]
+[ext_resource type="PackedScene" uid="uid://cdyr1ytd8u5nj" path="res://scenes/salas/Futuro/Puzzles/Puzzle5.tscn" id="76_phvvp"]
+[ext_resource type="PackedScene" uid="uid://byjmr3pbvdvnb" path="res://scenes/salas/Futuro/Puzzles/Puzzle6.tscn" id="77_idwgf"]
+[ext_resource type="PackedScene" uid="uid://jjx5qvkjms60" path="res://scenes/salas/Futuro/Puzzles/Puzzle7.tscn" id="78_u822j"]
+[ext_resource type="PackedScene" uid="uid://c6toy4mgbk2rg" path="res://scenes/salas/Futuro/CuracionPuzzle/CuracionPuzzle1.tscn" id="79_cs03t"]
+[ext_resource type="PackedScene" uid="uid://d3vvf08iwviok" path="res://scenes/salas/Futuro/CuracionPuzzle/CuracionPuzzle2.tscn" id="80_dcwya"]
+[ext_resource type="PackedScene" uid="uid://cgnxh12q57wlc" path="res://scenes/salas/Futuro/Tesoro/Tesoro1.tscn" id="81_6jyyu"]
+[ext_resource type="PackedScene" uid="uid://bu4bwgu0dtx8f" path="res://scenes/salas/Futuro/Tesoro/Tesoro2.tscn" id="82_h57qi"]
+[ext_resource type="PackedScene" uid="uid://bbx3jmfh736n0" path="res://scenes/salas/Futuro/Tesoro/Tesoro3.tscn" id="83_jknto"]
+[ext_resource type="PackedScene" uid="uid://dveoy0ft7rjb0" path="res://scenes/salas/Futuro/CuracionTesoro/CuracionTesoro1.tscn" id="84_0lk3x"]
+[ext_resource type="PackedScene" uid="uid://bjjekgr0nspqi" path="res://scenes/salas/Futuro/CuracionTesoro/CuracionTesoro2.tscn" id="85_wfwdj"]
+[ext_resource type="PackedScene" uid="uid://bte1akwf0emso" path="res://scenes/salas/Futuro/TesoroPuzzle/TesoroPuzzle1.tscn" id="86_mbwne"]
+[ext_resource type="PackedScene" uid="uid://c5slvfwgwf5es" path="res://scenes/salas/Futuro/TesoroPuzzle/TesoroPuzzle2.tscn" id="87_e3qfl"]
+[ext_resource type="PackedScene" uid="uid://dy0o75gl4ri46" path="res://scenes/salas/Futuro/TesoroPuzzle/TesoroPuzzle3.tscn" id="88_lommy"]
+[ext_resource type="PackedScene" uid="uid://q0327mqk6cro" path="res://scenes/salas/Futuro/Vacio/Vacio1.tscn" id="89_vfkth"]
+[ext_resource type="PackedScene" uid="uid://crttmfv6pr3l7" path="res://scenes/salas/Futuro/Vacio/Vacio2.tscn" id="90_xc2q7"]
+[ext_resource type="PackedScene" uid="uid://bfkt87hpby21i" path="res://scenes/salas/Futuro/Vacio/Vacio3.tscn" id="91_lww3j"]
+[ext_resource type="PackedScene" uid="uid://djxioyttqqptv" path="res://scenes/salas/Futuro/Vacio/Vacio4.tscn" id="92_fp8tn"]
 
 [sub_resource type="Resource" id="Resource_5s6hn"]
 script = ExtResource("4_iehwp")
@@ -392,7 +423,228 @@ script = ExtResource("1_g7xdy")
 categorias = Array[ExtResource("2_3vuvy")]([SubResource("Resource_i21ei"), SubResource("Resource_82o12"), SubResource("Resource_mi44u"), SubResource("Resource_edy38"), SubResource("Resource_nbnxg"), SubResource("Resource_jgr7a"), SubResource("Resource_iktuw"), SubResource("Resource_hikbt"), SubResource("Resource_ixo63"), SubResource("Resource_ihem3"), SubResource("Resource_efurq")])
 metadata/_custom_type_script = "uid://cvem01iwwrqy3"
 
+[sub_resource type="Resource" id="Resource_grb71"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("62_vlw1t")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_dy414"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("63_jqyxr")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_riu84"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("64_prxm5")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_j3q0r"]
+script = ExtResource("2_3vuvy")
+categoria = ExtResource("7_iehwp")
+salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_grb71"), SubResource("Resource_dy414"), SubResource("Resource_riu84")])
+metadata/_custom_type_script = "uid://c6684rv0ysdpf"
+
+[sub_resource type="Resource" id="Resource_ulc57"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("65_lub8c")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_ybbp2"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("66_efrak")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_qyhly"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("67_gye15")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_ydu58"]
+script = ExtResource("2_3vuvy")
+categoria = ExtResource("6_fxwrb")
+salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_ulc57"), SubResource("Resource_ybbp2"), SubResource("Resource_qyhly")])
+metadata/_custom_type_script = "uid://c6684rv0ysdpf"
+
+[sub_resource type="Resource" id="Resource_x65wa"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("68_gu2b4")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_uqqtf"]
+script = ExtResource("2_3vuvy")
+categoria = ExtResource("7_f5yrg")
+salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_x65wa")])
+metadata/_custom_type_script = "uid://c6684rv0ysdpf"
+
+[sub_resource type="Resource" id="Resource_k1mbs"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("69_i6rrj")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_70vev"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("70_s0oik")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_vv3v8"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("71_2ngdo")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_om602"]
+script = ExtResource("2_3vuvy")
+categoria = ExtResource("6_nf070")
+salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_k1mbs"), SubResource("Resource_70vev"), SubResource("Resource_vv3v8")])
+metadata/_custom_type_script = "uid://c6684rv0ysdpf"
+
+[sub_resource type="Resource" id="Resource_4pd4x"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("72_3j5b1")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_k7wqk"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("73_1l1hg")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_cd6go"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("74_cqcfb")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_pxmdk"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("75_22caf")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_up0ti"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("76_phvvp")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_xrkg0"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("77_idwgf")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_loxar"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("78_u822j")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_obmfx"]
+script = ExtResource("2_3vuvy")
+categoria = ExtResource("9_a87yp")
+salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_4pd4x"), SubResource("Resource_k7wqk"), SubResource("Resource_cd6go"), SubResource("Resource_pxmdk"), SubResource("Resource_up0ti"), SubResource("Resource_xrkg0"), SubResource("Resource_loxar")])
+metadata/_custom_type_script = "uid://c6684rv0ysdpf"
+
+[sub_resource type="Resource" id="Resource_1uyj4"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("79_cs03t")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_7b01c"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("80_dcwya")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_7wqxp"]
+script = ExtResource("2_3vuvy")
+categoria = ExtResource("15_iaxhv")
+salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_1uyj4"), SubResource("Resource_7b01c")])
+metadata/_custom_type_script = "uid://c6684rv0ysdpf"
+
+[sub_resource type="Resource" id="Resource_ymqx8"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("81_6jyyu")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_e7kai"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("82_h57qi")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_sauhk"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("83_jknto")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_caqpt"]
+script = ExtResource("2_3vuvy")
+categoria = ExtResource("9_lrx8v")
+salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_ymqx8"), SubResource("Resource_e7kai"), SubResource("Resource_sauhk")])
+metadata/_custom_type_script = "uid://c6684rv0ysdpf"
+
+[sub_resource type="Resource" id="Resource_svfd3"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("84_0lk3x")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_hyuir"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("85_wfwdj")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_whycc"]
+script = ExtResource("2_3vuvy")
+categoria = ExtResource("19_ihrdd")
+salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_svfd3"), SubResource("Resource_hyuir")])
+metadata/_custom_type_script = "uid://c6684rv0ysdpf"
+
+[sub_resource type="Resource" id="Resource_hpn7w"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("86_mbwne")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_paeru"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("87_e3qfl")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_tmvt4"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("88_lommy")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_11scq"]
+script = ExtResource("2_3vuvy")
+categoria = ExtResource("20_t51g7")
+salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_hpn7w"), SubResource("Resource_paeru"), SubResource("Resource_tmvt4")])
+metadata/_custom_type_script = "uid://c6684rv0ysdpf"
+
+[sub_resource type="Resource" id="Resource_gqa32"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("89_vfkth")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_jxtac"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("90_xc2q7")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_x4xws"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("91_lww3j")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_nbrs6"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("92_fp8tn")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_nhgq0"]
+script = ExtResource("2_3vuvy")
+categoria = ExtResource("3_qw038")
+salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_gqa32"), SubResource("Resource_jxtac"), SubResource("Resource_x4xws"), SubResource("Resource_nbrs6")])
+metadata/_custom_type_script = "uid://c6684rv0ysdpf"
+
+[sub_resource type="Resource" id="Resource_epu07"]
+script = ExtResource("1_g7xdy")
+bioma = 3
+categorias = Array[ExtResource("2_3vuvy")]([SubResource("Resource_j3q0r"), SubResource("Resource_ydu58"), SubResource("Resource_uqqtf"), SubResource("Resource_om602"), SubResource("Resource_obmfx"), SubResource("Resource_7wqxp"), SubResource("Resource_caqpt"), SubResource("Resource_whycc"), SubResource("Resource_11scq"), SubResource("Resource_nhgq0")])
+metadata/_custom_type_script = "uid://cvem01iwwrqy3"
+
 [resource]
 script = ExtResource("2_efurq")
-biomas = Array[ExtResource("1_g7xdy")]([SubResource("Resource_g7xdy")])
+biomas = Array[ExtResource("1_g7xdy")]([SubResource("Resource_g7xdy"), SubResource("Resource_epu07")])
 metadata/_custom_type_script = "uid://cf31yyhmx7s7f"
