@@ -90,13 +90,15 @@ func _aplicar_aspecto_modo() -> void:
 
 ## Debajo del texto de controles de la mazmorra, alineado a su izquierda. Se recalcula cada vez
 ## porque ese texto cambia de tamaño (teclado/mando) y Juego lo mueve de sitio.
-## Coordenadas de pantalla: este Label debe ir dentro de un CanvasLayer.
+## Se calcula en coordenadas de PANTALLA y se convierte a las de este Label, así que funciona
+## aunque no esté en un CanvasLayer (la cámara de la mazmorra no lo desplaza).
 func _colocar_bajo_controles() -> void:
 	if referencia_mazmorra == null:
 		return
 	var origen := referencia_mazmorra.get_global_transform_with_canvas().origin
 	var alto := referencia_mazmorra.get_combined_minimum_size().y
-	global_position = Vector2(origen.x, origen.y + alto + separacion_mazmorra)
+	var en_pantalla := Vector2(origen.x, origen.y + alto + separacion_mazmorra)
+	global_position = get_canvas_transform().affine_inverse() * en_pantalla
 
 
 func _poner_texto() -> void:

@@ -130,6 +130,9 @@ metadata/_edit_horizontal_guides_ = [847.0]
 [node name="Tetris" parent="." unique_id=545254014 instance=ExtResource("2_pew7j")]
 Configuracion = SubResource("Resource_fxic8")
 
+[node name="PanelIzquierdo" parent="Tetris" index="6" unique_id=2043978205]
+metadata/_edit_use_anchors_ = true
+
 [node name="Mazmorra" parent="." unique_id=1787572250 instance=ExtResource("4_ervc2")]
 
 [node name="Leyenda" type="Control" parent="." unique_id=1702545555]
@@ -258,10 +261,10 @@ layer = 40
 script = ExtResource("18_spu22")
 
 [node name="VirtualJoystick" type="VirtualJoystick" parent="ControlesTactiles" unique_id=2041898598]
-offset_left = 192.0
-offset_top = 640.0
-offset_right = 532.0
-offset_bottom = 980.0
+offset_left = 200.0
+offset_top = 483.0
+offset_right = 540.0
+offset_bottom = 823.0
 joystick_size = 240.0
 tip_size = 110.0
 deadzone_ratio = 0.15
@@ -336,7 +339,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="BotonPausa" type="TouchScreenButton" parent="ControlesTactiles" unique_id=1357206867]
 self_modulate = Color(1, 1, 1, 0.25)
-position = Vector2(64, 512)
+position = Vector2(64, 892)
 scale = Vector2(0.8, 0.8)
 texture_normal = SubResource("GradientTexture2D_mjkrw")
 shape = SubResource("RectangleShape2D_gqhdy")
@@ -355,7 +358,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="BotonReiniciar" type="TouchScreenButton" parent="ControlesTactiles" unique_id=1247408363]
 self_modulate = Color(1, 1, 1, 0.25)
-position = Vector2(64.000015, 680)
+position = Vector2(231.99998, 892)
 scale = Vector2(0.8, 0.8)
 texture_normal = SubResource("GradientTexture2D_mjkrw")
 shape = SubResource("RectangleShape2D_gqhdy")
@@ -378,7 +381,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="BotonGuardar" type="TouchScreenButton" parent="ControlesTactiles" unique_id=949973971]
 self_modulate = Color(1, 1, 1, 0.25)
-position = Vector2(223.99998, 512)
+position = Vector2(395, 892)
 scale = Vector2(0.8, 0.8)
 texture_normal = SubResource("GradientTexture2D_mjkrw")
 shape = SubResource("RectangleShape2D_gqhdy")
@@ -410,15 +413,16 @@ visible = false
 stream = ExtResource("28_81l22")
 bus = &"SFX"
 
-[node name="Shift" type="Label" parent="." unique_id=848023858]
-offset_left = 704.0
-offset_top = 96.0
-offset_right = 1088.0
-offset_bottom = 173.0
+[node name="Shift" type="Label" parent="." unique_id=848023858 node_paths=PackedStringArray("referencia_mazmorra")]
+offset_left = 52.0
+offset_top = 752.0
+offset_right = 436.0
+offset_bottom = 829.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = SubResource("FontVariation_bfpv7")
 theme_override_font_sizes/font_size = 32
 script = ExtResource("34_fxic8")
+referencia_mazmorra = NodePath("../Mazmorra/Interfaz/Controles")
 
 [connection signal="nivel_completado" from="Mazmorra" to="." method="_on_mazmorra_nivel_completado"]
 [connection signal="reinicio_pedido" from="Menu" to="." method="reiniciar_nivel"]
