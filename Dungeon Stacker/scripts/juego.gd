@@ -20,7 +20,8 @@ var modo := Modo.MAZMORRA
 ## mazmorra se oculta. Opcional.
 @export var leyenda: Control
 ## Textos "SHIFT" (AvisoShift) que destacan cuando conviene cambiar de modo: en el tetris con 0
-## piezas (ir a buscar más a la mazmorra) y en el vestíbulo inferior de la mazmorra (ir al tetris).
+## piezas (ir a buscar más a la mazmorra) y en la mazmorra, en el vestíbulo inferior o con todas las
+## salas resueltas (ir al tetris).
 ## Pueden ser varios (el texto suelto y el del botón táctil). Opcional.
 @export var avisos_shift: Array[AvisoShift] = []
 ## Suena al pasar de tetris a mazmorra y al revés (solo cuando el cambio se hace, no al empezar el
@@ -123,10 +124,19 @@ func _process(_delta: float) -> void:
 	if en_tetris:
 		destacar = _tetris.total_piezas() == 0
 	else:
-		destacar = _mazmorra.lugar == Mazmorra.Lugar.VESTIBULO_INFERIOR
+		destacar = _mazmorra.lugar == Mazmorra.Lugar.VESTIBULO_INFERIOR or _todas_salas_resueltas()
 	for aviso in avisos_shift:
 		if aviso != null:
 			aviso.actualizar(en_tetris, destacar)
+
+## Todas las salas del mapa están resueltas (las mismas que el minimapa pinta como resueltas).
+func _todas_salas_resueltas() -> bool:
+	if _mazmorra.celdas.is_empty():
+		return false
+	for celda: CeldaTablero in _mazmorra.celdas.values():
+		if not celda.resuelta:
+			return false
+	return true
 
 func _apagar_barreras(grupos: Array[StringName]) -> void:
 	for grupo in grupos:
