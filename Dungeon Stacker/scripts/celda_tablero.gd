@@ -14,6 +14,8 @@ var sin_habitacion_original := false
 var solo_horizontal := false
 ## Casilla fija del nivel (ver CasillaFija): inmóvil, no se borra al hacer línea, y sí es sala.
 var fija := false
+## Solo en casillas fijas: barreras que se apagan al resolver esta sala (ver CasillaFija).
+var barreras_a_apagar: Array[StringName] = []
 ## Casilla bloqueada del nivel: muro inmóvil que no se borra, cuenta para las líneas y no es sala.
 var bloqueada := false
 var resuelta := false

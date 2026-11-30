@@ -14,9 +14,6 @@ signal piezas_obtenidas(cantidad: int)
 signal barreras_a_apagar_pedidas(grupos: Array[StringName])
 
 @export_flags("Norte", "Este", "Sur", "Oeste") var conexiones_iniciales := 15
-## Habitación objetivo: al resolverse sus desafíos, apaga estos grupos de barreras del tetris
-## (el nombre del grupo, igual que en la configuración del tablero). Vacío = no apaga nada.
-@export var barreras_a_apagar: Array[StringName] = []
 @export var dano_vacio := 1
 
 @export_group("Sonido")
@@ -288,10 +285,11 @@ func _resolver_si_corresponde() -> void:
 	_pedir_apagar_barreras()
 
 
-## Pide apagar las barreras de esta sala objetivo (si tiene). Una barrera apagada ya no vuelve.
+## Pide apagar las barreras que la configuración del nivel liga a esta casilla (CasillaFija).
+## Una barrera apagada ya no vuelve.
 func _pedir_apagar_barreras() -> void:
-	if not barreras_a_apagar.is_empty():
-		barreras_a_apagar_pedidas.emit(barreras_a_apagar)
+	if datos != null and not datos.barreras_a_apagar.is_empty():
+		barreras_a_apagar_pedidas.emit(datos.barreras_a_apagar)
 
 ## Dónde debe quedar el centro del cuerpo del jugador al entrar por esa puerta.
 func punto_de_entrada(entrada: int) -> Vector2:

@@ -1,4 +1,3 @@
-
 extends Node
 
 var matriz: Array = []
@@ -59,6 +58,7 @@ func _colocar_casillas_especiales() -> void:
 		var celda := CeldaTablero.new(Configuracion.TEXTURA_FIJA)
 		celda.fija = true
 		celda.escena_sala = fija.escena
+		celda.barreras_a_apagar = fija.barreras_a_apagar
 		matriz[fija.posicion.y][fija.posicion.x] = celda
 
 
