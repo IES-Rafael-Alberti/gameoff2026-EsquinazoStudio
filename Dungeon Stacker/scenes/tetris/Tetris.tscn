@@ -43,8 +43,8 @@ offset_bottom = 40.0
 texture = ExtResource("3_2i828")
 
 [node name="Fondo" type="Sprite2D" parent="." unique_id=524955811]
-position = Vector2(1056, 544.00006)
-scale = Vector2(0.4514309, 0.3922463)
+position = Vector2(1054, 544.00006)
+scale = Vector2(0.50302297, 0.3922463)
 texture = ExtResource("3_b8moq")
 
 [node name="Board" type="Node2D" parent="." unique_id=313245139]
