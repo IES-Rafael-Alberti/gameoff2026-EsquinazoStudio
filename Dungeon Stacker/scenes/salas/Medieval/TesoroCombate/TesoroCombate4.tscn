@@ -35,14 +35,15 @@ position = Vector2(864, 448)
 [node name="Esqueleto2" parent="Enemigos" parent_id_path=PackedInt32Array(1091375848) index="3" unique_id=771896218 instance=ExtResource("6_5ib3u")]
 position = Vector2(992, 576)
 
+[node name="CambiadorBaldosas" parent="." index="8" unique_id=970107115 node_paths=PackedStringArray("placas") instance=ExtResource("3_bolb6")]
+tile_map_data = PackedByteArray("AAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAA=")
+placas = [NodePath("../Objetos/Placa2")]
+
 [node name="Caja" parent="Objetos" parent_id_path=PackedInt32Array(653114024) index="0" unique_id=1664255518 instance=ExtResource("6_1xv1a")]
 position = Vector2(1248, 896)
 
 [node name="Placa2" parent="Objetos" parent_id_path=PackedInt32Array(653114024) index="1" unique_id=1688449507 instance=ExtResource("4_om1lm")]
 position = Vector2(1184, 192)
-
-[node name="CambiadorBaldosas" parent="." index="8" unique_id=970107115 node_paths=PackedStringArray("placas") instance=ExtResource("3_bolb6")]
-tile_map_data = PackedByteArray("AAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAA=")
-placas = [NodePath("../Objetos/Placa2")]
+activa_caja = false
 
 [editable path="Puzle"]

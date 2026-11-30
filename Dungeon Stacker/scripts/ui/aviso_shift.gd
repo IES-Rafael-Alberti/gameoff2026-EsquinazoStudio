@@ -14,6 +14,15 @@ extends Label
 @export var texto_tetris := "Ir a la mazmorra"
 @export var texto_mazmorra := "Ir al tetris"
 
+@export_group("En la mazmorra")
+## El Label de controles de la mazmorra. En modo mazmorra el aviso se coloca justo debajo de él,
+## alineado a su izquierda. Sin esto, el aviso no se mueve. Opcional.
+@export var referencia_mazmorra: Control
+## Espacio entre el final del texto de controles y el aviso.
+@export var separacion_mazmorra := 16.0
+## Color del texto en la mazmorra. En el tetris vuelve al que tenga el Label en el editor.
+@export var color_mazmorra := Color.WHITE
+
 @export_group("Animación")
 ## Segundos que tarda en ir de reposo a máximo (el vaivén completo dura el doble).
 @export_range(0.1, 3.0, 0.05) var duracion := 0.45
@@ -27,16 +36,21 @@ extends Label
 
 var _destacado := false
 var _en_tetris := false
+var _modo_conocido := false
 var _tween: Tween
 var _contorno_original := 0
 var _color_contorno_original := Color.BLACK
 var _modulate_original := Color.WHITE
+var _posicion_tetris := Vector2.ZERO
+var _color_texto_original := Color.WHITE
 
 
 func _ready() -> void:
 	_contorno_original = get_theme_constant("outline_size")
 	_color_contorno_original = get_theme_color("font_outline_color")
 	_modulate_original = modulate
+	_posicion_tetris = position
+	_color_texto_original = get_theme_color("font_color")
 	resized.connect(_centrar_pivote)
 	_centrar_pivote()
 	_poner_texto()
@@ -44,9 +58,13 @@ func _ready() -> void:
 
 ## Lo llama Juego: en qué modo estamos (para el texto) y si hay que destacarlo.
 func actualizar(en_tetris: bool, destacar: bool) -> void:
-	if en_tetris != _en_tetris:
+	if not _modo_conocido or en_tetris != _en_tetris:
+		_modo_conocido = true
 		_en_tetris = en_tetris
 		_poner_texto()
+		_aplicar_aspecto_modo()
+	if not _en_tetris:
+		_colocar_bajo_controles()
 	if destacar == _destacado:
 		return
 	_destacado = destacar
@@ -59,6 +77,26 @@ func actualizar(en_tetris: bool, destacar: bool) -> void:
 		_tween.tween_method(_aplicar, 1.0, 0.0, duracion).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	else:
 		_aplicar_reposo()
+
+
+## Mazmorra: texto de color_mazmorra. Tetris: vuelve al color y a la posición del editor.
+func _aplicar_aspecto_modo() -> void:
+	if _en_tetris:
+		add_theme_color_override("font_color", _color_texto_original)
+		position = _posicion_tetris
+	else:
+		add_theme_color_override("font_color", color_mazmorra)
+
+
+## Debajo del texto de controles de la mazmorra, alineado a su izquierda. Se recalcula cada vez
+## porque ese texto cambia de tamaño (teclado/mando) y Juego lo mueve de sitio.
+## Coordenadas de pantalla: este Label debe ir dentro de un CanvasLayer.
+func _colocar_bajo_controles() -> void:
+	if referencia_mazmorra == null:
+		return
+	var origen := referencia_mazmorra.get_global_transform_with_canvas().origin
+	var alto := referencia_mazmorra.get_combined_minimum_size().y
+	global_position = Vector2(origen.x, origen.y + alto + separacion_mazmorra)
 
 
 func _poner_texto() -> void:
