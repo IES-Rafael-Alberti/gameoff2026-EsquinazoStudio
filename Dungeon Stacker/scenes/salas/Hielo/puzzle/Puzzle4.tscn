@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://crfl1k05tltje" path="res://scenes/salas/habitacion_base_hielo.tscn" id="1_vopb8"]
 [ext_resource type="PackedScene" uid="uid://luch1xunp51g" path="res://scenes/puzles/medieval/Cerradura.tscn" id="2_00rrx"]
-[ext_resource type="PackedScene" uid="uid://fh0uea1b1jkc" path="res://scenes/_Componentes/Depuracion.tscn" id="2_6qric"]
 [ext_resource type="PackedScene" uid="uid://ccnrpxu8vtidf" path="res://scenes/puzles/medieval/Llave.tscn" id="3_4le8o"]
 
 [node name="HabitacionBase" unique_id=1972970273 instance=ExtResource("1_vopb8")]
@@ -16,7 +15,5 @@ cuenta_como_requisito = true
 
 [node name="Llave" parent="Puzle" parent_id_path=PackedInt32Array(454960009) index="1" unique_id=1477622593 instance=ExtResource("3_4le8o")]
 position = Vector2(672, 768)
-
-[node name="Depuracion" parent="." index="8" unique_id=1550064695 instance=ExtResource("2_6qric")]
 
 [editable path="Puzle"]
