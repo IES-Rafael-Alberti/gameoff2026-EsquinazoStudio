@@ -31,4 +31,4 @@ Jose Carmona @ErCarmona : Producer, designer
 
 Rubén Gómez @Kyubi-LS : Art, Marketing
 
-Daniel vidal moya @vidalium : sound producer
+Daniel vidal moya @vidalium : Sound producer
