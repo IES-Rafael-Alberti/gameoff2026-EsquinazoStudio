@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://iortsm7cn8s0" path="res://scripts/categoria_sala.gd" id="3_w28vw"]
 [ext_resource type="Script" uid="uid://cvem01iwwrqy3" path="res://scripts/pool_bioma.gd" id="4_tt7k0"]
 [ext_resource type="Script" uid="uid://d30k1odn4wqj3" path="res://scripts/peso_categoria.gd" id="5_foihi"]
-[ext_resource type="Script" uid="uid://cf31yyhmx7s7f" path="res://scripts/contenido_salas.gd" id="5_qeidx"]
+[ext_resource type="Resource" uid="uid://blu4dlyhl61tl" path="res://resources/contenido_salas.tres" id="5_contenido"]
 [ext_resource type="Resource" uid="uid://b4uoftdp0uvek" path="res://resources/categorias/Combate.tres" id="6_tf0an"]
 [ext_resource type="Resource" uid="uid://cbiolwbo0it2y" path="res://resources/categorias/CombateCuracion.tres" id="7_7leo0"]
 [ext_resource type="Resource" uid="uid://dfbhvxj5ui1n" path="res://resources/categorias/CombatePuzle.tres" id="8_naql3"]
@@ -27,11 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://bvlnqnssehkyo" path="res://scenes/salas/Medieval/Tutorial/Tutorial3.tscn" id="22_tt7k0"]
 [ext_resource type="PackedScene" uid="uid://c48tvr27wgs32" path="res://scenes/salas/Medieval/Tesoro/Tesoro1.tscn" id="24_ln5x1"]
 [ext_resource type="PackedScene" uid="uid://cxg6j72bhdno0" path="res://scenes/salas/Medieval/Vacio/vacio5.tscn" id="26_ln5x1"]
-[ext_resource type="PackedScene" uid="uid://brs7ohytq6c83" path="res://scenes/salas/Medieval/Puzzles/Puzzle7.tscn" id="27_euucq"]
-
-[sub_resource type="Resource" id="Resource_wbero"]
-script = ExtResource("5_qeidx")
-metadata/_custom_type_script = "uid://cf31yyhmx7s7f"
+[ext_resource type="PackedScene" uid="uid://brs7ohytq6c83" path="res://scenes/salas/Medieval/Puzzles/puzzle7.tscn" id="27_euucq"]
 
 [sub_resource type="Resource" id="Resource_ervc2"]
 script = ExtResource("5_foihi")
@@ -119,7 +115,7 @@ FILAS = 4
 TAM_CELDA = 40
 CANTIDAD_PIEZAS = 1
 PESOS_CATEGORIAS = Array[ExtResource("5_foihi")]([SubResource("Resource_ervc2"), SubResource("Resource_5g1u2"), SubResource("Resource_mlgrx"), SubResource("Resource_spu22"), SubResource("Resource_d0608"), SubResource("Resource_c173r"), SubResource("Resource_py3uc"), SubResource("Resource_d7syh"), SubResource("Resource_pncoq"), SubResource("Resource_y8n3i"), SubResource("Resource_ae6e5")])
-CONTENIDO = SubResource("Resource_wbero")
+CONTENIDO = ExtResource("5_contenido")
 CURACION_FIN_NIVEL = 5
 PIEZAS_NIVEL = 255
 CATEGORIA_TESORO = ExtResource("12_lfihd")
