@@ -199,6 +199,7 @@ estado_inicial = NodePath("Aparicion")
 
 [node name="Perseguir" parent="MaquinaEstados" index="4" unique_id=586746999]
 script = ExtResource("3_p4tcp")
+explotar_en_muros = false
 
 [node name="Ataque" parent="MaquinaEstados" index="6" unique_id=1763796683 node_paths=PackedStringArray("zona_golpe")]
 rango = 0.0
