@@ -92,10 +92,40 @@ Cuenta con colores llamativos y muy intuitivo para resolver los puzles que se en
 
 El tablero y decoraciones bases cuentan con una temática medieval, usando la misma en el primer nivel. A medida que se avanza se añades salas de distintas eras como futuristas o de la era de hielo. Cada sala con su época respectiva cuenta con características ajustadas a esa época como los enemigos, trampas, escenarios, puzles, etc.
 
-### Diseño
 ## Audio
+
+El apartado de audio de Dungeon Stacker se compone de dos elementos principales: la música y los efectos de sonido. Ambos tienen como objetivo complementar la experiencia visual y jugable, aportando una mayor inmersión y ayudando a transmitir las distintas situaciones que se producen durante la partida.
+
+El sonido tiene un papel importante a la hora de acompañar las acciones del jugador, reforzar las interacciones con los elementos del escenario y contribuir a la ambientación de las diferentes zonas de la mazmorra.
+
 ### Música
+
+La música del juego ha sido compuesta y creada íntegramente por los integrantes del grupo, por lo que se trata de contenido original desarrollado específicamente para Dungeon Stacker.
+
+La banda sonora tiene como objetivo acompañar al jugador durante las distintas fases de la partida, ayudando a establecer la ambientación y el tono de cada situación. Se busca que la música encaje con la temática del juego, que combina elementos de puzles y exploración de mazmorras, de manera que no interfiera con la experiencia de juego, sino que la complemente.
+
+Además, la música sirve como elemento de apoyo para reforzar la identidad del juego y diferenciarlo de otros títulos, al contar con composiciones propias en lugar de depender exclusivamente de bandas sonoras externas.
+
+Al tratarse de música creada por el propio equipo, se dispone de mayor libertad para adaptarla a las necesidades del juego, pudiendo ajustar su duración, estructura o características según los momentos en los que se utilice.
+
 ### Efectos de Sonido
+
+Los efectos de sonido utilizados en Dungeon Stacker proceden de una carpeta de recursos de acceso público que ha sido conseguida por uno de los integrantes del grupo. Estos recursos se han incorporado al proyecto para acompañar las diferentes acciones, interacciones y acontecimientos que tienen lugar durante la partida.
+
+Su función principal es proporcionar una respuesta auditiva a las acciones del jugador, haciendo que las interacciones resulten más claras y satisfactorias. De esta manera, los efectos de sonido complementan la información visual y ayudan a transmitir lo que está sucediendo en cada momento.
+
+Los efectos de sonido se utilizan para representar diferentes situaciones del juego, entre las que se encuentran:
+
+- **Acciones del jugador:** sonidos que acompañan las distintas acciones realizadas durante la partida, como los movimientos, ataques e interacciones.
+- **Modo de creación de mazmorras:** efectos asociados a la manipulación de las piezas, como su movimiento, rotación, colocación y eliminación de filas.
+- **Combate:** sonidos relacionados con los enfrentamientos contra los enemigos y las acciones que se producen durante estos.
+- **Interacciones con objetos:** efectos que acompañan la recogida de objetos, la apertura de cofres y la obtención de elementos importantes para avanzar.
+- **Elementos del escenario:** sonidos asociados a las puertas, trampas y otros elementos interactivos que el jugador puede encontrar durante la exploración.
+- **Puzles y desafíos:** efectos que acompañan las interacciones y acontecimientos relacionados con la resolución de los diferentes desafíos de las mazmorras.
+
+La selección de estos efectos busca que cada acción tenga una respuesta sonora reconocible y que exista coherencia entre el sonido, la acción realizada y el contexto en el que se produce.
+
+En conjunto, la música original y los efectos de sonido obtenidos de recursos externos permiten construir el apartado sonoro de Dungeon Stacker, complementando su apartado artístico y reforzando la experiencia de juego.
 ## Experiencia de Juego
 ### UI
 La interfaz contara con los siguientes elementos:
