@@ -135,6 +135,7 @@ bus = &"SFX"
 [node name="SonidoCerrarPuerta" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=2005414809]
 stream = ExtResource("5_7wmh4")
 bus = &"SFX"
+volume_db = -6.5
 
 [node name="Puertas" type="Node2D" parent="." unique_id=1354287463]
 

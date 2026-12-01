@@ -693,18 +693,22 @@ bus = &"SFX"
 
 [node name="SonidoCaer" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=492739312]
 bus = &"SFX"
+volume_db = 1.2
 
 [node name="SonidoAtaque" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=894425719]
 stream = ExtResource("22_a38lo")
 bus = &"SFX"
+volume_db = -0.5
 
 [node name="SonidoCura" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=1406163153]
 stream = ExtResource("23_4ni07")
 bus = &"SFX"
+volume_db = 3.8
 
 [node name="SonidoCuraFallida" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=255427783]
 stream = ExtResource("24_31cv2")
 bus = &"SFX"
+volume_db = 4.1
 
 [node name="SonidoDano" type="AudioStreamPlayer2D" parent="Sonidos" unique_id=1794156013]
 stream = SubResource("AudioStreamRandomizer_mjkrw")

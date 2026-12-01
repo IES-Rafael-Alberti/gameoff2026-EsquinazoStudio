@@ -37,3 +37,4 @@ texture = SubResource("AtlasTexture_my3c0")
 [node name="SonidoPincho" type="AudioStreamPlayer2D" parent="." unique_id=137154768]
 stream = ExtResource("4_y4n6f")
 bus = &"SFX"
+volume_db = 6.5

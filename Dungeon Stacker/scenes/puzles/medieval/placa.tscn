@@ -35,7 +35,9 @@ shape = SubResource("RectangleShape2D_mjkrw")
 [node name="SonidoPulsar" type="AudioStreamPlayer2D" parent="." unique_id=1430419584]
 stream = ExtResource("3_gmpdi")
 bus = &"SFX"
+volume_db = 1.9
 
 [node name="SonidoSoltar" type="AudioStreamPlayer2D" parent="." unique_id=1662991995]
 stream = ExtResource("4_jur4g")
 bus = &"SFX"
+volume_db = 7.3

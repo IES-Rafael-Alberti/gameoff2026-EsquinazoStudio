@@ -37,3 +37,4 @@ script = ExtResource("4_xyvij")
 [node name="SonidoMimic" type="AudioStreamPlayer2D" parent="." unique_id=1085727129]
 stream = ExtResource("5_51occ")
 bus = &"SFX"
+volume_db = 0.1

@@ -89,3 +89,4 @@ script = ExtResource("4_1qbtr")
 [node name="SonidoExplosion" type="AudioStreamPlayer2D" parent="." unique_id=873794534]
 stream = ExtResource("5_w14rs")
 bus = &"SFX"
+volume_db = -5.3

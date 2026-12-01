@@ -36,3 +36,4 @@ navigation_polygon = SubResource("NavigationPolygon_asod4")
 [node name="SonidoRota" type="AudioStreamPlayer2D" parent="." unique_id=778838920]
 stream = ExtResource("3_th5uv")
 bus = &"SFX"
+volume_db = 10.9

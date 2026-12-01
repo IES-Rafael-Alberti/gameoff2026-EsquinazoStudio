@@ -271,14 +271,17 @@ autowrap_mode = 3
 [node name="SonidoPiezaColocada" type="AudioStreamPlayer" parent="Sonidos" unique_id=2139748460]
 stream = ExtResource("17_nku77")
 bus = &"SFX"
+volume_db = -4.1
 
 [node name="SonidoLinea" type="AudioStreamPlayer" parent="Sonidos" unique_id=208639694]
 stream = ExtResource("18_8op8y")
 bus = &"SFX"
+volume_db = 0.8
 
 [node name="SonidoConseguirPieza" type="AudioStreamPlayer" parent="Sonidos" unique_id=235544723]
 stream = ExtResource("19_pc82k")
 bus = &"SFX"
+volume_db = -3.1
 
 [node name="SonidoBajar" type="AudioStreamPlayer" parent="Sonidos" unique_id=1375101335]
 stream = ExtResource("18_sp45m")
@@ -287,3 +290,4 @@ bus = &"SFX"
 [node name="SonidoGuardarPieza" type="AudioStreamPlayer" parent="Sonidos" unique_id=698024516]
 stream = ExtResource("21_7vkpp")
 bus = &"SFX"
+volume_db = 8.9

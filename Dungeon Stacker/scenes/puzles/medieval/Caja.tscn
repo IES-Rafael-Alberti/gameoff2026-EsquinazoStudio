@@ -74,7 +74,9 @@ radius = 40.0
 [node name="SonidoArrastre" type="AudioStreamPlayer2D" parent="." unique_id=1230921734]
 stream = ExtResource("3_n4hha")
 bus = &"SFX"
+volume_db = 2.5
 
 [node name="SonidoIntercambio" type="AudioStreamPlayer2D" parent="." unique_id=156856754]
 stream = ExtResource("4_wmfk4")
 bus = &"SFX"
+volume_db = -1.1

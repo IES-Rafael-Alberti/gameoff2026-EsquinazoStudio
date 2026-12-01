@@ -163,11 +163,14 @@ light_mask = 0
 [node name="SonidoZumbido" type="AudioStreamPlayer2D" parent="Sonido" unique_id=1040967149]
 stream = ExtResource("3_ktgtd")
 bus = &"SFX"
+volume_db = 2.7
 
 [node name="SonidoEncender" type="AudioStreamPlayer2D" parent="Sonido" unique_id=1472968505]
 stream = ExtResource("4_27voq")
 bus = &"SFX"
+volume_db = -2.3
 
 [node name="SonidoApagar" type="AudioStreamPlayer2D" parent="Sonido" unique_id=1384144189]
 stream = ExtResource("3_biir2")
 bus = &"SFX"
+volume_db = -0.4

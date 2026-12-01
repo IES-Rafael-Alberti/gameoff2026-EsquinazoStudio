@@ -736,3 +736,4 @@ probabilidad = 25.0
 
 [node name="SonidoAtaque" parent="." index="10" unique_id=706594516]
 stream = ExtResource("6_xotn2")
+volume_db = -3.6
