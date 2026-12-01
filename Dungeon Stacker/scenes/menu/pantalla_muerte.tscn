@@ -1,6 +1,25 @@
 [gd_scene format=3 uid="uid://dqf1j2wp4ia8t"]
 
 [ext_resource type="Script" uid="uid://bool7bqnomcub" path="res://scripts/mazmorra/pantalla_muerte.gd" id="1_4b28x"]
+[ext_resource type="Texture2D" uid="uid://bd5wiu2buo0di" path="res://assets/sprites/menu/fondo parte tetris.png" id="2_q3q72"]
+[ext_resource type="FontFile" uid="uid://b7uvyhvotmcby" path="res://assets/fonts/Pixelify_Sans/static/PixelifySans-Bold.ttf" id="3_cg2wo"]
+
+[sub_resource type="FontVariation" id="FontVariation_bfpv7"]
+base_font = ExtResource("3_cg2wo")
+spacing_glyph = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q3q72"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [node name="PantallaMuerte" type="CanvasLayer" unique_id=1832468433]
 process_mode = 3
@@ -24,6 +43,12 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.33182234, 0.33182234, 0.33182234, 1)
 
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1840843962]
+layout_mode = 0
+offset_right = 1546.0
+offset_bottom = 723.0
+texture = ExtResource("2_q3q72")
+
 [node name="Button" type="Button" parent="Control" unique_id=1710132072]
 layout_mode = 1
 anchors_preset = 8
@@ -37,7 +62,10 @@ offset_right = 225.5
 offset_bottom = 91.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_bfpv7")
 theme_override_font_sizes/font_size = 128
+theme_override_styles/normal = SubResource("StyleBoxFlat_q3q72")
 text = "RETRY"
 
 [connection signal="pressed" from="Control/Button" to="." method="_on_reiniciar_pressed"]
