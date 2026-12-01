@@ -8,5 +8,4 @@ script = ExtResource("1_gli6e")
 nombre = "Curacion"
 letra = "U"
 icono = ExtResource("1_bhcop")
-se_resuelve_al_entrar = true
 metadata/_custom_type_script = "uid://iortsm7cn8s0"

@@ -29,6 +29,10 @@ enum Ajuste {
 ## Escena que se ve al terminar (o saltar) esta cinemática, por ejemplo los créditos tras la de fin.
 ## Vacío: vuelve al menú principal.
 @export var escena_siguiente: PackedScene
+## Si true, silencia la música del juego al entrar.
+@export var silenciar_musica := true
+## Si true, reproduce la canción del menú al entrar.
+@export var reproducir_menu_al_entrar := false
 
 ## Proporción que se usa mientras el vídeo no ha dado su primer fotograma.
 const RELACION_POR_DEFECTO := 16.0 / 9.0
@@ -42,7 +46,10 @@ var _ultima_pulsacion_ms := -100000
 
 
 func _ready() -> void:
-	Musica.silenciar()
+	if silenciar_musica:
+		Musica.silenciar()
+	if reproducir_menu_al_entrar:
+		Musica.reproducir_menu()
 	if aviso != null:
 		aviso.visible = false
 	video.expand = true
