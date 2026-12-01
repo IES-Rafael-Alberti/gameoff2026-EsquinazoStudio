@@ -12,7 +12,7 @@ size = Vector2(64, 64)
 atlas = ExtResource("2_bqpio")
 region = Rect2(1536, 2560, 512, 512)
 
-[node name="PinchosTecho" type="Area2D" unique_id=2090656361 node_paths=PackedStringArray("sonido_caida", "circulo", "pinchos")]
+[node name="PinchosTecho" type="Area2D" unique_id=2090656361 node_paths=PackedStringArray("sonido_caida", "circulo", "pinchos", "particulas_impacto")]
 collision_layer = 32
 collision_mask = 10
 script = ExtResource("1_my3c0")
@@ -21,6 +21,7 @@ retardo = 0.7
 sonido_caida = NodePath("SonidoPincho")
 circulo = NodePath("Circulo")
 pinchos = NodePath("PinchosEstaticos")
+particulas_impacto = NodePath("ParticulasImpacto")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=753944393]
 light_mask = 32
@@ -39,3 +40,17 @@ texture = SubResource("AtlasTexture_my3c0")
 stream = ExtResource("4_y4n6f")
 volume_db = 6.5
 bus = &"SFX"
+
+[node name="ParticulasImpacto" type="CPUParticles2D" parent="." unique_id=999999999]
+emitting = false
+amount = 12
+lifetime = 0.35
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 200)
+initial_velocity_min = 80.0
+initial_velocity_max = 160.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0

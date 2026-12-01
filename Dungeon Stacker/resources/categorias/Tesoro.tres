@@ -8,5 +8,4 @@ script = ExtResource("1_cgeie")
 nombre = "Tesoro"
 letra = "T"
 icono = ExtResource("1_ryuy3")
-se_resuelve_al_entrar = true
 metadata/_custom_type_script = "uid://iortsm7cn8s0"

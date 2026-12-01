@@ -39,16 +39,26 @@ enum Estado { ARMADO, CAYENDO, CAIDO, SUBIENDO, ENFRIANDO, AGOTADO }
 @export var circulo: CanvasItem
 ## Instancia de pinchos estáticos (cualquier Peligro). Oculta y sin daño hasta que cae.
 @export var pinchos: Peligro
+## Partículas en el impacto de la caída (solo al caer). Opcional.
+@export var particulas_impacto: CPUParticles2D
+@export_range(0.0, 0.3, 0.01, "suffix:s") var duracion_impacto_anim := 0.1
+@export_range(0.0, 0.5, 0.01) var fuerza_squash := 0.18
 
 var _estado := Estado.ARMADO
 var _posicion_pinchos := Vector2.ZERO
 var _tween: Tween
+var _sprites_pinchos: Array[Sprite2D] = []
+var _escala_base_sprites: Array[Vector2] = []
 
 func _ready() -> void:
 	if pinchos == null:
 		push_warning("%s no tiene asignados los pinchos." % name)
 	else:
 		_posicion_pinchos = pinchos.position
+		for child in pinchos.get_children():
+			if child is Sprite2D:
+				_sprites_pinchos.append(child)
+				_escala_base_sprites.append(child.scale)
 	_armar()
 
 func _physics_process(_delta: float) -> void:
@@ -77,7 +87,7 @@ func _disparar() -> void:
 	_tween.tween_interval(retardo)
 	_tween.tween_callback(_empezar_caida)
 	if pinchos != null:
-		_tween.tween_property(pinchos, "position", _posicion_pinchos, duracion_caida)
+		_tween.tween_property(pinchos, "position", _posicion_pinchos, duracion_caida).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_tween.tween_callback(_impactar)
 
 func _empezar_caida() -> void:
@@ -94,6 +104,11 @@ func _impactar() -> void:
 		pinchos.activo = true
 	if sonido_caida != null:
 		sonido_caida.play()
+	if particulas_impacto != null and pinchos != null:
+		particulas_impacto.global_position = pinchos.global_position
+		particulas_impacto.restart()
+		particulas_impacto.emitting = true
+	_animar_impacto_squash()
 	match modo:
 		Modo.PERMANENTE:
 			pass
@@ -121,7 +136,7 @@ func _subir() -> void:
 		return
 	pinchos.activo = false
 	_nuevo_tween()
-	_tween.tween_property(pinchos, "position", _posicion_pinchos - Vector2(0.0, altura_caida), duracion_caida)
+	_tween.tween_property(pinchos, "position", _posicion_pinchos - Vector2(0.0, altura_caida), duracion_caida).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_tween.tween_callback(_terminar_de_subir)
 
 func _terminar_de_subir() -> void:
@@ -137,6 +152,25 @@ func _ocultar_pinchos() -> void:
 	pinchos.activo = false
 	pinchos.visible = false
 	pinchos.position = _posicion_pinchos
+	for i in range(_sprites_pinchos.size()):
+		if is_instance_valid(_sprites_pinchos[i]) and i < _escala_base_sprites.size():
+			_sprites_pinchos[i].scale = _escala_base_sprites[i]
+
+func _animar_impacto_squash() -> void:
+	if _sprites_pinchos.is_empty():
+		return
+	var tw := create_tween()
+	for i in range(_sprites_pinchos.size()):
+		if not is_instance_valid(_sprites_pinchos[i]):
+			continue
+		var base := _escala_base_sprites[i]
+		var aplastado := Vector2(base.x * (1.0 + fuerza_squash), base.y * (1.0 - fuerza_squash))
+		tw.parallel().tween_property(_sprites_pinchos[i], "scale", aplastado, duracion_impacto_anim * 0.4)
+	tw.tween_interval(duracion_impacto_anim * 0.2)
+	for i in range(_sprites_pinchos.size()):
+		if not is_instance_valid(_sprites_pinchos[i]):
+			continue
+		tw.parallel().tween_property(_sprites_pinchos[i], "scale", _escala_base_sprites[i], duracion_impacto_anim * 0.4)
 
 func _nuevo_tween() -> void:
 	if _tween != null:
