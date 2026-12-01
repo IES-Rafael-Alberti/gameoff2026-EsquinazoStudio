@@ -20,6 +20,8 @@ const EXPLOSION := &"Explosion"
 @export var sonido: AudioStream
 ## Bus por el que suena.
 @export var bus_sonido := &"SFX"
+## Ajuste de volumen (dB) del sonido de la explosión.
+@export_range(-40.0, 6.0, 0.1, "suffix:dB") var volumen_db := 0.0
 ## Segundos que se oye (el wav dura 3,09 s pero el último segundo sobra).
 @export var duracion_sonido := 2.1
 ## Segundos finales en los que el volumen baja hasta silencio.
@@ -42,6 +44,7 @@ func _sonar() -> void:
 	var reproductor := AudioStreamPlayer2D.new()
 	reproductor.stream = sonido
 	reproductor.bus = bus_sonido
+	reproductor.volume_db = volumen_db
 	sala.add_child(reproductor)
 	reproductor.global_position = enemigo.global_position
 	reproductor.play()

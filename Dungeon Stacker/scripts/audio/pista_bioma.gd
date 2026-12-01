@@ -6,3 +6,5 @@ extends Resource
 @export var bioma: Catalogo.Bioma = Catalogo.Bioma.MEDIEVAL
 @export var tetris: AudioStream
 @export var mazmorra: AudioStream
+## Ajuste de volumen (dB) para esta pareja de canciones; se aplica a las dos por igual.
+@export_range(-40.0, 6.0, 0.1, "suffix:dB") var volumen_db := 0.0

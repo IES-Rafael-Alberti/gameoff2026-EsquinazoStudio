@@ -38,6 +38,8 @@
 [ext_resource type="PackedScene" uid="uid://cns1oprwd4h3c" path="res://scenes/salas/Medieval/Combate/combate15.tscn" id="19_v7nfp"]
 [ext_resource type="Resource" uid="uid://bmft83rs5q0u5" path="res://resources/categorias/TesoroPuzle.tres" id="20_t51g7"]
 [ext_resource type="PackedScene" uid="uid://c5p7u44ar8c6v" path="res://scenes/salas/Medieval/CombateCuracion/CombateCuracion1.tscn" id="21_nov54"]
+[ext_resource type="PackedScene" uid="uid://iw3svj3w2j6o" path="res://scenes/salas/Medieval/CombateCuracion/CombateCuracion2.tscn" id="21_vxhsl"]
+[ext_resource type="PackedScene" uid="uid://casg7q5h3hoeu" path="res://scenes/salas/Medieval/CombateCuracion/CombateCuracion3.tscn" id="22_u46t0"]
 [ext_resource type="PackedScene" uid="uid://bto6jnyv8rlwj" path="res://scenes/salas/Medieval/CombatePuzzle/CombatePuzzle1.tscn" id="23_ne33p"]
 [ext_resource type="PackedScene" uid="uid://dvr28lqwe7707" path="res://scenes/salas/Medieval/CombatePuzzle/CombatePuzzle3.tscn" id="25_ukdgv"]
 [ext_resource type="PackedScene" uid="uid://clx864ah68sid" path="res://scenes/salas/Medieval/CombatePuzzle/CombatePuzzle4.tscn" id="26_ok4vw"]
@@ -49,6 +51,8 @@
 [ext_resource type="PackedScene" uid="uid://bvjd7h6qnkp71" path="res://scenes/salas/Medieval/Puzzles/Puzzle6.tscn" id="39_prxm5"]
 [ext_resource type="PackedScene" uid="uid://brs7ohytq6c83" path="res://scenes/salas/Medieval/Puzzles/Puzzle7.tscn" id="40_lub8c"]
 [ext_resource type="PackedScene" uid="uid://dwhdcvc474fhy" path="res://scenes/salas/Medieval/PuzzleCuracion/PuzzleCuracion1.tscn" id="42_efrak"]
+[ext_resource type="PackedScene" uid="uid://x5k4ontdq8xl" path="res://scenes/salas/Medieval/PuzzleCuracion/PuzzleCuracion2.tscn" id="43_ynp24"]
+[ext_resource type="PackedScene" uid="uid://cbfyxtsqi8ck7" path="res://scenes/salas/Medieval/PuzzleCuracion/PuzzleCuracion3.tscn" id="44_hg7mk"]
 [ext_resource type="PackedScene" uid="uid://bsqk84amyprp6" path="res://scenes/salas/Medieval/Tesoro/Tesoro3.tscn" id="46_01cxq"]
 [ext_resource type="PackedScene" uid="uid://cihpgbamfahpa" path="res://scenes/salas/Medieval/Tesoro/Tesoro4.tscn" id="47_6e1a1"]
 [ext_resource type="PackedScene" uid="uid://c8nkd6ljwsxdk" path="res://scenes/salas/Medieval/Tesoro/Tesoro5.tscn" id="48_b7jr4"]
@@ -56,12 +60,17 @@
 [ext_resource type="PackedScene" uid="uid://ctrcek5t6ww7t" path="res://scenes/salas/Medieval/TesoroCombate/TesoroCombate1.tscn" id="51_p3b52"]
 [ext_resource type="PackedScene" uid="uid://bbv4bg7s0upmd" path="res://scenes/salas/Medieval/TesoroCombate/TesoroCombate2.tscn" id="52_3ajun"]
 [ext_resource type="PackedScene" uid="uid://da7njn7xqtliy" path="res://scenes/salas/Medieval/TesoroCombate/TesoroCombate4.tscn" id="54_3sxub"]
+[ext_resource type="PackedScene" uid="uid://baoywqdmkv1xp" path="res://scenes/salas/Medieval/TesoroCombate/TesoroCombate5.tscn" id="55_jkqvb"]
 [ext_resource type="PackedScene" uid="uid://dtp8bo84mve8a" path="res://scenes/salas/Medieval/TesoroCuracion/TesoroCuracion1.tscn" id="56_vtcgn"]
+[ext_resource type="PackedScene" uid="uid://hv2wrthei28e" path="res://scenes/salas/Medieval/TesoroCuracion/TesoroCuracion2.tscn" id="58_2aw3k"]
 [ext_resource type="PackedScene" uid="uid://dcudvlaiud7d0" path="res://scenes/salas/Medieval/TesoroPuzle/TesoroPuzle1.tscn" id="58_8be6g"]
+[ext_resource type="PackedScene" uid="uid://bk7wwk4m1hyea" path="res://scenes/salas/Medieval/TesoroCuracion/TesoroCuracion3.tscn" id="59_xp5kw"]
 [ext_resource type="PackedScene" uid="uid://cu2risgn7np4d" path="res://scenes/salas/Medieval/Vacio/Vacio3.tscn" id="62_iwlye"]
 [ext_resource type="PackedScene" uid="uid://bsqmf3qe0tl45" path="res://scenes/salas/Futuro/Combate/Combate1.tscn" id="62_vlw1t"]
+[ext_resource type="PackedScene" uid="uid://87n4ej3g5u5r" path="res://scenes/salas/Medieval/TesoroPuzle/TesoroPuzzle2.tscn" id="62_vodi3"]
 [ext_resource type="PackedScene" uid="uid://cf55g64r2b6qk" path="res://scenes/salas/Medieval/Vacio/Vacio4.tscn" id="63_3f8kf"]
 [ext_resource type="PackedScene" uid="uid://dpb8hqbay726t" path="res://scenes/salas/Futuro/Combate/Combate2.tscn" id="63_jqyxr"]
+[ext_resource type="PackedScene" uid="uid://ctsok47s4b5u8" path="res://scenes/salas/Medieval/TesoroPuzle/TesoroPuzzle3.tscn" id="63_l811c"]
 [ext_resource type="PackedScene" uid="uid://cxg6j72bhdno0" path="res://scenes/salas/Medieval/Vacio/vacio5.tscn" id="64_jhydo"]
 [ext_resource type="PackedScene" uid="uid://bq47ugau1sx2m" path="res://scenes/salas/Futuro/Combate/Combate3.tscn" id="64_prxm5"]
 [ext_resource type="PackedScene" uid="uid://trqwt4x6dtpf" path="res://scenes/salas/Medieval/Vacio/Vacio6.tscn" id="65_883u4"]
@@ -206,10 +215,20 @@ script = ExtResource("4_iehwp")
 escena = ExtResource("21_nov54")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
+[sub_resource type="Resource" id="Resource_xn226"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("21_vxhsl")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_xs2lb"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("22_u46t0")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
 [sub_resource type="Resource" id="Resource_82o12"]
 script = ExtResource("2_3vuvy")
 categoria = ExtResource("6_fxwrb")
-salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_ukdgv")])
+salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_ukdgv"), SubResource("Resource_xn226"), SubResource("Resource_xs2lb")])
 metadata/_custom_type_script = "uid://c6684rv0ysdpf"
 
 [sub_resource type="Resource" id="Resource_0lasl"]
@@ -318,10 +337,20 @@ script = ExtResource("4_iehwp")
 escena = ExtResource("42_efrak")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
+[sub_resource type="Resource" id="Resource_4tcge"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("43_ynp24")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_cousi"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("44_hg7mk")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
 [sub_resource type="Resource" id="Resource_jgr7a"]
 script = ExtResource("2_3vuvy")
 categoria = ExtResource("15_iaxhv")
-salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_nov54")])
+salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_nov54"), SubResource("Resource_4tcge"), SubResource("Resource_cousi")])
 metadata/_custom_type_script = "uid://c6684rv0ysdpf"
 
 [sub_resource type="Resource" id="Resource_0fak3"]
@@ -380,10 +409,15 @@ script = ExtResource("4_iehwp")
 escena = ExtResource("54_3sxub")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
+[sub_resource type="Resource" id="Resource_ursr2"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("55_jkqvb")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
 [sub_resource type="Resource" id="Resource_hikbt"]
 script = ExtResource("2_3vuvy")
 categoria = ExtResource("18_sc51o")
-salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_prxm5"), SubResource("Resource_jqyxr"), SubResource("Resource_vlw1t"), SubResource("Resource_h5vgi")])
+salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_prxm5"), SubResource("Resource_jqyxr"), SubResource("Resource_vlw1t"), SubResource("Resource_h5vgi"), SubResource("Resource_ursr2")])
 metadata/_custom_type_script = "uid://c6684rv0ysdpf"
 
 [sub_resource type="Resource" id="Resource_lub8c"]
@@ -391,10 +425,20 @@ script = ExtResource("4_iehwp")
 escena = ExtResource("56_vtcgn")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
+[sub_resource type="Resource" id="Resource_mwox3"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("58_2aw3k")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_00y6c"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("59_xp5kw")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
 [sub_resource type="Resource" id="Resource_ixo63"]
 script = ExtResource("2_3vuvy")
 categoria = ExtResource("19_ihrdd")
-salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_lub8c")])
+salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_lub8c"), SubResource("Resource_mwox3"), SubResource("Resource_00y6c")])
 metadata/_custom_type_script = "uid://c6684rv0ysdpf"
 
 [sub_resource type="Resource" id="Resource_efrak"]
@@ -402,10 +446,20 @@ script = ExtResource("4_iehwp")
 escena = ExtResource("58_8be6g")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
+[sub_resource type="Resource" id="Resource_wdh4b"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("62_vodi3")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_onssa"]
+script = ExtResource("4_iehwp")
+escena = ExtResource("63_l811c")
+metadata/_custom_type_script = "uid://d20qapcko8rat"
+
 [sub_resource type="Resource" id="Resource_ihem3"]
 script = ExtResource("2_3vuvy")
 categoria = ExtResource("20_t51g7")
-salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_efrak")])
+salas = Array[ExtResource("4_iehwp")]([SubResource("Resource_efrak"), SubResource("Resource_wdh4b"), SubResource("Resource_onssa")])
 metadata/_custom_type_script = "uid://c6684rv0ysdpf"
 
 [sub_resource type="Resource" id="Resource_6e1a1"]
@@ -838,7 +892,7 @@ metadata/_custom_type_script = "uid://c6684rv0ysdpf"
 
 [sub_resource type="Resource" id="Resource_itxnm"]
 script = ExtResource("1_g7xdy")
-bioma = 3
+bioma = 2
 peso = 3.0
 categorias = Array[ExtResource("2_3vuvy")]([SubResource("Resource_ulref"), SubResource("Resource_tniwq"), SubResource("Resource_tbtpo"), SubResource("Resource_dw3ac"), SubResource("Resource_rsq6u"), SubResource("Resource_56mjb")])
 metadata/_custom_type_script = "uid://cvem01iwwrqy3"

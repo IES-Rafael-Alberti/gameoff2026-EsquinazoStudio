@@ -30,3 +30,4 @@ radius = 40.0
 [node name="SonidoCerradura" type="AudioStreamPlayer2D" parent="." unique_id=1043335943]
 stream = ExtResource("3_1t8r3")
 bus = &"SFX"
+volume_db = -3.8

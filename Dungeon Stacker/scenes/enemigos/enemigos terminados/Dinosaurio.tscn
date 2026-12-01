@@ -695,7 +695,7 @@ position = Vector2(40, 0)
 shape = SubResource("RectangleShape2D_mjkrw")
 
 [node name="MaquinaEstados" parent="." index="3" unique_id=46075694 node_paths=PackedStringArray("estado_inicial")]
-estado_inicial = NodePath("Inactivo")
+estado_inicial = NodePath("Aparicion")
 
 [node name="Ataque" parent="MaquinaEstados" index="6" unique_id=1763796683 node_paths=PackedStringArray("zona_golpe")]
 zona_golpe = NodePath("../../ZonaGolpe")
@@ -736,3 +736,4 @@ probabilidad = 25.0
 
 [node name="SonidoAtaque" parent="." index="10" unique_id=706594516]
 stream = ExtResource("6_xotn2")
+volume_db = -3.6

@@ -29,3 +29,4 @@ shape = SubResource("CircleShape2D_mjkrw")
 [node name="Sonido" type="AudioStreamPlayer2D" parent="." unique_id=762870688]
 stream = ExtResource("3_n0gx5")
 bus = &"SFX"
+volume_db = 2.2

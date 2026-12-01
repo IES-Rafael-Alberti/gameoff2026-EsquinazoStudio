@@ -17,6 +17,8 @@ enum Modo { TETRIS, MAZMORRA }
 
 @export_group("Volumen y fundidos")
 @export_range(-40.0, 6.0, 0.5, "suffix:dB") var volumen_db := 0.0
+## Ajuste de volumen (dB) de la canción del menú.
+@export_range(-40.0, 6.0, 0.5, "suffix:dB") var volumen_db_menu := 0.0
 ## Duración (s) del cruce entre la canción de Tetris y la de Mazmorra al cambiar de modo. 0 = corte.
 @export_range(0.0, 5.0, 0.05, "suffix:s") var fundido_modo := 0.4
 ## Duración (s) de CADA fundido (salida y entrada) al cambiar de bioma. 0 = corte.
@@ -38,6 +40,8 @@ var _tween_modo: Tween
 var _tween_pausa: Tween
 ## Atenuación actual por la pausa (dB, 0 o negativo).
 var _pausa_db := 0.0
+## Ajuste de volumen del menú (dB). En el juego va en cada pista del AudioStreamSynchronized.
+var _offset_db := 0.0
 
 var _en_menu := false
 var _juego_cargado := false
@@ -141,11 +145,13 @@ func _transicion(duracion: float, cargar: Callable) -> void:
 func _cargar_menu() -> void:
 	_juego_cargado = false
 	_sync = null
+	_offset_db = volumen_db_menu
 	_player.stream = _con_bucle(cancion_menu)
 	_player.play()
 
 
 func _cargar_juego() -> void:
+	_offset_db = 0.0
 	var pistas := _pistas_de(_bioma)
 	if pistas == null:
 		push_warning("Musica: no hay canciones para el bioma %s." % _bioma)
@@ -169,8 +175,10 @@ func _poner_mezcla(t: float) -> void:
 	_mezcla = t
 	if _sync == null:
 		return
-	_sync.set_sync_stream_volume(0, _a_db(1.0 - t))
-	_sync.set_sync_stream_volume(1, _a_db(t))
+	var pistas := _pistas_de(_bioma)
+	var offset_db := pistas.volumen_db if pistas != null else 0.0
+	_sync.set_sync_stream_volume(0, _a_db_con_offset(1.0 - t, offset_db))
+	_sync.set_sync_stream_volume(1, _a_db_con_offset(t, offset_db))
 
 
 ## Cambia la atenuación de la pausa sin alterar el fundido que esté en marcha.
@@ -182,17 +190,21 @@ func _poner_atenuacion_pausa(db: float) -> void:
 
 ## Volumen general del reproductor, de 0 (silencio) a 1 (volumen_db, menos la atenuación de pausa).
 func _poner_volumen(lineal: float) -> void:
-	_player.volume_db = _a_db(lineal) + volumen_db + _pausa_db if lineal > 0.0001 else SILENCIO_DB
+	_player.volume_db = _a_db(lineal) + volumen_db + _offset_db + _pausa_db if lineal > 0.0001 else SILENCIO_DB
 
 
 func _volumen_lineal() -> float:
 	if _player.volume_db <= SILENCIO_DB:
 		return 0.0
-	return clampf(db_to_linear(_player.volume_db - volumen_db - _pausa_db), 0.0, 1.0)
+	return clampf(db_to_linear(_player.volume_db - volumen_db - _offset_db - _pausa_db), 0.0, 1.0)
 
 
 func _a_db(lineal: float) -> float:
 	return SILENCIO_DB if lineal <= 0.0001 else linear_to_db(lineal)
+
+
+func _a_db_con_offset(lineal: float, offset_db: float) -> float:
+	return SILENCIO_DB if lineal <= 0.0001 else linear_to_db(lineal) + offset_db
 
 
 func _pistas_de(bioma: int) -> PistasBioma:

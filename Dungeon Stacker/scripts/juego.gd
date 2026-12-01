@@ -149,3 +149,8 @@ func _on_objetivo_resuelto() -> void:
 func _apagar_barreras(grupos: Array[StringName]) -> void:
 	for grupo in grupos:
 		_tetris.desactivar_barrera(grupo)
+	# Se apagan estando en la mazmorra: se reconstruye ya para que las salas que había colocadas en
+	# esas casillas aparezcan sin tener que ir al tetris y volver. Diferido: la señal llega desde la
+	# propia sala, que sigue en mitad de resolverse.
+	if modo == Modo.MAZMORRA:
+		_mazmorra.sincronizar.call_deferred(_tetris.tablero)

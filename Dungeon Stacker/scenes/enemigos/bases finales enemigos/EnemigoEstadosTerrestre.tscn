@@ -24,3 +24,4 @@ time_horizon_agents = 1.25
 
 [node name="SonidoAtaque" type="AudioStreamPlayer2D" parent="." index="5" unique_id=706594516]
 bus = &"SFX"
+volume_db = -1.5

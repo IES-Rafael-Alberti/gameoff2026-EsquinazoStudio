@@ -37,3 +37,4 @@ script = ExtResource("2_nd3xo")
 [node name="SonidoCofre" type="AudioStreamPlayer2D" parent="." unique_id=1499551341]
 stream = ExtResource("4_f5s4x")
 bus = &"SFX"
+volume_db = -0.6

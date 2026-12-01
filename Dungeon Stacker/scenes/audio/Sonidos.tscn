@@ -16,3 +16,4 @@ bus = &"SFX"
 [node name="SonidoFinNivel" type="AudioStreamPlayer" parent="." unique_id=2047316121]
 stream = ExtResource("3_6jvru")
 bus = &"SFX"
+volume_db = 1.0

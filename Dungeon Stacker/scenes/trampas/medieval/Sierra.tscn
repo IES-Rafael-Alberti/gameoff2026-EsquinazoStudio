@@ -57,3 +57,4 @@ script = ExtResource("3_k5d5b")
 [node name="SonidoSierra" type="AudioStreamPlayer2D" parent="." unique_id=1508233025]
 stream = ExtResource("4_7n64q")
 bus = &"SFX"
+volume_db = 0.4

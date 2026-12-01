@@ -464,6 +464,7 @@ visible = false
 [node name="SonidoCambiarModo" type="AudioStreamPlayer" parent="." unique_id=932242976]
 stream = ExtResource("28_81l22")
 bus = &"SFX"
+volume_db = 1.3
 
 [node name="Shift" type="Label" parent="." unique_id=848023858 node_paths=PackedStringArray("referencia_mazmorra")]
 offset_left = 52.0
@@ -479,6 +480,7 @@ referencia_mazmorra = NodePath("../Mazmorra/Interfaz/Controles")
 [node name="SonidoObjetivo" type="AudioStreamPlayer2D" parent="." unique_id=1847369622]
 stream = ExtResource("36_p2ray")
 bus = &"SFX"
+volume_db = 1.0
 
 [connection signal="nivel_completado" from="Mazmorra" to="." method="_on_mazmorra_nivel_completado"]
 [connection signal="reinicio_pedido" from="Menu" to="." method="reiniciar_nivel"]
