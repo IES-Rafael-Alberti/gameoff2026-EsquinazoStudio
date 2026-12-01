@@ -2,8 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://dlr0fnvr181pk" path="res://scenes/menu/cinematica/cinematica.tscn" id="1_dwbp5"]
 [ext_resource type="VideoStream" uid="uid://dc87kcnqkfkfj" path="res://assets/animations/fin.ogv" id="2_i11f6"]
+[ext_resource type="PackedScene" uid="uid://c2ou5tesfvm61" path="res://scenes/menu/cinematica/cinematicaCreditos.tscn" id="3_6dwfa"]
 
 [node name="Cinematica" unique_id=1250186772 instance=ExtResource("1_dwbp5")]
+escena_siguiente = ExtResource("3_6dwfa")
 
 [node name="VideoStreamPlayer" parent="." index="1" unique_id=499076074]
 offset_right = 1920.0

@@ -4,6 +4,8 @@
 [ext_resource type="VideoStream" uid="uid://bqc305grhf7td" path="res://assets/animations/creditos.ogv" id="2_3aiaq"]
 
 [node name="Cinematica" unique_id=1250186772 instance=ExtResource("1_6dwfa")]
+silenciar_musica = false
+reproducir_menu_al_entrar = true
 
 [node name="VideoStreamPlayer" parent="." index="1" unique_id=499076074]
 stream = ExtResource("2_3aiaq")
