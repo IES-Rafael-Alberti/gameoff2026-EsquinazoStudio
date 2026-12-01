@@ -1,6 +1,7 @@
 class_name Cinematica
 extends Control
-## Cinemática a pantalla completa: reproduce un vídeo y, al acabar o al saltarla, vuelve al menú.
+## Cinemática a pantalla completa: reproduce un vídeo y, al acabar o al saltarla, pasa a la escena
+## siguiente (si tiene) o vuelve al menú.
 ## Raíz de CinematicaInicio.tscn y CinematicaFin.tscn (cada una con su vídeo en el VideoStreamPlayer).
 ##
 ## Saltar: una pulsación (tecla, botón del ratón, botón del mando o toque) enseña el aviso; una
@@ -25,6 +26,9 @@ enum Ajuste {
 @export_range(0.5, 10.0, 0.1, "suffix:s") var tiempo_aviso := 3.0
 ## true en la cinemática de inicio: al terminarla (o saltarla) queda guardado que ya se vio.
 @export var es_inicio := false
+## Escena que se ve al terminar (o saltar) esta cinemática, por ejemplo los créditos tras la de fin.
+## Vacío: vuelve al menú principal.
+@export var escena_siguiente: PackedScene
 
 ## Proporción que se usa mientras el vídeo no ha dado su primer fotograma.
 const RELACION_POR_DEFECTO := 16.0 / 9.0
@@ -105,4 +109,7 @@ func _terminar() -> void:
 	video.stop()
 	if es_inicio:
 		Partida.marcar_inicio_visto()
-	Partida.volver_al_menu()
+	if escena_siguiente != null:
+		get_tree().change_scene_to_packed(escena_siguiente)
+	else:
+		Partida.volver_al_menu()
