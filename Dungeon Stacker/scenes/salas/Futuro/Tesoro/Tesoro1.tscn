@@ -13,20 +13,20 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAIAAAABAAAAAAAAAAIAAAACAAAAAAAAAAI
 [node name="Laser" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="0" unique_id=1590120396 node_paths=PackedStringArray("placas") instance=ExtResource("3_l8qrt")]
 position = Vector2(1120, 384)
 rotation = 1.5707964
-placas = [NodePath("")]
+placas = [null]
 
 [node name="Laser2" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="1" unique_id=117840781 node_paths=PackedStringArray("placas") instance=ExtResource("3_l8qrt")]
 position = Vector2(736, 384)
 rotation = 1.5707964
-placas = [NodePath("")]
+placas = [null]
 
 [node name="Laser3" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="2" unique_id=1149204954 node_paths=PackedStringArray("placas") instance=ExtResource("3_l8qrt")]
 position = Vector2(800, 704)
-placas = [NodePath("")]
+placas = [null]
 
 [node name="Laser4" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="3" unique_id=1848559250 node_paths=PackedStringArray("placas") instance=ExtResource("3_l8qrt")]
 position = Vector2(800, 320)
-placas = [NodePath("")]
+placas = [null]
 
 [node name="CofreBotin" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="4" unique_id=2110658979 instance=ExtResource("4_qfvxv")]
 position = Vector2(928, 512)

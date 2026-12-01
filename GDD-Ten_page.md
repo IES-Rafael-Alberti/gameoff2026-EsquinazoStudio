@@ -92,19 +92,66 @@ Cuenta con colores llamativos y muy intuitivo para resolver los puzles que se en
 
 El tablero y decoraciones bases cuentan con una temática medieval, usando la misma en el primer nivel. A medida que se avanza se añades salas de distintas eras como futuristas o de la era de hielo. Cada sala con su época respectiva cuenta con características ajustadas a esa época como los enemigos, trampas, escenarios, puzles, etc.
 
-### Diseño
 ## Audio
+
+El apartado de audio de Dungeon Stacker se compone de dos elementos principales: la música y los efectos de sonido. Ambos tienen como objetivo complementar la experiencia visual y jugable, aportando una mayor inmersión y ayudando a transmitir las distintas situaciones que se producen durante la partida.
+
+El sonido tiene un papel importante a la hora de acompañar las acciones del jugador, reforzar las interacciones con los elementos del escenario y contribuir a la ambientación de las diferentes zonas de la mazmorra.
+
 ### Música
+
+La música del juego ha sido compuesta y creada íntegramente por los integrantes del grupo, por lo que se trata de contenido original desarrollado específicamente para Dungeon Stacker.
+
+La banda sonora tiene como objetivo acompañar al jugador durante las distintas fases de la partida, ayudando a establecer la ambientación y el tono de cada situación. Se busca que la música encaje con la temática del juego, que combina elementos de puzles y exploración de mazmorras, de manera que no interfiera con la experiencia de juego, sino que la complemente.
+
+Además, la música sirve como elemento de apoyo para reforzar la identidad del juego y diferenciarlo de otros títulos, al contar con composiciones propias en lugar de depender exclusivamente de bandas sonoras externas.
+
+Al tratarse de música creada por el propio equipo, se dispone de mayor libertad para adaptarla a las necesidades del juego, pudiendo ajustar su duración, estructura o características según los momentos en los que se utilice.
+
 ### Efectos de Sonido
+
+Los efectos de sonido utilizados en Dungeon Stacker proceden de una carpeta de recursos de acceso público que ha sido conseguida por uno de los integrantes del grupo. Estos recursos se han incorporado al proyecto para acompañar las diferentes acciones, interacciones y acontecimientos que tienen lugar durante la partida.
+
+Su función principal es proporcionar una respuesta auditiva a las acciones del jugador, haciendo que las interacciones resulten más claras y satisfactorias. De esta manera, los efectos de sonido complementan la información visual y ayudan a transmitir lo que está sucediendo en cada momento.
+
+Los efectos de sonido se utilizan para representar diferentes situaciones del juego, entre las que se encuentran:
+
+- **Acciones del jugador:** sonidos que acompañan las distintas acciones realizadas durante la partida, como los movimientos, ataques e interacciones.
+- **Modo de creación de mazmorras:** efectos asociados a la manipulación de las piezas, como su movimiento, rotación, colocación y eliminación de filas.
+- **Combate:** sonidos relacionados con los enfrentamientos contra los enemigos y las acciones que se producen durante estos.
+- **Interacciones con objetos:** efectos que acompañan la recogida de objetos, la apertura de cofres y la obtención de elementos importantes para avanzar.
+- **Elementos del escenario:** sonidos asociados a las puertas, trampas y otros elementos interactivos que el jugador puede encontrar durante la exploración.
+- **Puzles y desafíos:** efectos que acompañan las interacciones y acontecimientos relacionados con la resolución de los diferentes desafíos de las mazmorras.
+
+La selección de estos efectos busca que cada acción tenga una respuesta sonora reconocible y que exista coherencia entre el sonido, la acción realizada y el contexto en el que se produce.
+
+En conjunto, la música original y los efectos de sonido obtenidos de recursos externos permiten construir el apartado sonoro de Dungeon Stacker, complementando su apartado artístico y reforzando la experiencia de juego.
 ## Experiencia de Juego
 ### UI
-La interfaz contara con los siguientes elementos:
-+ Cantidad de piezas que tiene el jugador.
-+ Vida del jugador.
-+ Minimapa con la forma de la mazmorra.
-+ Llave, si posee alguna.
 
-(Que Edu inserte un concept aqui)
+La interfaz de usuario (UI) de Dungeon Stacker tiene como objetivo mostrar al jugador toda la información necesaria para comprender su situación durante la partida y facilitar la interacción con las diferentes mecánicas del juego.
+
+Debido a que Dungeon Stacker combina dos modos de juego distintos, uno basado en la colocación de piezas y otro centrado en la exploración de mazmorras, la interfaz debe adaptarse a las necesidades de cada uno. De esta manera, se busca que el jugador pueda identificar rápidamente la información más importante en cada momento sin que los elementos visuales interfieran con la jugabilidad.
+
+La interfaz cuenta con los siguientes elementos principales:
+
+- **Cantidad de piezas:** Muestra el número de piezas disponibles que tiene el jugador para construir y ampliar la mazmorra. Este indicador resulta especialmente importante durante el modo de creación, ya que permite conocer los recursos disponibles y planificar la colocación de nuevas piezas.
+
+- **Vida del jugador:** Representa la salud actual del personaje mediante un indicador visual. Permite conocer el estado del jugador durante la exploración y los combates, así como identificar cuándo se encuentra en una situación de peligro. Este elemento es importante para gestionar los enfrentamientos contra enemigos y evitar los daños producidos por las trampas.
+
+- **Minimapa:** Muestra una representación reducida de la estructura de la mazmorra que el jugador ha ido creando. Su función es facilitar la orientación y permitir que el jugador conozca la distribución de las habitaciones y los caminos disponibles. Este elemento cobra especial importancia durante la exploración, ya que ayuda a comprender la disposición del escenario y planificar los desplazamientos.
+
+- **Llave:** Se muestra un indicador que permite saber si el jugador posee una llave. Este elemento resulta útil para identificar si se dispone del objeto necesario para abrir las puertas que requieren una llave y continuar avanzando por la mazmorra.
+
+La distribución de estos elementos busca mantener la información organizada y accesible, evitando sobrecargar la pantalla con indicadores innecesarios. Se pretende que los elementos más importantes sean fácilmente reconocibles y que el jugador pueda consultarlos sin perder de vista la acción principal.
+
+Además, al contar con dos modos de juego con mecánicas diferentes, la interfaz debe proporcionar la información adecuada en función del contexto. Durante la creación de la mazmorra, se da mayor importancia a la información relacionada con las piezas disponibles y su colocación, mientras que durante la exploración cobran mayor relevancia la vida del personaje, el minimapa y los objetos necesarios para avanzar.
+
+En cuanto al apartado visual, la interfaz seguirá una estética coherente con la dirección artística del juego, manteniendo la temática de fantasía y mazmorras. Se busca que los elementos de la UI se integren con el estilo gráfico general, utilizando recursos visuales claros e intuitivos que permitan identificar rápidamente la información que representan.
+
+*Captura de la interfaz del juego:*
+
+<img width="1277" height="717" alt="Captura de pantalla 2026-12-01 102018" src="https://github.com/user-attachments/assets/9dd50ca7-1dbe-468c-9616-9b3a3442bd41" />
 
 ### Controles
 El juego posee dos sets de controles, uno para el modo de creación de la mazmorra y otro para el modo de exploración. En la tabla a continuación se muestran los controles para ambas versiones

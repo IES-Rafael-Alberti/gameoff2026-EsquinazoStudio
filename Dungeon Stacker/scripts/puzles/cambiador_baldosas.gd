@@ -11,16 +11,26 @@ extends TileMapLayer
 ## Tiene que usar la misma cuadrícula que el suelo de la sala: mismo tamaño de celda y
 ## alineado con él. En el editor se ve; en juego se oculta y no colisiona ni navega.
 ##
-## El estado se guarda en la celda de la sala (CeldaTablero.cambiadores_alternados): al volver
-## a la sala las casillas siguen como se dejaron.
+## Modos (export "modo"):
+##   Alternar: cada vez que se pisa una placa, cambia (y se queda así hasta la siguiente vez).
+##     El estado se guarda en la celda de la sala (CeldaTablero.cambiadores_alternados): al volver
+##     a la sala las casillas siguen como se dejaron.
+##   Mantenido: está cambiado mientras alguna de sus placas esté activa, y vuelve a como estaba
+##     cuando todas se sueltan. Pensado para placas que admiten jugador y caja: el jugador ve el
+##     cambio al pisarla, pero al soltarla se revierte, así que tiene que dejar una caja encima.
+##     No se guarda: al entrar en la sala solo está cambiado si alguna placa está pisada entonces.
 ##
 ## Estructura: un TileMapLayer con este script, en la sala. La placa puede estar donde quieras
 ## en ella: se arrastran a "placas" en el inspector.
 
-## Placas que lo activan: pisar cualquiera de ellas alterna. Conviene que no se queden
-## activadas (se_queda_activa desmarcado) para poder pisarlas otra vez. No tienen por qué ser
-## un desafío.
+enum Modo { ALTERNAR, MANTENIDO }
+
+## Placas que lo activan. No tienen por qué ser un desafío.
+## Alternar: pisar cualquiera alterna (conviene se_queda_activa desmarcado para poder pisarla otra
+## vez). Mantenido: cambiado mientras alguna esté activa.
 @export var placas: Array[Placa] = []
+## Alternar: cada pisada cambia. Mantenido: cambiado solo mientras alguna placa esté activa.
+@export var modo := Modo.ALTERNAR
 
 @export_group("Marcas (en esta capa)")
 ## Coordenadas en el atlas de la marca que significa "aquí empieza una roca".
@@ -78,8 +88,17 @@ func _ready() -> void:
 	if placas.is_empty():
 		push_warning("El cambiador %s no tiene ninguna placa asignada." % name)
 	for placa in placas:
-		if placa != null:
+		if placa == null:
+			continue
+		if modo == Modo.MANTENIDO:
+			placa.activada.connect(_actualizar_mantenido)
+			placa.desactivada.connect(_actualizar_mantenido)
+		else:
 			placa.activada.connect(_alternar)
+
+	if modo == Modo.MANTENIDO:
+		_actualizar_mantenido()
+		return
 
 	# Se dejó alternado en una visita anterior: se vuelve a aplicar.
 	if _habitacion.datos != null and _habitacion.datos.cambiadores_alternados.has(_clave()):
@@ -102,11 +121,22 @@ func apagar() -> void:
 		_alternar()
 
 
+## Modo Mantenido: cambiado si alguna placa está activa.
+func _actualizar_mantenido() -> void:
+	var debe_estar_cambiado := false
+	for placa in placas:
+		if placa != null and placa.activa:
+			debe_estar_cambiado = true
+			break
+	if debe_estar_cambiado != _alternado:
+		_alternar()
+
+
 func _alternar() -> void:
 	_intercambiar()
 	_alternado = not _alternado
-	if _habitacion == null or _habitacion.datos == null:
-		return
+	if modo == Modo.MANTENIDO or _habitacion == null or _habitacion.datos == null:
+		return # el modo Mantenido no guarda estado
 	var lista := _habitacion.datos.cambiadores_alternados
 	if _alternado:
 		if not lista.has(_clave()):

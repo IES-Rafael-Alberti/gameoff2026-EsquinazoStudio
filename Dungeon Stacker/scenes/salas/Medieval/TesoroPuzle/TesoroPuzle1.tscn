@@ -59,8 +59,6 @@ position = Vector2(1312, 128)
 
 [node name="Placa" parent="Objetos" parent_id_path=PackedInt32Array(653114024) index="1" unique_id=909371902 instance=ExtResource("5_clo4g")]
 position = Vector2(608, 768)
-activa_jugador = false
-se_queda_activa = true
 
 [node name="Caja" parent="Objetos" parent_id_path=PackedInt32Array(653114024) index="2" unique_id=1664255518 instance=ExtResource("7_t5tqe")]
 position = Vector2(608, 192)
