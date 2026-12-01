@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://gwn7jo3iiwod" path="res://scripts/tetris/grupo_barrera.gd" id="1_k1dxv"]
 [ext_resource type="Script" uid="uid://ec52h3tn8l2s" path="res://scripts/tetris/casilla_fija.gd" id="2_ulref"]
 [ext_resource type="PackedScene" uid="uid://cf8bc76tr8rfd" path="res://scenes/salas/Hielo/puzzle/Puzzle4.tscn" id="3_rsq6u"]
-[ext_resource type="PackedScene" uid="uid://iw3svj3w2j6o" path="res://scenes/salas/Medieval/CombateCuracion/CombateCuracion2.tscn" id="3_tbtpo"]
+[ext_resource type="PackedScene" uid="uid://iw3svj3w2j6o" path="res://scenes/salas/Medieval/CombateCuracion/combatecuracion2.tscn" id="3_tbtpo"]
 [ext_resource type="Script" uid="uid://iortsm7cn8s0" path="res://scripts/categoria_sala.gd" id="3_tniwq"]
 [ext_resource type="Resource" uid="uid://odv61bfmtlbk" path="res://resources/categorias/TesoroCombate.tres" id="4_rsq6u"]
 [ext_resource type="Resource" uid="uid://cm5gfqhkao5nr" path="res://resources/categorias/TesoroCuracion.tres" id="5_tbtpo"]
@@ -40,11 +40,11 @@
 [ext_resource type="PackedScene" uid="uid://d0ys0ulrpfwba" path="res://scenes/salas/Medieval/Combate/Combate13.tscn" id="26_qh5yy"]
 [ext_resource type="PackedScene" uid="uid://xdjf3lwevqx5" path="res://scenes/salas/Medieval/Combate/combate14.tscn" id="27_dijka"]
 [ext_resource type="PackedScene" uid="uid://cns1oprwd4h3c" path="res://scenes/salas/Medieval/Combate/combate15.tscn" id="28_a3hru"]
-[ext_resource type="PackedScene" uid="uid://casg7q5h3hoeu" path="res://scenes/salas/Medieval/CombateCuracion/CombateCuracion3.tscn" id="30_bi573"]
+[ext_resource type="PackedScene" uid="uid://casg7q5h3hoeu" path="res://scenes/salas/Medieval/CombateCuracion/combatecuracion3.tscn" id="30_bi573"]
 [ext_resource type="PackedScene" uid="uid://bto6jnyv8rlwj" path="res://scenes/salas/Medieval/CombatePuzzle/CombatePuzzle1.tscn" id="32_ukcdk"]
 [ext_resource type="PackedScene" uid="uid://dvr28lqwe7707" path="res://scenes/salas/Medieval/CombatePuzzle/CombatePuzzle3.tscn" id="33_e0yh6"]
-[ext_resource type="PackedScene" uid="uid://clx864ah68sid" path="res://scenes/salas/Medieval/CombatePuzzle/CombatePuzzle4.tscn" id="34_67fq3"]
-[ext_resource type="PackedScene" uid="uid://cb7r4fcpmkeim" path="res://scenes/salas/Medieval/CombatePuzzle/CombatePuzzle5.tscn" id="35_tp0sm"]
+[ext_resource type="PackedScene" uid="uid://clx864ah68sid" path="res://scenes/salas/Medieval/CombatePuzzle/combatePuzzle4.tscn" id="34_67fq3"]
+[ext_resource type="PackedScene" uid="uid://cb7r4fcpmkeim" path="res://scenes/salas/Medieval/CombatePuzzle/combatePuzzle5.tscn" id="35_tp0sm"]
 [ext_resource type="PackedScene" uid="uid://b5chuo82pdocj" path="res://scenes/salas/Medieval/Curacion/Curacion1.tscn" id="37_4lgq1"]
 [ext_resource type="PackedScene" uid="uid://112rw3pm638t" path="res://scenes/salas/Medieval/Curacion/Curacion2.tscn" id="38_17oes"]
 [ext_resource type="PackedScene" uid="uid://bh28ybsj1x8oo" path="res://scenes/salas/Medieval/Curacion/Curacion3.tscn" id="39_xon2w"]
@@ -54,17 +54,17 @@
 [ext_resource type="PackedScene" uid="uid://1kqsldwjmcy7" path="res://scenes/salas/Medieval/Puzzles/Puzzle3.tscn" id="44_17jwp"]
 [ext_resource type="PackedScene" uid="uid://b7fnregmfkplq" path="res://scenes/salas/Medieval/Puzzles/Puzzle4.tscn" id="45_n11uc"]
 [ext_resource type="PackedScene" uid="uid://buq74vg2xx3ux" path="res://scenes/salas/Medieval/Puzzles/Puzzle5.tscn" id="46_ym2su"]
-[ext_resource type="PackedScene" uid="uid://bvjd7h6qnkp71" path="res://scenes/salas/Medieval/Puzzles/Puzzle6.tscn" id="47_lkv1k"]
-[ext_resource type="PackedScene" uid="uid://brs7ohytq6c83" path="res://scenes/salas/Medieval/Puzzles/Puzzle7.tscn" id="48_ni82t"]
+[ext_resource type="PackedScene" uid="uid://bvjd7h6qnkp71" path="res://scenes/salas/Medieval/Puzzles/puzzle6.tscn" id="47_lkv1k"]
+[ext_resource type="PackedScene" uid="uid://brs7ohytq6c83" path="res://scenes/salas/Medieval/Puzzles/puzzle7.tscn" id="48_ni82t"]
 [ext_resource type="PackedScene" uid="uid://dwhdcvc474fhy" path="res://scenes/salas/Medieval/PuzzleCuracion/PuzzleCuracion1.tscn" id="50_vsbc0"]
 [ext_resource type="PackedScene" uid="uid://x5k4ontdq8xl" path="res://scenes/salas/Medieval/PuzzleCuracion/PuzzleCuracion2.tscn" id="51_4himk"]
-[ext_resource type="PackedScene" uid="uid://cbfyxtsqi8ck7" path="res://scenes/salas/Medieval/PuzzleCuracion/PuzzleCuracion3.tscn" id="52_ofk87"]
+[ext_resource type="PackedScene" uid="uid://cbfyxtsqi8ck7" path="res://scenes/salas/Medieval/PuzzleCuracion/puzzleCuracion3.tscn" id="52_ofk87"]
 [ext_resource type="PackedScene" uid="uid://c48tvr27wgs32" path="res://scenes/salas/Medieval/Tesoro/Tesoro1.tscn" id="53_8o5ar"]
 [ext_resource type="PackedScene" uid="uid://bbv4bg7s0upmd" path="res://scenes/salas/Medieval/TesoroCombate/TesoroCombate2.tscn" id="54_and1s"]
 [ext_resource type="PackedScene" uid="uid://bsqk84amyprp6" path="res://scenes/salas/Medieval/Tesoro/Tesoro3.tscn" id="55_y0x4q"]
 [ext_resource type="PackedScene" uid="uid://cihpgbamfahpa" path="res://scenes/salas/Medieval/Tesoro/Tesoro4.tscn" id="56_rnx18"]
 [ext_resource type="PackedScene" uid="uid://c8nkd6ljwsxdk" path="res://scenes/salas/Medieval/Tesoro/Tesoro5.tscn" id="57_wg2j2"]
-[ext_resource type="PackedScene" uid="uid://b1q0uyjb36t7u" path="res://scenes/salas/Medieval/Tesoro/Tesoro6.tscn" id="58_tuw32"]
+[ext_resource type="PackedScene" uid="uid://b1q0uyjb36t7u" path="res://scenes/salas/Medieval/Tesoro/tesoro6.tscn" id="58_tuw32"]
 [ext_resource type="PackedScene" uid="uid://ctrcek5t6ww7t" path="res://scenes/salas/Medieval/TesoroCombate/TesoroCombate1.tscn" id="59_u8q8a"]
 [ext_resource type="PackedScene" uid="uid://da7njn7xqtliy" path="res://scenes/salas/Medieval/TesoroCombate/TesoroCombate4.tscn" id="60_v47ie"]
 [ext_resource type="PackedScene" uid="uid://baoywqdmkv1xp" path="res://scenes/salas/Medieval/TesoroCombate/TesoroCombate5.tscn" id="61_mr7nd"]
@@ -111,7 +111,7 @@
 [ext_resource type="PackedScene" uid="uid://crttmfv6pr3l7" path="res://scenes/salas/Futuro/Vacio/Vacio2.tscn" id="103_7fa1m"]
 [ext_resource type="PackedScene" uid="uid://bfkt87hpby21i" path="res://scenes/salas/Futuro/Vacio/Vacio3.tscn" id="104_xbkpd"]
 [ext_resource type="PackedScene" uid="uid://djxioyttqqptv" path="res://scenes/salas/Futuro/Vacio/Vacio4.tscn" id="105_usqja"]
-[ext_resource type="PackedScene" uid="uid://jdxrhhdbjak0" path="res://scenes/salas/Hielo/Combate/Combate1.tscn" id="106_fhqnx"]
+[ext_resource type="PackedScene" uid="uid://jdxrhhdbjak0" path="res://scenes/salas/Hielo/Combate/combate1.tscn" id="106_fhqnx"]
 [ext_resource type="PackedScene" uid="uid://dr1plupy5rx71" path="res://scenes/salas/Hielo/Combate/Combate2.tscn" id="107_o7p4r"]
 [ext_resource type="PackedScene" uid="uid://dfeipcceh072y" path="res://scenes/salas/Hielo/Combate/Combate3.tscn" id="108_78kam"]
 [ext_resource type="PackedScene" uid="uid://bwcuxpsrp431e" path="res://scenes/salas/Hielo/Combate/Combate4.tscn" id="109_gfqbg"]
@@ -121,20 +121,16 @@
 [ext_resource type="PackedScene" uid="uid://ma5l8mu8qx8q" path="res://scenes/salas/Hielo/Curacion/Curacion3.tscn" id="113_dj0n5"]
 [ext_resource type="PackedScene" uid="uid://dvw114yqajlqk" path="res://scenes/salas/Hielo/Curacion/Curacion4.tscn" id="114_onnnu"]
 [ext_resource type="PackedScene" uid="uid://cikyrslcjrr0r" path="res://scenes/salas/Hielo/Curacion/Curacion5.tscn" id="115_yiwqq"]
-[ext_resource type="PackedScene" uid="uid://dhc76j7hgx4d0" path="res://scenes/salas/Hielo/puzzle/Puzzle1.tscn" id="116_of35g"]
-[ext_resource type="PackedScene" uid="uid://ckdfe8yhtv6q" path="res://scenes/salas/Hielo/puzzle/Puzzle2.tscn" id="117_rmho7"]
-[ext_resource type="PackedScene" uid="uid://dhlsrfo1idh23" path="res://scenes/salas/Hielo/puzzle/Puzzle3.tscn" id="118_bbrjx"]
-[ext_resource type="PackedScene" uid="uid://dbecdp15d8rev" path="res://scenes/salas/Hielo/Tesoro/Tesoro1.tscn" id="119_13gqq"]
+[ext_resource type="PackedScene" uid="uid://dhc76j7hgx4d0" path="res://scenes/salas/Hielo/puzzle/puzzle1.tscn" id="116_of35g"]
+[ext_resource type="PackedScene" uid="uid://dbecdp15d8rev" path="res://scenes/salas/Hielo/Tesoro/tesoro1.tscn" id="119_13gqq"]
 [ext_resource type="PackedScene" uid="uid://bjroxg6d2tlqi" path="res://scenes/salas/Hielo/Tesoro/Tesoro2.tscn" id="120_1qqsj"]
 [ext_resource type="PackedScene" uid="uid://c30gfxi2yi17r" path="res://scenes/salas/Hielo/Tesoro/Tesoro3.tscn" id="121_r7wr8"]
-[ext_resource type="PackedScene" uid="uid://b0wcows6o42be" path="res://scenes/salas/Hielo/Tesoro/Tesoro4.tscn" id="122_fpxkr"]
 [ext_resource type="PackedScene" uid="uid://bq4gej3qnonk7" path="res://scenes/salas/Hielo/Tesoro/Tesoro5.tscn" id="123_8pkjf"]
 [ext_resource type="PackedScene" uid="uid://cqjysd31d6ppb" path="res://scenes/salas/Hielo/Tesoro/Tesoro6.tscn" id="124_ho2e1"]
 [ext_resource type="PackedScene" uid="uid://b5ktx3f6pfosl" path="res://scenes/salas/Hielo/CuracionTesoro/CuracionTesoro.tscn" id="125_ro8xk"]
-[ext_resource type="PackedScene" uid="uid://c47fb7ytiueq2" path="res://scenes/salas/Hielo/vacio/Vacio1.tscn" id="126_xxja6"]
-[ext_resource type="PackedScene" uid="uid://d1nq4p4votc7i" path="res://scenes/salas/Hielo/vacio/Vacio2.tscn" id="127_xkx0p"]
-[ext_resource type="PackedScene" uid="uid://dpahhssmvlah7" path="res://scenes/salas/Hielo/vacio/Vacio3.tscn" id="128_6kiso"]
-[ext_resource type="PackedScene" uid="uid://bvf0rybw8h3i3" path="res://scenes/salas/Hielo/vacio/Vacio4.tscn" id="129_e8r1r"]
+[ext_resource type="PackedScene" uid="uid://c47fb7ytiueq2" path="res://scenes/salas/Hielo/vacio/vacio1.tscn" id="126_xxja6"]
+[ext_resource type="PackedScene" uid="uid://d1nq4p4votc7i" path="res://scenes/salas/Hielo/vacio/vacio2.tscn" id="127_xkx0p"]
+[ext_resource type="PackedScene" uid="uid://dpahhssmvlah7" path="res://scenes/salas/Hielo/vacio/vacio3.tscn" id="128_6kiso"]
 [ext_resource type="PackedScene" uid="uid://ck4whve4pucpp" path="res://scenes/salas/Hielo/vacio/Vacio5.tscn" id="130_u72wl"]
 [ext_resource type="Script" uid="uid://cf31yyhmx7s7f" path="res://scripts/contenido_salas.gd" id="131_d3a00"]
 
@@ -826,14 +822,20 @@ script = ExtResource("13_srmba")
 escena = ExtResource("116_of35g")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
+[sub_resource type="Resource" id="Resource_x84bj"]
+metadata/__load_path__ = "res://scenes/salas/Hielo/puzzle/Hielo_puzzle_1.tscn"
+
 [sub_resource type="Resource" id="Resource_30lk5"]
 script = ExtResource("13_srmba")
-escena = ExtResource("117_rmho7")
+escena = SubResource("Resource_x84bj")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_pjf1r"]
+metadata/__load_path__ = "res://scenes/salas/Hielo/puzzle/Hielopuzzle2.tscn"
 
 [sub_resource type="Resource" id="Resource_8f8q1"]
 script = ExtResource("13_srmba")
-escena = ExtResource("118_bbrjx")
+escena = SubResource("Resource_pjf1r")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
 [sub_resource type="Resource" id="Resource_wk1pr"]
@@ -862,9 +864,12 @@ script = ExtResource("13_srmba")
 escena = ExtResource("121_r7wr8")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
+[sub_resource type="Resource" id="Resource_myb5k"]
+metadata/__load_path__ = "res://habitacion_base.tscn"
+
 [sub_resource type="Resource" id="Resource_dq87q"]
 script = ExtResource("13_srmba")
-escena = ExtResource("122_fpxkr")
+escena = SubResource("Resource_myb5k")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
 [sub_resource type="Resource" id="Resource_r4prd"]
@@ -909,9 +914,12 @@ script = ExtResource("13_srmba")
 escena = ExtResource("128_6kiso")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
+[sub_resource type="Resource" id="Resource_pbbt7"]
+metadata/__load_path__ = "res://scenes/salas/Hielo/vacio/vacia4.tscn"
+
 [sub_resource type="Resource" id="Resource_ykf5r"]
 script = ExtResource("13_srmba")
-escena = ExtResource("129_e8r1r")
+escena = SubResource("Resource_pbbt7")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
 [sub_resource type="Resource" id="Resource_xtne3"]

@@ -180,10 +180,10 @@ script = ExtResource("10_kjx5x")
 z_index = 5
 layout_mode = 3
 anchors_preset = 0
-offset_left = 64.0
-offset_top = 208.0
-offset_right = 664.0
-offset_bottom = 728.0
+offset_left = 128.0
+offset_top = 160.0
+offset_right = 728.0
+offset_bottom = 680.0
 mouse_filter = 2
 
 [node name="Contador" type="HBoxContainer" parent="PanelIzquierdo" unique_id=93262395]
@@ -270,18 +270,18 @@ autowrap_mode = 3
 
 [node name="SonidoPiezaColocada" type="AudioStreamPlayer" parent="Sonidos" unique_id=2139748460]
 stream = ExtResource("17_nku77")
-bus = &"SFX"
 volume_db = -4.1
+bus = &"SFX"
 
 [node name="SonidoLinea" type="AudioStreamPlayer" parent="Sonidos" unique_id=208639694]
 stream = ExtResource("18_8op8y")
-bus = &"SFX"
 volume_db = 0.8
+bus = &"SFX"
 
 [node name="SonidoConseguirPieza" type="AudioStreamPlayer" parent="Sonidos" unique_id=235544723]
 stream = ExtResource("19_pc82k")
-bus = &"SFX"
 volume_db = -3.1
+bus = &"SFX"
 
 [node name="SonidoBajar" type="AudioStreamPlayer" parent="Sonidos" unique_id=1375101335]
 stream = ExtResource("18_sp45m")
@@ -289,5 +289,5 @@ bus = &"SFX"
 
 [node name="SonidoGuardarPieza" type="AudioStreamPlayer" parent="Sonidos" unique_id=698024516]
 stream = ExtResource("21_7vkpp")
-bus = &"SFX"
 volume_db = 8.9
+bus = &"SFX"
