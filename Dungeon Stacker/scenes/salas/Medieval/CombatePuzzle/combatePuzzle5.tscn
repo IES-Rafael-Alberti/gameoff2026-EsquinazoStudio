@@ -10,37 +10,30 @@ position = Vector2(-1, 0)
 
 [node name="Esqueleto" parent="Enemigos" parent_id_path=PackedInt32Array(1091375848) index="0" unique_id=661418023 instance=ExtResource("3_a82a0")]
 position = Vector2(929, 512)
-deteccion = 1
 radio_deteccion = 100.0
 
 [node name="Esqueleto2" parent="Enemigos" parent_id_path=PackedInt32Array(1091375848) index="1" unique_id=947682111 instance=ExtResource("3_a82a0")]
 position = Vector2(1057, 384)
-deteccion = 1
 radio_deteccion = 100.0
 
 [node name="Esqueleto3" parent="Enemigos" parent_id_path=PackedInt32Array(1091375848) index="2" unique_id=1671995367 instance=ExtResource("3_a82a0")]
 position = Vector2(1057, 640)
-deteccion = 1
 radio_deteccion = 100.0
 
 [node name="Esqueleto4" parent="Enemigos" parent_id_path=PackedInt32Array(1091375848) index="3" unique_id=1321359447 instance=ExtResource("3_a82a0")]
 position = Vector2(801, 384)
-deteccion = 1
 radio_deteccion = 100.0
 
 [node name="Esqueleto5" parent="Enemigos" parent_id_path=PackedInt32Array(1091375848) index="4" unique_id=697147194 instance=ExtResource("3_a82a0")]
 position = Vector2(673, 256)
-deteccion = 1
 radio_deteccion = 100.0
 
 [node name="Esqueleto7" parent="Enemigos" parent_id_path=PackedInt32Array(1091375848) index="5" unique_id=567366666 instance=ExtResource("3_a82a0")]
 position = Vector2(1185, 768)
-deteccion = 1
 radio_deteccion = 100.0
 
 [node name="Esqueleto8" parent="Enemigos" parent_id_path=PackedInt32Array(1091375848) index="6" unique_id=708574864 instance=ExtResource("3_a82a0")]
 position = Vector2(1185, 256)
-deteccion = 1
 radio_deteccion = 100.0
 
 [node name="CambiadorBaldosas" parent="." index="8" unique_id=970107115 node_paths=PackedStringArray("placas") instance=ExtResource("2_a82a0")]
