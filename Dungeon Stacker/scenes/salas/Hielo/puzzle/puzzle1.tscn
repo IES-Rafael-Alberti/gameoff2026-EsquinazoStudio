@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://dhc76j7hgx4d0"]
+[gd_scene format=4 uid="uid://dn082m7rb5mox"]
 
 [ext_resource type="PackedScene" uid="uid://crfl1k05tltje" path="res://scenes/salas/habitacion_base_hielo.tscn" id="1_0ujhn"]
 [ext_resource type="PackedScene" uid="uid://ofd1pd4wrxs3" path="res://scenes/puzles/medieval/placa.tscn" id="2_dk2fg"]
