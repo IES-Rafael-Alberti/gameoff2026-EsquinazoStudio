@@ -127,7 +127,6 @@
 [ext_resource type="PackedScene" uid="uid://dbecdp15d8rev" path="res://scenes/salas/Hielo/Tesoro/tesoro1.tscn" id="119_13gqq"]
 [ext_resource type="PackedScene" uid="uid://bjroxg6d2tlqi" path="res://scenes/salas/Hielo/Tesoro/Tesoro2.tscn" id="120_1qqsj"]
 [ext_resource type="PackedScene" uid="uid://c30gfxi2yi17r" path="res://scenes/salas/Hielo/Tesoro/Tesoro3.tscn" id="121_r7wr8"]
-[ext_resource type="PackedScene" uid="uid://b0wcows6o42be" path="res://scenes/salas/Hielo/Tesoro/Tesoro4.tscn" id="122_fpxkr"]
 [ext_resource type="PackedScene" uid="uid://bq4gej3qnonk7" path="res://scenes/salas/Hielo/Tesoro/Tesoro5.tscn" id="123_8pkjf"]
 [ext_resource type="PackedScene" uid="uid://cqjysd31d6ppb" path="res://scenes/salas/Hielo/Tesoro/Tesoro6.tscn" id="124_ho2e1"]
 [ext_resource type="PackedScene" uid="uid://b5ktx3f6pfosl" path="res://scenes/salas/Hielo/CuracionTesoro/CuracionTesoro.tscn" id="125_ro8xk"]
@@ -826,14 +825,20 @@ script = ExtResource("13_srmba")
 escena = ExtResource("116_of35g")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
+[sub_resource type="Resource" id="Resource_x84bj"]
+metadata/__load_path__ = "res://scenes/salas/Hielo/puzzle/Hielo_puzzle_1.tscn"
+
 [sub_resource type="Resource" id="Resource_30lk5"]
 script = ExtResource("13_srmba")
-escena = ExtResource("117_rmho7")
+escena = SubResource("Resource_x84bj")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
+
+[sub_resource type="Resource" id="Resource_pjf1r"]
+metadata/__load_path__ = "res://scenes/salas/Hielo/puzzle/Hielopuzzle2.tscn"
 
 [sub_resource type="Resource" id="Resource_8f8q1"]
 script = ExtResource("13_srmba")
-escena = ExtResource("118_bbrjx")
+escena = SubResource("Resource_pjf1r")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
 [sub_resource type="Resource" id="Resource_wk1pr"]
@@ -862,9 +867,12 @@ script = ExtResource("13_srmba")
 escena = ExtResource("121_r7wr8")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
+[sub_resource type="Resource" id="Resource_myb5k"]
+metadata/__load_path__ = "res://habitacion_base.tscn"
+
 [sub_resource type="Resource" id="Resource_dq87q"]
 script = ExtResource("13_srmba")
-escena = ExtResource("122_fpxkr")
+escena = SubResource("Resource_myb5k")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
 [sub_resource type="Resource" id="Resource_r4prd"]
@@ -909,9 +917,12 @@ script = ExtResource("13_srmba")
 escena = ExtResource("128_6kiso")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
+[sub_resource type="Resource" id="Resource_pbbt7"]
+metadata/__load_path__ = "res://scenes/salas/Hielo/vacio/vacia4.tscn"
+
 [sub_resource type="Resource" id="Resource_ykf5r"]
 script = ExtResource("13_srmba")
-escena = ExtResource("129_e8r1r")
+escena = SubResource("Resource_pbbt7")
 metadata/_custom_type_script = "uid://d20qapcko8rat"
 
 [sub_resource type="Resource" id="Resource_xtne3"]

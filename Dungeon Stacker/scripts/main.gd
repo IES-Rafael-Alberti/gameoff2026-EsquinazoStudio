@@ -43,6 +43,9 @@ signal piezas_cambiadas(total: int)
 ## Separación (px) entre el panel de la izquierda (contador y controles) y el borde izquierdo del
 ## tablero. Súbela para alejarlo más hacia la izquierda.
 @export var separacion_panel_izquierdo := 40.0
+## Marcado: el panel izquierdo (contador de piezas, controles, aviso) se queda donde lo pongas en el
+## editor y no se mueve con el tamaño del tablero ni de la pantalla. Desmarcado: se pega al tablero.
+@export var panel_izquierdo_fijo := true
 
 @onready var fixed_blocks = $Board/FixedBlocks
 @onready var barreras = $Board/Barreras
@@ -125,6 +128,8 @@ func colocar_panel() -> void:
 	_panel_lateral.position = Vector2(x, y)
 
 func colocar_panel_izquierdo() -> void:
+	if panel_izquierdo_fijo:
+		return
 	var x := maxf(0.0, _board.position.x - separacion_panel_izquierdo - _panel_izquierdo.size.x)
 	var y := clampf(_board.position.y - 20.0, 40.0, 160.0)
 	_panel_izquierdo.position = Vector2(x, y)
