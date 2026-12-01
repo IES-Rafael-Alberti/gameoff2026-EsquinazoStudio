@@ -681,6 +681,9 @@ size = Vector2(40, 24)
 [node name="Dinosaurio" unique_id=661418023 instance=ExtResource("1_oylt0")]
 scale = Vector2(1.5, 1.5)
 
+[node name="CollisionShape2D" parent="." index="0" unique_id=839574352]
+position = Vector2(0, 8.666667)
+
 [node name="AnimationPlayer" parent="." index="1" unique_id=1053273587]
 libraries/ = SubResource("AnimationLibrary_m35ro")
 
