@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://pii86euytu88" path="res://scenes/salas/Habitacion_Base.tscn" id="1_g18w8"]
 [ext_resource type="PackedScene" uid="uid://luch1xunp51g" path="res://scenes/puzles/medieval/Cerradura.tscn" id="2_ml6bf"]
 [ext_resource type="PackedScene" uid="uid://ccnrpxu8vtidf" path="res://scenes/puzles/medieval/Llave.tscn" id="3_tqqva"]
+[ext_resource type="PackedScene" uid="uid://cbipux2sba3t7" path="res://scenes/_Componentes/Barajador.tscn" id="4_d6ff3"]
 [ext_resource type="PackedScene" uid="uid://dsmduuy2d15mb" path="res://scenes/trampas/medieval/CofreFalso.tscn" id="4_ml6bf"]
 [ext_resource type="PackedScene" uid="uid://chkagn0jrpnon" path="res://scenes/enemigos/enemigos terminados/esqueleto.tscn" id="5_d6ff3"]
 [ext_resource type="PackedScene" uid="uid://bg88cj5qlfumc" path="res://scenes/puzles/medieval/CofreBotin.tscn" id="5_tqqva"]
@@ -21,11 +22,13 @@ position = Vector2(1120, 320)
 [node name="Llave" parent="Puzle" parent_id_path=PackedInt32Array(454960009) index="2" unique_id=1477622593 instance=ExtResource("3_tqqva")]
 position = Vector2(928, 448)
 
-[node name="CofreFalso" parent="Objetos" parent_id_path=PackedInt32Array(653114024) index="0" unique_id=551623583 instance=ExtResource("4_ml6bf")]
+[node name="Barajador" parent="Objetos" parent_id_path=PackedInt32Array(653114024) index="0" unique_id=573189021 instance=ExtResource("4_d6ff3")]
+
+[node name="CofreFalso" parent="Objetos/Barajador" index="0" unique_id=551623583 instance=ExtResource("4_ml6bf")]
 position = Vector2(672, 192)
 escena_enemigo = ExtResource("5_d6ff3")
 
-[node name="CofreBotin" parent="Objetos" parent_id_path=PackedInt32Array(653114024) index="1" unique_id=2110658979 instance=ExtResource("5_tqqva")]
+[node name="CofreBotin" parent="Objetos/Barajador" index="1" unique_id=2110658979 instance=ExtResource("5_tqqva")]
 position = Vector2(1184, 192)
 
 [editable path="Puzle"]
