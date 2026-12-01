@@ -15,34 +15,22 @@ position = Vector2(736, 512)
 [node name="PinchosTecho2" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="1" unique_id=1354232799 instance=ExtResource("2_pqr7l")]
 position = Vector2(800, 512)
 
-[node name="PinchosTecho3" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="2" unique_id=2071780208 instance=ExtResource("2_pqr7l")]
-position = Vector2(864, 512)
-
-[node name="PinchosTecho4" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="3" unique_id=1982371534 instance=ExtResource("2_pqr7l")]
-position = Vector2(928, 576)
-
-[node name="PinchosTecho5" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="4" unique_id=1204956179 instance=ExtResource("2_pqr7l")]
+[node name="PinchosTecho5" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="2" unique_id=1204956179 instance=ExtResource("2_pqr7l")]
 position = Vector2(928, 640)
 
-[node name="PinchosTecho6" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="5" unique_id=289050217 instance=ExtResource("2_pqr7l")]
+[node name="PinchosTecho6" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="3" unique_id=289050217 instance=ExtResource("2_pqr7l")]
 position = Vector2(928, 704)
 
-[node name="PinchosTecho7" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="6" unique_id=233111631 instance=ExtResource("2_pqr7l")]
-position = Vector2(992, 512)
-
-[node name="PinchosTecho8" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="7" unique_id=1132364392 instance=ExtResource("2_pqr7l")]
+[node name="PinchosTecho8" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="4" unique_id=1132364392 instance=ExtResource("2_pqr7l")]
 position = Vector2(1056, 512)
 
-[node name="PinchosTecho9" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="8" unique_id=1040111236 instance=ExtResource("2_pqr7l")]
+[node name="PinchosTecho9" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="5" unique_id=1040111236 instance=ExtResource("2_pqr7l")]
 position = Vector2(1120, 512)
 
-[node name="PinchosTecho10" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="9" unique_id=235249201 instance=ExtResource("2_pqr7l")]
-position = Vector2(928, 448)
-
-[node name="PinchosTecho11" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="10" unique_id=459286937 instance=ExtResource("2_pqr7l")]
+[node name="PinchosTecho11" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="6" unique_id=459286937 instance=ExtResource("2_pqr7l")]
 position = Vector2(928, 384)
 
-[node name="PinchosTecho12" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="11" unique_id=970152826 instance=ExtResource("2_pqr7l")]
+[node name="PinchosTecho12" parent="Trampas" parent_id_path=PackedInt32Array(1202946194) index="7" unique_id=970152826 instance=ExtResource("2_pqr7l")]
 position = Vector2(928, 320)
 
 [node name="CofreBotin" parent="Objetos" parent_id_path=PackedInt32Array(653114024) index="0" unique_id=2110658979 instance=ExtResource("3_kjwmc")]
