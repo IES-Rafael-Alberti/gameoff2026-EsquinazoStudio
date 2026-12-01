@@ -128,14 +128,30 @@ La selección de estos efectos busca que cada acción tenga una respuesta sonora
 En conjunto, la música original y los efectos de sonido obtenidos de recursos externos permiten construir el apartado sonoro de Dungeon Stacker, complementando su apartado artístico y reforzando la experiencia de juego.
 ## Experiencia de Juego
 ### UI
-La interfaz contara con los siguientes elementos:
-+ Cantidad de piezas que tiene el jugador.
-+ Vida del jugador.
-+ Minimapa con la forma de la mazmorra.
-+ Llave, si posee alguna.
-+ Instrucciones del juego
 
-(Que Edu inserte un concept aqui)
+La interfaz de usuario (UI) de Dungeon Stacker tiene como objetivo mostrar al jugador toda la información necesaria para comprender su situación durante la partida y facilitar la interacción con las diferentes mecánicas del juego.
+
+Debido a que Dungeon Stacker combina dos modos de juego distintos, uno basado en la colocación de piezas y otro centrado en la exploración de mazmorras, la interfaz debe adaptarse a las necesidades de cada uno. De esta manera, se busca que el jugador pueda identificar rápidamente la información más importante en cada momento sin que los elementos visuales interfieran con la jugabilidad.
+
+La interfaz cuenta con los siguientes elementos principales:
+
+- **Cantidad de piezas:** Muestra el número de piezas disponibles que tiene el jugador para construir y ampliar la mazmorra. Este indicador resulta especialmente importante durante el modo de creación, ya que permite conocer los recursos disponibles y planificar la colocación de nuevas piezas.
+
+- **Vida del jugador:** Representa la salud actual del personaje mediante un indicador visual. Permite conocer el estado del jugador durante la exploración y los combates, así como identificar cuándo se encuentra en una situación de peligro. Este elemento es importante para gestionar los enfrentamientos contra enemigos y evitar los daños producidos por las trampas.
+
+- **Minimapa:** Muestra una representación reducida de la estructura de la mazmorra que el jugador ha ido creando. Su función es facilitar la orientación y permitir que el jugador conozca la distribución de las habitaciones y los caminos disponibles. Este elemento cobra especial importancia durante la exploración, ya que ayuda a comprender la disposición del escenario y planificar los desplazamientos.
+
+- **Llave:** Se muestra un indicador que permite saber si el jugador posee una llave. Este elemento resulta útil para identificar si se dispone del objeto necesario para abrir las puertas que requieren una llave y continuar avanzando por la mazmorra.
+
+La distribución de estos elementos busca mantener la información organizada y accesible, evitando sobrecargar la pantalla con indicadores innecesarios. Se pretende que los elementos más importantes sean fácilmente reconocibles y que el jugador pueda consultarlos sin perder de vista la acción principal.
+
+Además, al contar con dos modos de juego con mecánicas diferentes, la interfaz debe proporcionar la información adecuada en función del contexto. Durante la creación de la mazmorra, se da mayor importancia a la información relacionada con las piezas disponibles y su colocación, mientras que durante la exploración cobran mayor relevancia la vida del personaje, el minimapa y los objetos necesarios para avanzar.
+
+En cuanto al apartado visual, la interfaz seguirá una estética coherente con la dirección artística del juego, manteniendo la temática de fantasía y mazmorras. Se busca que los elementos de la UI se integren con el estilo gráfico general, utilizando recursos visuales claros e intuitivos que permitan identificar rápidamente la información que representan.
+
+*Captura de la interfaz del juego:*
+
+<img width="1277" height="717" alt="Captura de pantalla 2026-12-01 102018" src="https://github.com/user-attachments/assets/9dd50ca7-1dbe-468c-9616-9b3a3442bd41" />
 
 ### Controles
 El juego posee dos sets de controles, uno para el modo de creación de la mazmorra y otro para el modo de exploración. En la tabla a continuación se muestran los controles para ambas versiones

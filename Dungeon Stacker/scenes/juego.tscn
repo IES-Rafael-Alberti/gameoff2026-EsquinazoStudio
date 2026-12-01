@@ -119,7 +119,7 @@ height = 160
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gqhdy"]
 size = Vector2(180, 180)
 
-[node name="Juego" type="Node" unique_id=1710010088 node_paths=PackedStringArray("pantalla_muerte", "controles", "controles_tetris", "leyenda", "avisos_shift", "sonido_cambio_modo")]
+[node name="Juego" type="Node" unique_id=1710010088 node_paths=PackedStringArray("pantalla_muerte", "controles", "controles_tetris", "leyenda", "avisos_shift", "sonido_cambio_modo", "sonido_objetivo")]
 script = ExtResource("1_x4n2o")
 pantalla_muerte = NodePath("PantallaMuerte")
 controles = NodePath("Mazmorra/Interfaz/Controles")
@@ -127,6 +127,7 @@ controles_tetris = NodePath("Tetris/PanelIzquierdo/Controles")
 leyenda = NodePath("Leyenda")
 avisos_shift = [NodePath("Shift"), NodePath("ControlesTactiles/BotonModo/Label")]
 sonido_cambio_modo = NodePath("SonidoCambiarModo")
+sonido_objetivo = NodePath("SonidoObjetivo")
 metadata/_edit_horizontal_guides_ = [847.0]
 
 [node name="Tetris" parent="." unique_id=545254014 instance=ExtResource("2_pew7j")]
@@ -454,10 +455,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Menu" parent="." unique_id=1079454129 node_paths=PackedStringArray("controles_tactiles") instance=ExtResource("25_bh3c7")]
-visible = false
-controles_tactiles = NodePath("../ControlesTactiles")
-
 [node name="PantallaMuerte" parent="." unique_id=1832468433 instance=ExtResource("27_vf1pr")]
 visible = false
 
@@ -477,14 +474,20 @@ theme_override_font_sizes/font_size = 32
 script = ExtResource("34_fxic8")
 referencia_mazmorra = NodePath("../Mazmorra/Interfaz/Controles")
 
-[node name="SonidoObjetivo" type="AudioStreamPlayer2D" parent="." unique_id=1847369622]
+[node name="SonidoObjetivo" type="AudioStreamPlayer" parent="." unique_id=675571485]
 stream = ExtResource("36_p2ray")
-volume_db = 1.0
 bus = &"SFX"
 
+[node name="CapaPausa" type="CanvasLayer" parent="." unique_id=1451751281]
+layer = 10
+
+[node name="Menu" parent="CapaPausa" unique_id=1079454129 node_paths=PackedStringArray("controles_tactiles") instance=ExtResource("25_bh3c7")]
+visible = false
+controles_tactiles = NodePath("../../ControlesTactiles")
+
 [connection signal="nivel_completado" from="Mazmorra" to="." method="_on_mazmorra_nivel_completado"]
-[connection signal="reinicio_pedido" from="Menu" to="." method="reiniciar_nivel"]
 [connection signal="reinicio_pedido" from="PantallaMuerte" to="." method="reiniciar_nivel"]
+[connection signal="reinicio_pedido" from="CapaPausa/Menu" to="." method="reiniciar_nivel"]
 
 [editable path="Tetris"]
 [editable path="Mazmorra"]
