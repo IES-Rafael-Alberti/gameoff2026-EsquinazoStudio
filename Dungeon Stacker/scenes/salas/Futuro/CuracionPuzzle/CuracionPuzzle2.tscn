@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://cr1sbt4p38t8p" path="res://scenes/puzles/futuro/Laser.tscn" id="5_bnpjv"]
 [ext_resource type="PackedScene" uid="uid://bu02ov2dgy6c4" path="res://scenes/puzles/futuro/caja_futuro.tscn" id="5_ckxee"]
 [ext_resource type="PackedScene" uid="uid://cqi62mq2yjuq" path="res://scenes/puzles/PocionCuracion.tscn" id="7_ljx4s"]
-[ext_resource type="PackedScene" uid="uid://fh0uea1b1jkc" path="res://scenes/_Componentes/Depuracion.tscn" id="9_bnpjv"]
 [ext_resource type="PackedScene" uid="uid://luch1xunp51g" path="res://scenes/puzles/medieval/Cerradura.tscn" id="10_ljx4s"]
 [ext_resource type="PackedScene" uid="uid://ccnrpxu8vtidf" path="res://scenes/puzles/medieval/Llave.tscn" id="11_m3ijp"]
 
@@ -64,7 +63,5 @@ position = Vector2(608, 192)
 [node name="CambiadorBaldosas" parent="." index="10" unique_id=970107115 instance=ExtResource("4_41weh")]
 position = Vector2(960, 544)
 tile_map_data = PackedByteArray("AAAAAPz/AAAAAAAAAAD///z/AAAAAAAAAAD+//z/AAAAAAAAAAD5//v/AAAAAAAAAAD6//v/AAAAAAAAAAD7//v/AAAAAAAAAAD7//r/AAAAAAAAAAD7//n/AAAAAAAAAAD+//3/AAAAAAAAAAD+//7/AAAAAAAAAAD///7/AAAAAAAAAAAAAP7/AAAAAAAAAAA=")
-
-[node name="Depuracion" parent="." index="11" unique_id=1550064695 instance=ExtResource("9_bnpjv")]
 
 [editable path="Puzle"]

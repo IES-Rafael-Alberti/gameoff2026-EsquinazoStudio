@@ -21,7 +21,6 @@ visible = false
 [node name="CambiadorBaldosas" parent="." index="5" unique_id=970107115 node_paths=PackedStringArray("placas") instance=ExtResource("2_sxdgg")]
 tile_map_data = PackedByteArray("AAARAA4AAAAAAAAAAAARAA0AAAAAAAAAAAARAAwAAAAAAAAAAAARAAsAAAAAAAAAAAASAAsAAAAAAAAAAAATAAsAAAAAAAAAAAAUAAsAAAAAAAAAAAA=")
 placas = [NodePath("../Objetos/Placa")]
-modo = 1
 
 [node name="Cerradura" parent="Puzle" parent_id_path=PackedInt32Array(454960009) index="0" unique_id=1263758423 instance=ExtResource("2_j86nn")]
 position = Vector2(1184, 256)
