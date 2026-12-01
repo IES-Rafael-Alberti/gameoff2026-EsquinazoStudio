@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://dbecdp15d8rev"]
+[gd_scene format=4 uid="uid://bveqxgomoxub"]
 
 [ext_resource type="PackedScene" uid="uid://crfl1k05tltje" path="res://scenes/salas/habitacion_base_hielo.tscn" id="1_kjlvg"]
 [ext_resource type="PackedScene" uid="uid://bf2uksgymkgtl" path="res://scenes/puzles/hielo/cofre_botin_hielo.tscn" id="2_xgd6t"]

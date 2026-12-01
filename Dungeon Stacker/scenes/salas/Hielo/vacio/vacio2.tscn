@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://d1nq4p4votc7i"]
+[gd_scene format=4 uid="uid://3kjedmol2mt4"]
 
 [ext_resource type="PackedScene" uid="uid://crfl1k05tltje" path="res://scenes/salas/habitacion_base_hielo.tscn" id="1_fc2bm"]
 [ext_resource type="PackedScene" uid="uid://dvs8oruyljsmw" path="res://scenes/trampas/hielo/pinchos_techo.tscn" id="2_j50fm"]
