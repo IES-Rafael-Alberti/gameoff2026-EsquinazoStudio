@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://c7x6j8qxex6ln"]
+[gd_scene format=3 uid="uid://t32d5u3ug22u"]
 
 [ext_resource type="PackedScene" uid="uid://bwqjyb85nbq6s" path="res://scenes/enemigos/EnemigoEstadosBase.tscn" id="1_cft40"]
 [ext_resource type="Script" uid="uid://c1sq7ooi0l0j1" path="res://scripts/combate/EnemigoMaquinaEstado/enemigo_cohete.gd" id="2_3e65b"]

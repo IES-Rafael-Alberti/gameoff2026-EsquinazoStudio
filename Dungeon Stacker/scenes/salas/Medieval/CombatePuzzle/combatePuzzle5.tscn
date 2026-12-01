@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://cb7r4fcpmkeim"]
+[gd_scene format=4 uid="uid://ccd533tsvhxuy"]
 
 [ext_resource type="PackedScene" uid="uid://pii86euytu88" path="res://scenes/salas/Habitacion_Base.tscn" id="1_el6ah"]
 [ext_resource type="PackedScene" uid="uid://drbhgjlfsj32r" path="res://scenes/puzles/CambiadorBaldosas.tscn" id="2_a82a0"]

@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://drp53c18xn4pc" path="res://scenes/salas/habitacion_base_futurista.tscn" id="1_xpm4v"]
 [ext_resource type="PackedScene" uid="uid://bj1u06wqd7okr" path="res://scenes/trampas/futuro/pinchos_estaticos_futuro.tscn" id="2_3tcal"]
-[ext_resource type="PackedScene" uid="uid://c7x6j8qxex6ln" path="res://scenes/enemigos/enemigos terminados/cohete.tscn" id="3_kjlxd"]
+[ext_resource type="PackedScene" uid="uid://c7x6j8qxex6ln" path="res://scenes/enemigos/enemigos terminados/Cohete.tscn" id="3_kjlxd"]
 [ext_resource type="PackedScene" uid="uid://cqi62mq2yjuq" path="res://scenes/puzles/PocionCuracion.tscn" id="4_j2ut0"]
 
 [node name="HabitacionBase" unique_id=1972970273 instance=ExtResource("1_xpm4v")]

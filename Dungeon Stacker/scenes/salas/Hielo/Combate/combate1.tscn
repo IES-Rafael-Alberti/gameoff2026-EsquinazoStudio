@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://jdxrhhdbjak0"]
+[gd_scene format=4 uid="uid://djeerrlnsxgg4"]
 
 [ext_resource type="PackedScene" uid="uid://crfl1k05tltje" path="res://scenes/salas/habitacion_base_hielo.tscn" id="1_0a7yq"]
 [ext_resource type="PackedScene" uid="uid://duduludlcclcd" path="res://scenes/enemigos/enemigos terminados/murcielago_hielo.tscn" id="2_nbp1o"]
