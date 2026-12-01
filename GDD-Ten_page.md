@@ -133,6 +133,7 @@ La interfaz contara con los siguientes elementos:
 + Vida del jugador.
 + Minimapa con la forma de la mazmorra.
 + Llave, si posee alguna.
++ Instrucciones del juego
 
 (Que Edu inserte un concept aqui)
 
