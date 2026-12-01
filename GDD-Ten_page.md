@@ -159,88 +159,101 @@ El juego posee dos sets de controles, uno para el modo de creación de la mazmor
   <table>
     <tbody>
       <tr>
-        <td colspan="3" align="center"><strong> ⚒️ Modo de creación de mazmorras</strong></td>
+        <td colspan="4" align="center"><strong>⚒️ Modo de creación de mazmorras</strong></td>
       </tr>
       <tr>
-        <th bgcolor="#343a40" style="color: white; padding: 14px; font-size: 16px;">
-          ACCIÓN
-        </th>
-        <th bgcolor="#343a40" style="color: white; padding: 14px; font-size: 16px;">
-          ⌨️ TECLADO
-        </th>
-        <th bgcolor="#343a40" style="color: white; padding: 14px; font-size: 16px;">
-          🎮 MANDO
-        </th>
+        <th bgcolor="#343a40" style="color: white; padding: 14px; font-size: 16px;">ACCIÓN</th>
+        <th bgcolor="#343a40" style="color: white; padding: 14px; font-size: 16px;">⌨️ TECLADO</th>
+        <th bgcolor="#343a40" style="color: white; padding: 14px; font-size: 16px;">🎮 MANDO</th>
+        <th bgcolor="#343a40" style="color: white; padding: 14px; font-size: 16px;">📱 MÓVIL</th>
       </tr>
       <tr>
         <td>Movimiento hacia la izquierda</td>
         <td>A</td>
-        <td>Joystick Izquiera</td>
+        <td>Joystick izquierdo</td>
+        <td>Cruzeta izquierda</td>
       </tr>
       <tr>
         <td>Movimiento hacia la derecha</td>
         <td>D</td>
-        <td>Joystick derecha</td>
+        <td>Joystick derecho</td>
+        <td>Cruzeta derecha</td>
       </tr>
       <tr>
         <td>Rotación horaria</td>
         <td>R</td>
         <td>R1</td>
+        <td>Giro a la derecha</td>
       </tr>
       <tr>
         <td>Rotación antihoraria</td>
         <td>Q</td>
         <td>L1</td>
+        <td>Giro a la izquierda</td>
       </tr>
       <tr>
         <td>Caída rápida</td>
         <td>S</td>
         <td>Joystick abajo</td>
+        <td>Cruzeta abajo</td>
+      </tr>
+      <tr>
+        <td>Cambiar de modo</td>
+        <td>Shift izquierdo</td>
+        <td>Cuadrado</td>
+        <td>Shift</td>
       </tr>
     </tbody>
   </table>
 </div>
+
 <div align="center">
   <table>
     <tbody>
       <tr>
-        <td colspan="3" align="center"><strong> 🗺️ Modo de exploración de mazmorras</strong></td>
+        <td colspan="4" align="center"><strong>🗺️ Modo de exploración de mazmorras</strong></td>
       </tr>
       <tr>
-        <th bgcolor="#343a40" style="color: white; padding: 14px; font-size: 16px;">
-          ACCIÓN
-        </th>
-        <th bgcolor="#343a40" style="color: white; padding: 14px; font-size: 16px;">
-          ⌨️ TECLADO
-        </th>
-        <th bgcolor="#343a40" style="color: white; padding: 14px; font-size: 16px;">
-          🎮 MANDO
-        </th>
+        <th bgcolor="#343a40" style="color: white; padding: 14px; font-size: 16px;">ACCIÓN</th>
+        <th bgcolor="#343a40" style="color: white; padding: 14px; font-size: 16px;">⌨️ TECLADO</th>
+        <th bgcolor="#343a40" style="color: white; padding: 14px; font-size: 16px;">🎮 MANDO</th>
+        <th bgcolor="#343a40" style="color: white; padding: 14px; font-size: 16px;">📱 MÓVIL</th>
       </tr>
       <tr>
         <td>Movimiento hacia arriba</td>
         <td>W</td>
         <td>Joystick arriba</td>
+        <td>Cruzeta arriba</td>
       </tr>
       <tr>
         <td>Movimiento hacia abajo</td>
         <td>S</td>
         <td>Joystick abajo</td>
+        <td>Cruzeta abajo</td>
       </tr>
       <tr>
         <td>Movimiento hacia la izquierda</td>
         <td>A</td>
-        <td>Joystick izquierda</td>
+        <td>Joystick izquierdo</td>
+        <td>Cruzeta izquierda</td>
       </tr>
       <tr>
         <td>Movimiento hacia la derecha</td>
         <td>D</td>
-        <td>Joystick derecha.</td>
+        <td>Joystick derecho</td>
+        <td>Cruzeta derecha</td>
       </tr>
       <tr>
         <td>Ataque</td>
-        <td>Click Izq.</td>
+        <td>Clic izquierdo</td>
         <td>Cuadrado</td>
+        <td>A</td>
+      </tr>
+      <tr>
+        <td>Cambiar de modo</td>
+        <td>Shift izquierdo</td>
+        <td>Cuadrado</td>
+        <td>Shift</td>
       </tr>
     </tbody>
   </table>
