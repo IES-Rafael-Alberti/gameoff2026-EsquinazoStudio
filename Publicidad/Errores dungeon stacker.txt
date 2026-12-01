@@ -1,0 +1,13 @@
+Menu detrás de del minimapa
+Soft Block con piedras de musgo
+Sala con cofre y dos cajas, segundo botón, no se activa y desactiva al pasar el jugador
+La IA se estampa contra las bolas de electricidad del futuro
+Si arrastras una caja y esta en mitad de arrastre choca con una bola de fuego, intercambia posiciones con el jugador
+En la sala ancla la musica siempre es la medieval idependientemente del bioma
+los enemigos del futuro chocan con las paredes cuando te persiguen
+En el nivel tres los controles se salen de pantalla
+en la zona de vida con laseres en el medio no se puede coger la vida.
+en el modo stacker las piezas de hielo no se diferencian de las del futuro
+en un nivel de vida tesoro de combate las esquinas están mal puestas
+El botón de shift se mueve cuando tu te mueves
+solo sale el final de la cinematica al apasrtelo y el juego se queda en blanco durante 30 segs hasta que se reinicia
