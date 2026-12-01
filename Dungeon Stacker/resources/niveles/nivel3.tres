@@ -122,6 +122,8 @@
 [ext_resource type="PackedScene" uid="uid://dvw114yqajlqk" path="res://scenes/salas/Hielo/Curacion/Curacion4.tscn" id="114_onnnu"]
 [ext_resource type="PackedScene" uid="uid://cikyrslcjrr0r" path="res://scenes/salas/Hielo/Curacion/Curacion5.tscn" id="115_yiwqq"]
 [ext_resource type="PackedScene" uid="uid://dhc76j7hgx4d0" path="res://scenes/salas/Hielo/puzzle/puzzle1.tscn" id="116_of35g"]
+[ext_resource type="PackedScene" uid="uid://ckdfe8yhtv6q" path="res://scenes/salas/Hielo/puzzle/Puzzle2.tscn" id="117_rmho7"]
+[ext_resource type="PackedScene" uid="uid://dhlsrfo1idh23" path="res://scenes/salas/Hielo/puzzle/Puzzle3.tscn" id="118_bbrjx"]
 [ext_resource type="PackedScene" uid="uid://dbecdp15d8rev" path="res://scenes/salas/Hielo/Tesoro/tesoro1.tscn" id="119_13gqq"]
 [ext_resource type="PackedScene" uid="uid://bjroxg6d2tlqi" path="res://scenes/salas/Hielo/Tesoro/Tesoro2.tscn" id="120_1qqsj"]
 [ext_resource type="PackedScene" uid="uid://c30gfxi2yi17r" path="res://scenes/salas/Hielo/Tesoro/Tesoro3.tscn" id="121_r7wr8"]
@@ -131,6 +133,7 @@
 [ext_resource type="PackedScene" uid="uid://c47fb7ytiueq2" path="res://scenes/salas/Hielo/vacio/vacio1.tscn" id="126_xxja6"]
 [ext_resource type="PackedScene" uid="uid://d1nq4p4votc7i" path="res://scenes/salas/Hielo/vacio/vacio2.tscn" id="127_xkx0p"]
 [ext_resource type="PackedScene" uid="uid://dpahhssmvlah7" path="res://scenes/salas/Hielo/vacio/vacio3.tscn" id="128_6kiso"]
+[ext_resource type="PackedScene" uid="uid://bvf0rybw8h3i3" path="res://scenes/salas/Hielo/vacio/Vacio4.tscn" id="129_e8r1r"]
 [ext_resource type="PackedScene" uid="uid://ck4whve4pucpp" path="res://scenes/salas/Hielo/vacio/Vacio5.tscn" id="130_u72wl"]
 [ext_resource type="Script" uid="uid://cf31yyhmx7s7f" path="res://scripts/contenido_salas.gd" id="131_d3a00"]
 
