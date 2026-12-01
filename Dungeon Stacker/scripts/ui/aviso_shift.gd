@@ -6,6 +6,11 @@ extends Label
 ## dejaste en el editor (fuente, color y contorno son del Label: ponlos tú).
 ## Se asigna a Juego en "avisos_shift".
 
+@export_group("Visibilidad")
+## Se oculta en pantallas táctiles (donde ya está el botón táctil), salvo que haya un mando
+## conectado. Márcalo en el cartel suelto y NO en el del botón táctil.
+@export var ocultar_en_tactil := false
+
 @export_group("Texto")
 ## Si es false, el texto no se toca (por ejemplo, en el botón táctil, que ya dice "SHIFT").
 @export var cambiar_texto := true
@@ -52,6 +57,8 @@ func _ready() -> void:
 	_posicion_tetris = position
 	_color_texto_original = get_theme_color("font_color")
 	resized.connect(_centrar_pivote)
+	Input.joy_connection_changed.connect(_on_mando_cambiado)
+	_actualizar_visibilidad()
 	_centrar_pivote()
 	_poner_texto()
 
@@ -99,6 +106,17 @@ func _colocar_bajo_controles() -> void:
 	var alto := referencia_mazmorra.get_combined_minimum_size().y
 	var en_pantalla := Vector2(origen.x, origen.y + alto + separacion_mazmorra)
 	global_position = get_canvas_transform().affine_inverse() * en_pantalla
+
+
+func _on_mando_cambiado(_dispositivo: int, _conectado: bool) -> void:
+	_poner_texto()
+	_actualizar_visibilidad()
+
+
+func _actualizar_visibilidad() -> void:
+	if not ocultar_en_tactil:
+		return
+	visible = not Input.get_connected_joypads().is_empty() or not DisplayServer.is_touchscreen_available()
 
 
 func _poner_texto() -> void:
